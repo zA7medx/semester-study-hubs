@@ -238,6 +238,37 @@ summary .bmb,td .bmb{position:static;flex:none}
 .prog{font:600 15px var(--bf);color:var(--co)}
 footer{font-size:14px;color:var(--mut)}
 @media(max-width:600px){.script .sh h3{flex:1 1 100%}.ans,[dir=rtl] .ans{padding:0 16px 16px}.lines{padding:6px 14px 12px}.qa summary{padding:12px 10px}}
+
+/* v2: fonts, theme, mobile */
+.pic>h3{padding-inline-end:40px}
+.top{position:sticky;top:0}
+body[data-lang=ar],body[data-lang=ar] h1,body[data-lang=ar] h2,body[data-lang=ar] h3,body[data-lang=ar] h4,body[data-lang=ar] .big,body[data-lang=ar] .sl .no,body[data-lang=ar] .cm .c b,body[data-lang=ar] .cell .v,body[data-lang=ar] .stat b,body[data-lang=ar] .box .n,body[data-lang=ar] .box .bh,body[data-lang=ar] .strip b{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+body[data-lang=ar] h1,body[data-lang=ar] h2{font-weight:700;letter-spacing:0}
+body[data-lang=ar] .say,body[data-lang=ar] .nw,body[data-lang=ar] .st,body[data-lang=ar] .study,body[data-lang=ar] .cm,body[data-lang=ar] .pron{font-family:Inter,system-ui,sans-serif}
+body[data-lang=ar] .pic .st{font-family:"DM Serif Display",Georgia,serif}
+.thm{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.45);color:#fff;flex:none}
+.thm svg{width:18px;height:18px;fill:currentColor}
+.thm:focus-visible{outline:3px solid #fff;outline-offset:2px}
+nav.scroll a.on{background:var(--zone);box-shadow:inset 0 0 0 1px var(--line)}
+@media(max-width:600px){
+ html{scroll-padding-top:100px}
+ .strip{padding:6px 12px;gap:8px;flex-wrap:nowrap}
+ .strip .grow{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .lang button{padding:5px 10px;font-size:13px}
+ nav.scroll{padding:4px 8px}nav.scroll a{padding:8px 10px;font-size:13.5px}
+ .band{padding-block:28px;padding-left:16px;padding-right:16px}
+ h1{font-size:29px}h2{font-size:24px}h3{font-size:18px}
+ .lead{font-size:16px}.key{font-size:16px;padding:14px 16px;margin:14px 0 20px}
+ .card,.box .bb{padding:14px 16px}
+ .lines .say{font-size:16px}
+ .sl{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px}
+ .sl .no{font-size:22px}
+ #savedBtn>.ar,#savedBtn>.en{display:none!important}
+ .fab{inset-inline-end:12px}
+ #saved{inset-inline:8px;width:auto;bottom:68px;max-height:70vh}
+ th,td{padding:8px}
+ .search input{width:100%}
+}
 </style>
 </head>
 <body data-lang="ar">
@@ -246,6 +277,7 @@ footer{font-size:14px;color:var(--mut)}
   <div class="strip">
     <b>CIS 517</b>
     <span class="grow"><span class="ar">صفحة المذاكرة: مشروع الطاقة المنزلية</span><span class="en">Study hub: household energy</span></span>
+    <button type="button" class="thm" id="thm" aria-label="Light or dark mode" title="Light / dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2v14a7 7 0 0 1 0-14z"/></svg></button>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" id="l-ar" data-l="ar" aria-pressed="true">عربي</button>
       <button type="button" id="l-en" data-l="en" aria-pressed="false">English</button>
@@ -956,6 +988,16 @@ upd();
 /* open details on hash */
 const openHash=()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS')t.open=true;};
 window.addEventListener('hashchange',openHash);openHash();
+
+/* theme */
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+const applyTheme=t=>{if(t)root.dataset.theme=t;else delete root.dataset.theme;};
+applyTheme(get('theme',''));
+$('thm').addEventListener('click',()=>{const cur=root.dataset.theme||(mq.matches?'dark':'light');const t=cur==='dark'?'light':'dark';applyTheme(t);put('theme',t);});
+/* active nav */
+const navl=[...document.querySelectorAll('nav.scroll a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){for(const a of navl){const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){const n=a.parentElement;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}}}},{rootMargin:'-40% 0px -55% 0px'});
+for(const a of navl){const s=document.getElementById(a.getAttribute('href').slice(1));if(s)io.observe(s);}
 }
 </script>
 </body>
