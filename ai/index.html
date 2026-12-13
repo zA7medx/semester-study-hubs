@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS spam study hub</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1522);--ink:light-dark(#111a2b,#e8edf6);--mut:light-dark(#506079,#9fb0c8);
+--zone:light-dark(#f2f5fa,#131c2c);--line:light-dark(#d9e0ec,#26334b);--card:light-dark(#ffffff,#111a29);
+--nb:light-dark(#0f7d61,#5fd3ae);--lr:light-dark(#c2492a,#f2967a);--nbz:light-dark(#e2f4ed,#12322b);--lrz:light-dark(#fbe9e2,#3a1f17);
+--link:light-dark(#1d5bd8,#8db4ff);--you:light-dark(#0f1828,#e8edf6);--yout:light-dark(#ffffff,#0f1828);--youz:light-dark(#eceff6,#1a2438);
+--navy:#0f1828;--navy2:#17243b;--hnb:#5fd3ae;--hlr:#f2967a;
+--hf:"DM Serif Display","IBM Plex Sans Arabic",Georgia,serif;--bf:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);overflow-x:clip}
+body[data-lang=ar]{line-height:1.8}
+body[data-lang=ar] .en,body[data-lang=en] .ar{display:none!important}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .5em;font-weight:600}
+h1,h2{font-family:var(--hf);font-weight:400}
+body[data-lang=ar] h1,body[data-lang=ar] h2{font-family:"IBM Plex Sans Arabic",var(--bf);font-weight:700}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px}
+h4{font-size:17px}
+p{margin:0 0 .8em}
+a{color:var(--link)}
+b,strong{font-weight:600}
+.say{direction:ltr;unicode-bidi:isolate}
+.nw{display:inline-block;direction:ltr;white-space:nowrap}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.zone{background:var(--zone)}
+.lead{font-size:18px;color:var(--mut);max-width:64ch}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.nbc{color:var(--nb);font-weight:600}.lrc{color:var(--lr);font-weight:600}
+/* header */
+.top{background:var(--bg);border-bottom:1px solid var(--line);z-index:20}
+@media(min-width:900px){.top{position:sticky;top:0}}
+.strip{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.strip b{font-size:16px;letter-spacing:.01em}
+.strip .grow{flex:1}
+.lang{display:flex;border:1px solid rgba(255,255,255,.45);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 14px;min-height:32px;display:flex;align-items:center;font:600 14px var(--bf);color:#fff}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.lang button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+nav.scroll{display:flex;gap:4px;padding:6px max(5vw,16px);white-space:nowrap;overflow-x:auto;scrollbar-width:thin}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:8px 12px;border-radius:8px}
+nav.scroll a:hover{background:var(--zone)}
+nav.scroll a.me{font-weight:700}
+/* hero */
+.hero{background:var(--navy);color:#eef2f8}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:920px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:14px;color:#aab7cc;margin-bottom:12px}
+.hero .lead{color:#c3cede}
+.chips{display:flex;flex-direction:column;gap:8px;margin:20px 0}
+.chip{display:flex;gap:10px;align-items:baseline;padding:10px 14px;border-radius:10px;background:var(--navy2);font-size:15px;color:#eef2f8}
+.chip b{color:#fff;flex:none}
+.chip.you{background:#fff;color:var(--navy)}
+.chip.you b{color:var(--navy)}
+.path{list-style:none;padding:0;margin:0;counter-reset:p;border-top:1px solid #2a3a57}
+.path li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #2a3a57}
+.path li::before{content:counter(p);width:26px;height:26px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font:600 13px var(--bf);flex:none}
+.path a{color:#fff;text-decoration:none;font-weight:500;flex:1}
+.path a:hover{text-decoration:underline}
+.path .min{font-size:13px;color:#aab7cc;flex:none}
+.pathh{font:600 14px var(--bf);color:#aab7cc;margin:0 0 6px}
+/* slide 9 replica */
+.pic{margin:0;background:var(--navy2);border-radius:16px;padding:clamp(16px,2.5vw,26px);color:#eef2f8}
+.pic>h3{font:600 15px var(--bf);color:#aab7cc;margin-bottom:6px}
+.pic .st{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(20px,2.2vw,26px);line-height:1.2;margin:0 0 16px;color:#fff;direction:ltr;text-align:left}
+.studies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;direction:ltr}
+@media(max-width:560px){.studies{grid-template-columns:minmax(0,1fr)}}
+.study{background:var(--navy);border-radius:12px;padding:14px;text-align:left}
+.study h4{font-size:17px;margin:0 0 2px;color:#fff}
+.study .ts{font-size:13px;color:#aab7cc;margin:0 0 10px}
+.study .lbl{font-size:13px;color:#c3cede;margin:10px 0 6px}
+.cb,.ub{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin-bottom:6px}
+.cb .k,.ub .k{font-weight:700}
+.cb.nb .k,.ub.nb .k{color:var(--hnb)}.cb.lr .k,.ub.lr .k{color:var(--hlr)}
+.cb .t{height:16px;border-radius:3px;background:#2a3a57;overflow:hidden}
+.cb .t i{display:block;height:100%}
+.cb.nb .t i{background:var(--hnb)}.cb.lr .t i{background:var(--hlr)}
+.cb .v,.ub .v{font-weight:700;color:#fff;white-space:nowrap}
+.u{display:flex;flex-wrap:wrap;gap:3px;min-height:14px;align-items:center}
+.u i{width:10px;height:10px;border-radius:2px;display:block}
+.ub.nb .u i{background:var(--hnb)}.ub.lr .u i{background:var(--hlr)}
+.u em{font-style:normal;font-size:13px;color:#aab7cc}
+.verdict{font-size:13px;color:#fff;margin:10px 0 0;padding-top:8px;border-top:1px solid #2a3a57}
+.pic .cap{font-size:14px;color:#c3cede;margin:14px 0 0}
+/* sections */
+.sec-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.tag{font:600 13px var(--bf);padding:4px 10px;border-radius:999px;background:var(--you);color:var(--yout);white-space:nowrap}
+.tag.soft{background:var(--youz);color:var(--ink)}
+.key{background:var(--youz);padding:16px 20px;border-radius:12px;font-size:18px;font-weight:500;margin:18px 0 26px;max-width:80ch}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:960px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;position:relative}
+.card h3,.card h4{padding-inline-end:40px}
+.card ul{margin:0;padding-inline-start:1.2em}
+.card li{margin-bottom:6px}
+.card.nbk{background:var(--nbz);border-color:transparent}
+.card.lrk{background:var(--lrz);border-color:transparent}
+.big{font:400 clamp(30px,3.6vw,42px)/1 "DM Serif Display",Georgia,serif;direction:ltr;display:inline-block;margin-bottom:6px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+.steps h4{padding-inline-end:40px}
+.steps h4::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--you);color:var(--yout);font:600 13px var(--bf);margin-inline-end:8px;vertical-align:2px}
+.steps p{font-size:15px;margin:0}
+.rq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+@media(max-width:900px){.rq{grid-template-columns:minmax(0,1fr)}}
+.rq .card.mine{border:2px solid var(--you)}
+.rq .ansr{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mut)}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.me td{background:var(--youz);font-weight:600}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+/* matrix */
+.mx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.mx{grid-template-columns:minmax(0,1fr)}}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pick button{all:unset;cursor:pointer;font:600 14px var(--bf);padding:8px 12px;min-height:28px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.pick button[aria-pressed=true]{background:var(--you);color:var(--yout);border-color:var(--you)}
+.pick button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.cm{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;direction:ltr;font-size:14px}
+.cm .h{color:var(--mut);font-weight:600;display:flex;align-items:end;justify-content:center;text-align:center;padding:4px}
+.cm .rh{color:var(--mut);font-weight:600;display:flex;align-items:center;padding:4px 8px 4px 0;text-align:left}
+.cm .c{border-radius:10px;padding:12px;text-align:left;min-height:92px}
+.cm .c b{display:block;font:400 32px/1.1 "DM Serif Display",Georgia,serif}
+.cm .c span{display:block;font-size:13px}
+.c.ok{background:var(--zone);border:1px solid var(--line)}
+.c.miss{background:var(--lrz)}
+.c.block{background:var(--lrz)}
+.c.miss b,.c.block b{color:var(--lr)}
+.c.hit b{color:var(--nb)}
+.c.hit{background:var(--nbz)}
+.mets{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.met{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.met b{display:block;font:600 22px var(--bf);direction:ltr;text-align:start}
+.met span{font-size:13px;color:var(--mut);display:block}
+.met code{font-size:12px;color:var(--mut);direction:ltr;display:block;text-align:start}
+/* scripts */
+.script{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:22px 0;position:relative}
+.script .sh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);padding-inline-end:56px}
+.script .sh h3{margin:0;flex:1}
+.time{font-size:13px;color:var(--mut)}
+.btn{all:unset;cursor:pointer;font:600 14px var(--bf);padding:8px 14px;min-height:28px;border-radius:8px;border:1px solid var(--line);color:var(--ink);background:var(--bg);display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--link)}
+.btn:focus-visible,.bmb:focus-visible,nav a:focus-visible,summary:focus-visible,.path a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.lines{list-style:none;margin:0;padding:6px 18px 12px}
+.lines li{padding:10px 0;border-bottom:1px dashed var(--line)}
+.lines li:last-child{border:0}
+.lines .say{display:block;font-size:17px;line-height:1.6;text-align:left}
+.lines li.vote{background:var(--youz);margin:6px -10px;padding:10px;border-radius:10px;border:0}
+.cue{display:inline-block;font:600 12px var(--bf);color:var(--ink);background:var(--zone);border:1px solid var(--line);padding:2px 8px;border-radius:6px;margin-bottom:4px;direction:ltr}
+.mean{display:block;font-size:15px;color:var(--mut);margin-top:4px;direction:rtl;text-align:right}
+.short{padding:12px 18px 16px;border-top:1px solid var(--line);font-size:15px}
+.short .say{display:block;text-align:left}
+.pron{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.pron div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;direction:ltr;text-align:left}
+.pron b{display:block}
+.pron span{color:var(--mut);font-size:15px}
+/* bookmarks */
+.bm{position:relative}
+.bmb{all:unset;cursor:pointer;position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;color:var(--mut)}
+.bmb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.bmb:hover{background:var(--zone);color:var(--link)}
+.bmb[aria-pressed=true]{color:var(--lr)}
+.bmb[aria-pressed=true] svg{fill:currentColor}
+.pic>.bmb{color:#aab7cc}.pic>.bmb:hover{background:var(--navy)}
+summary .bmb,td .bmb{position:static;flex:none}
+.fab{position:fixed;bottom:max(16px,env(safe-area-inset-bottom,0px));inset-inline-end:16px;z-index:30;display:flex;gap:8px}
+.fab .btn{background:var(--ink);color:var(--bg);border:0;box-shadow:0 6px 20px rgba(0,0,0,.18);min-height:30px}
+.fab .btn svg{width:16px;height:16px;fill:currentColor}
+#saved{position:fixed;bottom:76px;inset-inline-end:16px;width:min(380px,calc(100vw - 32px));max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.2);z-index:31;padding:14px 16px}
+#saved h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#saved ul{list-style:none;margin:0;padding:0}
+#saved li{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+#saved li a{flex:1;color:var(--ink);text-decoration:none}
+#saved li a:hover{color:var(--link)}
+#saved .rm{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:6px;color:var(--mut);font-size:20px}
+#saved .rm:hover{background:var(--zone)}
+/* deck */
+.deck{display:grid;gap:10px}
+.sl{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+.sl.mine{border:2px solid var(--you)}
+.sl .no{font:400 30px/1 "DM Serif Display",Georgia,serif;text-align:center}
+.sl h4{margin-bottom:8px;padding-inline-end:40px;min-height:30px}
+.sl p{font-size:15px;margin:0 0 4px}
+.sl .who{font-size:13px;color:var(--mut);font-weight:500}
+.sl .nums{font-size:14px;color:var(--mut)}
+.sl .ask{font-size:14px;margin-top:6px}
+/* numbers & terms */
+.search{display:flex;gap:10px;align-items:center;margin:14px 0}
+.search input{font:16px var(--bf);padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:min(420px,100%);min-height:44px}
+.search input:focus-visible{outline:3px solid var(--link);outline-offset:1px}
+#ntab td:first-child{font:600 16px var(--bf);white-space:nowrap;direction:ltr;text-align:start}
+#ntab td.s{white-space:nowrap;color:var(--mut);font-size:14px}
+#ntab td.b{width:44px;padding:4px}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.term{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+.term h4{padding-inline-end:40px;margin-bottom:4px}
+.term p{font-size:15px;margin:0}
+/* qa */
+.qa{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.qa summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px 12px 14px 16px}
+.qa summary::-webkit-details-marker{display:none}
+.qn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--zone);display:grid;place-items:center;font:600 13px var(--bf)}
+.qt{flex:1;display:flex;flex-direction:column;gap:2px}
+.qt .say{font-weight:600;font-size:16px;text-align:left}
+.qt .sub{font-size:15px;color:var(--mut)}
+.qt .w{font-size:13px;color:var(--mut)}
+.ans{padding:0 18px 16px 56px}
+[dir=rtl] .ans{padding:0 56px 16px 18px}
+.ans .say{display:block;text-align:left;font-size:16px}
+.ans .ar{color:var(--mut);font-size:15px;border-inline-start:3px solid var(--line);padding-inline-start:10px}
+.qabar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.qg{margin-top:28px}
+.qg h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* checklist */
+.ck{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ck label{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;min-height:44px}
+.ck input{width:22px;height:22px;accent-color:#0f7d61;flex:none}
+.prog{font:600 15px var(--bf);color:var(--nb)}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:600px){.script .sh h3{flex:1 1 100%}.ans,[dir=rtl] .ans{padding:0 16px 16px}.lines{padding:6px 14px 12px}.qa summary{padding:12px 10px}}
+</style>
+</head>
+<body data-lang="ar">
+
+<header class="top">
+  <div class="strip">
+    <b>ARTI 401</b>
+    <span class="grow"><span class="ar">صفحة المذاكرة: مراجعة رسائل السبام</span><span class="en">Study hub: SMS spam review</span></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-l="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-l="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#project"><span class="ar">المشروع في دقيقتين</span><span class="en">Project in two minutes</span></a>
+    <a href="#s9" class="me"><span class="ar">سلايد 9</span><span class="en">Slide 9</span></a>
+    <a href="#script" class="me"><span class="ar">السكريبت</span><span class="en">Script</span></a>
+    <a href="#team"><span class="ar">التبديل وتوزيع العرض</span><span class="en">The swap and run sheet</span></a>
+    <a href="#qa"><span class="ar">الأسئلة المتوقعة</span><span class="en">Expected questions</span></a>
+    <a href="#deck"><span class="ar">كل السلايدات</span><span class="en">All slides</span></a>
+    <a href="#numbers"><span class="ar">كل الأرقام</span><span class="en">Every number</span></a>
+    <a href="#terms"><span class="ar">المصطلحات</span><span class="en">Terms</span></a>
+    <a href="#check"><span class="ar">قبل العرض</span><span class="en">Before you present</span></a>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="band hero" id="start">
+  <div class="wrap">
+    <div>
+      <div class="kick"><span class="ar">ARTI 401 الذكاء الاصطناعي: المبادئ والتقنيات، د. عمر باخت</span><span class="en">ARTI 401 Artificial Intelligence: Principles and Techniques, Dr. Omar Bakhet</span></div>
+      <h1><span class="ar">مراجعة منهجية: <span class="nw">Naive Bayes</span> ضد <span class="nw">Logistic Regression</span> في كشف رسائل السبام</span><span class="en">A systematic review of Naive Bayes and Logistic Regression for SMS spam</span></h1>
+      <p class="lead"><span class="ar">كل اللي تحتاجه عشان تقدّم سلايد 9 بثقة، وتدير تصويت الجمهور، وتفهم المراجعة كاملة، وتجاوب أي سؤال.</span><span class="en">Everything you need to present slide 9 with confidence, run the audience vote, understand the whole review and answer any question.</span></p>
+      <div class="chips">
+        <div class="chip you"><b><span class="ar">تقدّم</span><span class="en">You present</span></b><span><span class="ar">سلايد 9: الأخطاء المتعاكسة، مع تصويت الجمهور (حوالي دقيقتين)</span><span class="en">Slide 9: opposite mistakes, with the audience vote (about 2 minutes)</span></span></div>
+        <div class="chip"><b><span class="ar">بعد التبديل</span><span class="en">After the swap</span></b><span><span class="ar">سلام يقدّم 7 و 8، وأنت 9. تستلم من سلام وتسلّم لمؤمن.</span><span class="en">Salam presents 7 and 8, you present 9. You take over from Salam and hand over to Moamen.</span></span></div>
+        <div class="chip"><b><span class="ar">في الأسئلة</span><span class="en">In Q&amp;A</span></b><span><span class="ar">سؤال "أي نموذج بتستخدم؟" صار حقك</span><span class="en">"Which would you deploy?" is now yours</span></span></div>
+      </div>
+      <p class="pathh"><span class="ar">اقرأ بهذا الترتيب، حوالي 18 دقيقة</span><span class="en">Read in this order, about 18 minutes</span></p>
+      <ol class="path">
+        <li><a href="#project"><span class="ar">المراجعة كاملة في دقيقتين</span><span class="en">The whole review in two minutes</span></a><span class="min">2 <span class="ar">د</span><span class="en">min</span></span></li>
+        <li><a href="#s9"><span class="ar">سلايد 9: كل رقم ومعناه</span><span class="en">Slide 9: every number explained</span></a><span class="min">4 <span class="ar">د</span><span class="en">min</span></span></li>
+        <li><a href="#script"><span class="ar">السكريبت والتصويت</span><span class="en">The script and the vote</span></a><span class="min">3 <span class="ar">د</span><span class="en">min</span></span></li>
+        <li><a href="#team"><span class="ar">التبديل والجمل اللي تغيّرت</span><span class="en">The swap and changed lines</span></a><span class="min">1 <span class="ar">د</span><span class="en">min</span></span></li>
+        <li><a href="#qa"><span class="ar">الأسئلة على سلايدك ثم العامة</span><span class="en">Questions on your slide, then general</span></a><span class="min">7 <span class="ar">د</span><span class="en">min</span></span></li>
+        <li><a href="#check"><span class="ar">قائمة ما قبل العرض</span><span class="en">Pre-talk checklist</span></a><span class="min">1 <span class="ar">د</span><span class="en">min</span></span></li>
+      </ol>
+    </div>
+
+    <figure class="pic bm" id="pic9" data-ar="سلايد 9 في نظرة" data-en="Slide 9 at a glance">
+      <h3><span class="ar">سلايدك كما يظهر</span><span class="en">Your slide as it appears</span></h3>
+      <p class="st">Naive Bayes and Logistic Regression make opposite mistakes on the same-sized test set</p>
+      <div class="studies">
+        <div class="study">
+          <h4>Thoyyibah 2025</h4>
+          <p class="ts">Test set: 150 spam, 965 normal</p>
+          <div class="lbl">Spam caught (of 150)</div>
+          <div class="cb nb"><span class="k">NB</span><span class="t"><i style="width:90.67%"></i></span><span class="v">136</span></div>
+          <div class="cb lr"><span class="k">LR</span><span class="t"><i style="width:84.67%"></i></span><span class="v">127</span></div>
+          <div class="lbl">Real messages blocked (of 965)</div>
+          <div class="ub nb"><span class="k">NB</span><span class="u" data-n="19"></span><span class="v">19 (1.97%)</span></div>
+          <div class="ub lr"><span class="k">LR</span><span class="u" data-n="1"></span><span class="v">1 (0.10%)</span></div>
+          <p class="verdict">NB catches more spam, but blocks more real messages</p>
+        </div>
+        <div class="study">
+          <h4>Eşidir 2025</h4>
+          <p class="ts">Test set: 150 spam, 965 normal</p>
+          <div class="lbl">Spam caught (of 150)</div>
+          <div class="cb nb"><span class="k">NB</span><span class="t"><i style="width:79.33%"></i></span><span class="v">119</span></div>
+          <div class="cb lr"><span class="k">LR</span><span class="t"><i style="width:92%"></i></span><span class="v">138</span></div>
+          <div class="lbl">Real messages blocked (of 965)</div>
+          <div class="ub nb"><span class="k">NB</span><span class="u" data-n="0"></span><span class="v">0 (0%)</span></div>
+          <div class="ub lr"><span class="k">LR</span><span class="u" data-n="10"></span><span class="v">10 (1.04%)</span></div>
+          <p class="verdict">LR catches more spam, but blocks more real messages</p>
+        </div>
+      </div>
+      <p class="cap"><span class="ar">الخلاصة بجملة: اللي يمسك سبام أكثر، يحجب رسائل حقيقية أكثر. ومين هو؟ يتغير من دراسة لدراسة.</span><span class="en">In one sentence: whichever model catches more spam also blocks more real messages, and which model that is changes from study to study.</span></p>
+    </figure>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section class="band zone" id="project">
+  <div class="wrap">
+    <h2><span class="ar">المراجعة كاملة في دقيقتين</span><span class="en">The whole review in two minutes</span></h2>
+    <p class="lead" style="color:var(--ink)"><span class="ar">ما درّبنا نموذج بأنفسنا. سوّينا <b>مراجعة منهجية</b>: بحثنا في 4 قواعد بيانات عن دراسات منشورة من 2011 إلى 2026 تختبر طرق تعلم الآلة التقليدية على رسائل SMS إنجليزية، وطلعنا بـ 21 دراسة أساسية. وقارنّا نموذجين كلاسيكيين: Naive Bayes و Logistic Regression، عبر ثلاثة أسئلة.</span><span class="en">We did not train our own model. We did a <b>systematic review</b>: we searched four databases for published studies from 2011 to 2026 that test traditional machine learning on English SMS messages, and kept 21 primary studies. We compared two classic classifiers, Naive Bayes and Logistic Regression, across three questions.</span></p>
+
+    <div class="card bm" id="trap" data-ar="فخ الـ 87%" data-en="The 87% trap" style="margin-top:18px">
+      <h3><span class="ar">الفكرة اللي يبدأ فيها العرض: فخ الـ 87%</span><span class="en">The idea the talk opens with: the 87% trap</span></h3>
+      <p><span class="ar">بيانات SMS Spam Collection (2011) فيها 5,574 رسالة: 4,827 عادية و 747 سبام. فلتر يقول عن كل رسالة "عادية" يطلع صح في 4,827 من 5,574، يعني 86.6% (تقريبا 87%)، وهو ما مسك ولا رسالة سبام. عشان كذا الدقة لحالها تضلل.</span><span class="en">The SMS Spam Collection (2011) has 5,574 messages: 4,827 normal and 747 spam. A filter that calls every message normal is right on 4,827 of 5,574, which is 86.6% (about 87%), yet it catches no spam at all. That is why accuracy alone misleads.</span></p>
+    </div>
+
+    <div class="rq">
+      <div class="card bm" id="rq1" data-ar="السؤال 1: الأداء" data-en="RQ1: performance">
+        <h3><span class="ar">1. الأداء</span><span class="en">1. Performance</span></h3>
+        <p><span class="ar">مين أفضل، NB ولا LR؟ وهل النتيجة ثابتة؟</span><span class="en">Which is better, NB or LR, and is it consistent?</span></p>
+        <div class="ansr"><span class="big"><span class="ar">ما فيه فائز</span><span class="en">No winner</span></span><p class="small"><span class="ar">5 دراسات قارنت الاثنين مباشرة: NB متقدم مرتين، LR مرة، تعادل مرة، ونتيجة منقسمة مرة. (سلايد 7، يقدمه سلام)</span><span class="en">Five head-to-head studies: NB ahead twice, LR once, one tie, one split. (Slide 7, Salam)</span></p></div>
+      </div>
+      <div class="card bm" id="rq2" data-ar="السؤال 2: طريقة المعالجة" data-en="RQ2: pipeline">
+        <h3><span class="ar">2. طريقة معالجة النص</span><span class="en">2. The pipeline</span></h3>
+        <p><span class="ar">كيف تؤثر معالجة النص والخصائص على النتائج؟</span><span class="en">How do text processing and features change the results?</span></p>
+        <div class="ansr"><span class="big">+2.74</span><p class="small"><span class="ar">نفس النموذج ونفس البيانات، تغيير الخصائص بس رفع F1 بـ 2.74 نقطة. المعالجة أهم من اختيار النموذج. (سلايد 8، سلام)</span><span class="en">Same model, same data: changing only the features added 2.74 F1 points. Processing matters more than the classifier. (Slide 8, Salam)</span></p></div>
+      </div>
+      <div class="card bm mine" id="rq3" data-ar="السؤال 3: الأخطاء (سلايدك)" data-en="RQ3: mistakes (your slide)">
+        <h3><span class="ar">3. الأخطاء</span><span class="en">3. Mistakes</span> <span class="tag"><span class="ar">أنت</span><span class="en">You</span></span></h3>
+        <p><span class="ar">كيف تعرض الدراسات السبام اللي فلت والرسائل الحقيقية اللي انحجبت؟</span><span class="en">How do studies report missed spam against blocked real messages?</span></p>
+        <div class="ansr"><span class="big"><span class="ar">أخطاء متعاكسة</span><span class="en">Opposite mistakes</span></span><p class="small"><span class="ar">النموذج اللي يمسك سبام أكثر يحجب رسائل حقيقية أكثر، ومين هو يتغير حسب الدراسة. (سلايد 9، أنت)</span><span class="en">The model that catches more spam also blocks more real messages, and which one changes by study. (Slide 9, you)</span></p></div>
+      </div>
+    </div>
+
+    <h3><span class="ar">كيف اشتغلنا</span><span class="en">How the review worked</span></h3>
+    <ol class="steps">
+      <li class="bm" id="m1" data-ar="البحث: 4 قواعد بيانات" data-en="Search: four databases"><h4><span class="ar">البحث</span><span class="en">Search</span></h4><p><span class="ar">IEEE Xplore و ScienceDirect و ACM Digital Library و Google Scholar، من 2011 إلى 2026، بإطار PRISMA 2020.</span><span class="en">IEEE Xplore, ScienceDirect, ACM Digital Library and Google Scholar, 2011 to 2026, following PRISMA 2020.</span></p></li>
+      <li class="bm" id="m2" data-ar="شروط الدخول والاستبعاد" data-en="Inclusion and exclusion rules"><h4><span class="ar">الفرز</span><span class="en">Screening</span></h4><p><span class="ar">ندخل: أوراق مجلات ومؤتمرات تختبر نماذج تقليدية على SMS إنجليزي. نستبعد: المراجعات، بيانات الإيميل والسوشال ميديا، والدراسات اللي فيها تعلم عميق بس.</span><span class="en">In: journal and conference papers testing traditional classifiers on English SMS. Out: reviews, email or social media data, and deep-learning-only studies.</span></p></li>
+      <li class="bm" id="m3" data-ar="11 + 5 + 5 = 21 دراسة" data-en="11 + 5 + 5 = 21 studies"><h4><span class="ar">21 دراسة</span><span class="en">21 studies</span></h4><p><span class="ar">11 من البحث الأول، و 5 من تحديث IEEE، و 5 من بحث مركّز على مقارنة NB و LR مباشرة.</span><span class="en">11 from the first searches, 5 from an IEEE update, and 5 from a focused search for direct NB against LR comparisons.</span></p></li>
+      <li class="bm" id="m4" data-ar="فحص الجودة: 18 و 9 و 14 و 20 من 21" data-en="Quality check: 18, 9, 14, 20 of 21"><h4><span class="ar">فحص الجودة</span><span class="en">Quality check</span></h4><p><span class="ar">4 أسئلة لكل دراسة: البيانات مسمّاة (18 من 21)، المعالجة مشروحة بشكل يقدر أحد يعيده (9 من 21)، طريقة الاختبار مشروحة (14)، مقاييس غير الدقة (20).</span><span class="en">Four questions per study: dataset named (18 of 21), text processing detailed enough to repeat (9 of 21), testing explained (14), metrics beyond accuracy (20).</span></p></li>
+      <li class="bm" id="m5" data-ar="الاستخراج والمقارنة" data-en="Extract and compare"><h4><span class="ar">الاستخراج والمقارنة</span><span class="en">Extract and compare</span></h4><p><span class="ar">سجّلنا البيانات والمعالجة والنموذج والنتائج من كل دراسة. ما جمعنا الأرقام في رقم واحد لأن كل دراسة تعالج النص بطريقة مختلفة.</span><span class="en">We recorded the data, processing, model and results of each study. We did not pool numbers into one figure, because each study processes text differently.</span></p></li>
+      <li class="bm" id="m6" data-ar="الفجوات والتوصيات" data-en="Gaps and fixes"><h4><span class="ar">الفجوات والحلول</span><span class="en">Gaps and fixes</span></h4><p><span class="ar">أغلب الدراسات تختبر على بيانات 2011. الحلول: مقارنة عادلة، مقاييس صادقة، وبيانات جديدة. (سلايد 10، مؤمن)</span><span class="en">Most studies test on 2011 data. Fixes: fair comparisons, honest metrics, fresh data. (Slide 10, Moamen)</span></p></li>
+    </ol>
+
+    <div class="grid2" style="margin-top:22px">
+      <div class="card nbk bm" id="nbhow" data-ar="كيف يشتغل Naive Bayes" data-en="How Naive Bayes works">
+        <h3 class="nbc">Naive Bayes (NB)</h3>
+        <p><span class="ar">يحسب كم مرة كل كلمة تطلع في السبام وكم مرة في الرسائل العادية، وبعدين يجمع هالأدلة لكل رسالة. كلمة "naive" لأنه يفترض إن الكلمات مستقلة عن بعض. سريع جدا وخفيف.</span><span class="en">It counts how often each word appears in spam and in normal messages, then combines that evidence for each message. "Naive" because it assumes the words are independent of each other. Very fast and light.</span></p>
+      </div>
+      <div class="card lrk bm" id="lrhow" data-ar="كيف يشتغل Logistic Regression" data-en="How Logistic Regression works">
+        <h3 class="lrc">Logistic Regression (LR)</h3>
+        <p><span class="ar">يتعلم وزن لكل كلمة أو خاصية، يجمع الأوزان، ويحوّل المجموع لاحتمال إن الرسالة سبام (من 0 إلى 1). لو الاحتمال فوق الحد، يحجبها. سهل تفسيره وسريع.</span><span class="en">It learns a weight for each word or feature, adds them up, and turns the sum into a probability that the message is spam (0 to 1). Above the cut-off, it is blocked. Easy to interpret and fast.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 9 -->
+<section class="band" id="s9">
+  <div class="wrap">
+    <div class="sec-h"><h2><span class="ar">سلايد 9: الأخطاء المتعاكسة</span><span class="en">Slide 9: Opposite mistakes</span></h2><span class="tag"><span class="ar">سلايدك</span><span class="en">Your slide</span></span></div>
+    <div class="key"><span class="ar">احفظ هالجملة: الفلتر يغلط بطريقتين، يفوّت سبام أو يحجب رسالة حقيقية. واللي يمسك سبام أكثر، يحجب رسائل حقيقية أكثر.</span><span class="en">Remember one sentence: a filter fails in two ways, it misses spam or blocks a real message, and the one that catches more spam also blocks more real messages.</span></div>
+
+    <div class="grid2">
+      <div class="card bm" id="k-miss" data-ar="الغلطة الأولى: سبام فلت" data-en="Mistake 1: missed spam">
+        <h3><span class="ar">الغلطة الأولى: سبام فلت</span><span class="en">Mistake 1: missed spam</span></h3>
+        <p><span class="ar">رسالة احتيال توصل لصندوقك. اسمها العلمي <b>false negative</b>. كل ما قلّت، زاد <b>recall</b> (نسبة السبام اللي انمسك).</span><span class="en">A scam lands in your inbox. The technical name is a <b>false negative</b>. The fewer there are, the higher the <b>recall</b> (the share of spam caught).</span></p>
+      </div>
+      <div class="card bm" id="k-block" data-ar="الغلطة الثانية: رسالة حقيقية انحجبت" data-en="Mistake 2: blocked real message">
+        <h3><span class="ar">الغلطة الثانية: رسالة حقيقية انحجبت</span><span class="en">Mistake 2: blocked real message</span></h3>
+        <p><span class="ar">مثل رمز التحقق من البنك ما يوصلك. اسمها <b>false positive</b>. نسبتها من كل الرسائل العادية اسمها <b>false positive rate</b>، مثل 19 من 965 = 1.97%.</span><span class="en">Like your bank's verification code never arriving. It is a <b>false positive</b>. Its share of all normal messages is the <b>false positive rate</b>, for example 19 of 965 = 1.97%.</span></p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px"><span class="ar">جرّبها بنفسك: مصفوفة الالتباس لكل نموذج</span><span class="en">Try it: the confusion matrix for each model</span></h3>
+    <p class="mut"><span class="ar">كل الأرقام في السلايد جاية من هالجدول. اختر دراسة ونموذج:</span><span class="en">Every number on the slide comes from this table. Pick a study and model:</span></p>
+    <div class="mx" id="mx">
+      <div>
+        <div class="pick" role="group" aria-label="Study and model">
+          <button type="button" data-k="tnb" aria-pressed="true">Thoyyibah NB</button>
+          <button type="button" data-k="tlr" aria-pressed="false">Thoyyibah LR</button>
+          <button type="button" data-k="enb" aria-pressed="false">Eşidir NB</button>
+          <button type="button" data-k="elr" aria-pressed="false">Eşidir LR</button>
+        </div>
+        <div class="cm" aria-live="polite">
+          <div></div><div class="h">Flagged as spam</div><div class="h">Let through</div>
+          <div class="rh">Real spam<br>(150)</div>
+          <div class="c hit"><b id="c-tp">136</b><span>Caught (true positive)</span></div>
+          <div class="c miss"><b id="c-fn">14</b><span>Missed spam (false negative)</span></div>
+          <div class="rh">Real normal<br>(965)</div>
+          <div class="c block"><b id="c-fp">19</b><span>Blocked real message (false positive)</span></div>
+          <div class="c ok"><b id="c-tn">946</b><span>Delivered correctly (true negative)</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="mets">
+          <div class="met"><span><span class="ar">Recall: نسبة السبام اللي انمسك</span><span class="en">Recall: spam caught</span></span><b id="m-rec">90.67%</b><code id="f-rec">136 ÷ 150</code></div>
+          <div class="met"><span><span class="ar">FPR: نسبة الحقيقي اللي انحجب</span><span class="en">FPR: real messages blocked</span></span><b id="m-fpr">1.97%</b><code id="f-fpr">19 ÷ 965</code></div>
+          <div class="met"><span><span class="ar">Precision: من اللي انحجب، كم سبام فعلا</span><span class="en">Precision: of blocked, how many are spam</span></span><b id="m-pre">87.7%</b><code id="f-pre">136 ÷ 155</code></div>
+          <div class="met"><span>F1</span><b id="m-f1">89.2%</b><span><span class="ar">يوازن بين الاثنين</span><span class="en">balances the two</span></span></div>
+          <div class="met"><span><span class="ar">Accuracy: كل الصح من 1,115</span><span class="en">Accuracy: all correct of 1,115</span></span><b id="m-acc">97.04%</b><code id="f-acc">1,082 ÷ 1,115</code></div>
+        </div>
+        <p class="small mut" style="margin-top:10px"><span class="ar">Recall و FPR من الدراسات نفسها (والتقرير). Precision و F1 و Accuracy حسبناها من نفس الأعداد، فهي للفهم مو مكتوبة على السلايد.</span><span class="en">Recall and FPR are reported by the studies (and our report). Precision, F1 and accuracy are computed from the same counts, for understanding; they are not on the slide.</span></p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px"><span class="ar">الأربعة مع بعض</span><span class="en">All four side by side</span></h3>
+    <div class="tbl">
+      <table>
+        <thead><tr><th><span class="ar">الدراسة والنموذج</span><span class="en">Study and model</span></th><th class="num"><span class="ar">سبام انمسك</span><span class="en">Spam caught</span></th><th class="num"><span class="ar">سبام فلت</span><span class="en">Missed</span></th><th class="num"><span class="ar">حقيقي انحجب</span><span class="en">Blocked</span></th><th class="num">Recall</th><th class="num">FPR</th><th class="num">Precision</th><th class="num">F1</th><th class="num">Accuracy</th></tr></thead>
+        <tbody>
+          <tr><td>Thoyyibah <span class="nbc">NB</span></td><td class="num"><b>136</b></td><td class="num">14</td><td class="num"><b>19</b></td><td class="num">90.67%</td><td class="num">1.97%</td><td class="num">87.7%</td><td class="num">89.2%</td><td class="num">97.04%</td></tr>
+          <tr><td>Thoyyibah <span class="lrc">LR</span></td><td class="num"><b>127</b></td><td class="num">23</td><td class="num"><b>1</b></td><td class="num">84.67%</td><td class="num">0.10%</td><td class="num">99.2%</td><td class="num">91.4%</td><td class="num">97.85%</td></tr>
+          <tr><td>Eşidir <span class="nbc">NB</span></td><td class="num"><b>119</b></td><td class="num">31</td><td class="num"><b>0</b></td><td class="num">79.33%</td><td class="num">0%</td><td class="num">100%</td><td class="num">88.5%</td><td class="num">97.22%</td></tr>
+          <tr><td>Eşidir <span class="lrc">LR</span></td><td class="num"><b>138</b></td><td class="num">12</td><td class="num"><b>10</b></td><td class="num">92.00%</td><td class="num">1.04%</td><td class="num">93.2%</td><td class="num">92.6%</td><td class="num">98.03%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid3" style="margin-top:16px">
+      <div class="card bm" id="c-acc" data-ar="الدقة تخفي الفرق (أقل من نقطة)" data-en="Accuracy hides the difference">
+        <h4><span class="ar">ليش "الدقة ما كانت بتوريك هالاختيار"؟</span><span class="en">Why "accuracy would never have shown you this choice"</span></h4>
+        <p><span class="ar">في الدراستين الفرق في الدقة أقل من نقطة وحدة (97.04% ضد 97.85%، و 97.22% ضد 98.03%). لكن الأخطاء مختلفة تماما: 19 رسالة محجوبة ضد 1. الدقة ترص الغلطتين في رقم واحد فتخفي هالفرق.</span><span class="en">In both studies accuracy differs by less than one point (97.04% against 97.85%, and 97.22% against 98.03%). Yet the mistakes are completely different: 19 blocked messages against 1. Accuracy merges both mistakes into one number and hides that.</span></p>
+      </div>
+      <div class="card bm" id="c-size" data-ar="ليش نفس حجم الاختبار 150 و 965" data-en="Why the same test size 150 and 965">
+        <h4><span class="ar">ليش الاختبارين نفس الحجم؟</span><span class="en">Why the same test size?</span></h4>
+        <p><span class="ar">الدراستين استخدمت نفس بيانات 2011 (5,574 رسالة) وخلّت 20% للاختبار: 1,115 رسالة، منها 150 سبام (13.45%) و 965 عادية. يعني حجم واحد، بس الرسائل نفسها مو بالضرورة نفسها.</span><span class="en">Both used the same 2011 collection (5,574 messages) and held out 20% for testing: 1,115 messages, 150 spam (13.45%) and 965 normal. Same size, but not necessarily the same messages.</span></p>
+      </div>
+      <div class="card bm" id="c-flip" data-ar="ليش النتيجة تنقلب بين الدراستين" data-en="Why the result flips between studies">
+        <h4><span class="ar">ليش النتيجة تنقلب؟</span><span class="en">Why does it flip?</span></h4>
+        <p><span class="ar">كل دراسة اختارت رسائل اختبار مختلفة، وعالجت النص بطريقة مختلفة (Eşidir مثلا استخدم <span class="nw">TF-IDF</span> مع معالجة لعدم توازن الفئات). التقرير يقول إن الاختلاف ممكن سببه اختلاف رسائل الاختبار. وهذا يربط بسلايد 8: المعالجة تغيّر النتائج.</span><span class="en">Each study used different test messages and processed the text differently (Eşidir, for example, used TF-IDF with class-imbalance handling). Our report says the difference may come from the different messages in each test set. It links to slide 8: processing changes results.</span></p>
+      </div>
+      <div class="card bm" id="c-law" data-ar="مو قانون: دراسة Al Aufi" data-en="Not a law: the Al Aufi study">
+        <h4><span class="ar">هل النمط دايما صحيح؟</span><span class="en">Is the pattern always true?</span></h4>
+        <p><span class="ar">لا. في دراسة Al Aufi وزملائه (2025)، NB مسك 140 وحجب 15 (1.55%)، و LR مسك 130 وحجب 20 (2.07%)، يعني NB أحسن في الاثنين. بس أرقام الدقة فيها ما طابقت مصفوفاتها، فما اعتمدناها في السلايد. النقطة: لازم تشوف نوع الغلطة، مو بس رقم واحد.</span><span class="en">No. In Al Aufi et al. (2025), NB caught 140 and blocked 15 (1.55%); LR caught 130 and blocked 20 (2.07%), so NB was better on both. But its accuracy figures did not match its own matrices, so we did not use it on the slide. The point stands: look at the type of mistake, not one number.</span></p>
+      </div>
+      <div class="card bm" id="c-thr" data-ar="الحد (threshold) يغيّر الموازنة" data-en="The threshold changes the trade-off">
+        <h4><span class="ar">نقدر ناخذ الاثنين؟</span><span class="en">Can we have both?</span></h4>
+        <p><span class="ar">جزئيا. النموذجين يعطون احتمال، ونحجب لو فوق حد معيّن. لو نزّلنا الحد نمسك سبام أكثر ونحجب حقيقي أكثر، ولو رفعناه العكس. خصائص أفضل (سلايد 8) تحسّن الاثنين، لكن الموازنة تبقى.</span><span class="en">Partly. Both models give a probability and block above a cut-off. Lower the cut-off and you catch more spam but block more real messages; raise it and the reverse. Better features (slide 8) improve both, but a trade-off remains.</span></p>
+      </div>
+      <div class="card bm" id="c-vote" data-ar="منطق التصويت: البنك ضد القريب الكبير" data-en="Vote logic: bank vs elderly relative">
+        <h4><span class="ar">منطق التصويت</span><span class="en">The vote logic</span></h4>
+        <p><span class="ar">الخيار A = NB في Thoyyibah (136 و 19)، والخيار B = LR (127 و 1). للبنك: رسالة محجوبة أخطر، فأغلب الناس تختار B. لقريب كبير بالسن يضغط كل رابط: السبام اللي يفلت أخطر، فيميلون لـ A. ما فيه جواب واحد صح.</span><span class="en">Option A = Thoyyibah NB (136 and 19); option B = LR (127 and 1). For a bank, a blocked message hurts more, so most pick B. For an elderly relative who clicks every link, missed spam hurts more, so people lean to A. There is no single right answer.</span></p>
+      </div>
+    </div>
+    <p class="small mut" style="margin-top:12px"><span class="ar">المصدر: Thoyyibah (2025) الأشكال 5 و 7، Eşidir (2025) الشكل 5، والتقرير قسم 5 (RQ3). Eşidir مكتوبة بالتركي لكنها تختبر على بيانات SMS الإنجليزية نفسها.</span><span class="en">Sources: Thoyyibah (2025) Figs. 5 and 7, Eşidir (2025) Fig. 5, and our report, Section 5 (RQ3). The Eşidir paper is written in Turkish but tests on the same English SMS collection.</span></p>
+  </div>
+</section>
+
+<!-- SCRIPT -->
+<section class="band zone" id="script">
+  <div class="wrap">
+    <div class="sec-h"><h2><span class="ar">سكريبت سلايد 9 والتصويت</span><span class="en">Slide 9 script and the vote</span></h2><span class="tag"><span class="ar">لك</span><span class="en">Yours</span></span></div>
+    <p class="lead" style="color:var(--ink)"><span class="ar">نفس سكريبت الفريق، معدّل بعد التبديل: تبدأ بـ "Thank you, Salam" وتسلّم لمؤمن. احفظ أول جملة وآخر جملة حرفيا.</span><span class="en">The team script, adapted after the swap: you open with "Thank you, Salam" and hand over to Moamen. Learn the first and last line word for word.</span></p>
+
+    <div class="script bm" id="sc9" data-ar="سكريبت سلايد 9" data-en="Script: slide 9">
+      <div class="sh"><h3><span class="ar">السكريبت: سلايد 9</span><span class="en">Script: slide 9</span></h3><span class="time"><span class="ar">حوالي دقيقتين، التصويت 30 ثانية</span><span class="en">about 2 minutes, vote 30 seconds</span></span><button type="button" class="btn copy" data-c="t9"><span class="ar">نسخ</span><span class="en">Copy</span></button></div>
+      <ol class="lines" id="t9">
+        <li><span class="cue">CLICK, OPEN</span><span class="say">Thank you, Salam. Our third question is about mistakes.</span><span class="mean ar">شكرا سلام. سؤالنا الثالث عن الأخطاء.</span></li>
+        <li><span class="say">A spam filter can go wrong in two ways. It can miss spam, so the scam lands in your inbox. Or it can block a real message, like your bank's verification code.</span><span class="mean ar">الفلتر يغلط بطريقتين: يفوّت سبام فيوصلك الاحتيال، أو يحجب رسالة حقيقية مثل رمز التحقق من البنك.</span></li>
+        <li><span class="say">These two studies report both kinds. Both test sets are the same size: 150 spam and 965 normal messages.</span><span class="mean ar">هالدراستين تعرض النوعين. والاختبارين نفس الحجم: 150 سبام و 965 رسالة عادية.</span></li>
+        <li><span class="cue">POINT LEFT</span><span class="say">In Thoyyibah, 2025, Naive Bayes catches 136 of the 150 spam. Logistic Regression catches 127. But Naive Bayes also blocks 19 real messages, about 2 percent, while Logistic Regression blocks just one.</span><span class="mean ar">في Thoyyibah، NB يمسك 136 من 150، و LR يمسك 127. بس NB يحجب 19 رسالة حقيقية (تقريبا 2%)، و LR وحدة بس.</span></li>
+        <li><span class="cue">POINT RIGHT</span><span class="say">In Eşidir, 2025, it flips. Logistic Regression catches more spam, 138 against 119, but it blocks 10 real messages. Naive Bayes blocks none.</span><span class="mean ar">في Eşidir تنقلب: LR يمسك أكثر (138 ضد 119) بس يحجب 10، و NB ما يحجب ولا وحدة.</span></li>
+        <li><span class="cue">PAUSE</span><span class="say">So whichever model catches more spam also blocks more real messages. And which model that is changes from study to study.</span><span class="mean ar">يعني اللي يمسك سبام أكثر يحجب حقيقي أكثر، ومين هو يتغير من دراسة لدراسة.</span></li>
+        <li class="vote"><span class="cue">VOTE</span><span class="say">Now, your turn. Imagine you are choosing the filter for a bank's text messages. Option A catches 136 spam but blocks 19 real messages. Option B catches 127 spam and blocks only one.</span><span class="mean ar">الحين دوركم. تخيلوا تختارون فلتر لرسائل بنك. A يمسك 136 ويحجب 19. B يمسك 127 ويحجب وحدة.</span></li>
+        <li class="vote"><span class="cue">HANDS</span><span class="say">Hands up for A. Hands up for B. Most of you chose B.</span><span class="mean ar">ارفعوا يدكم لـ A. ولـ B. (عدّ تقريبي وقل النتيجة بصوت، مثلا: أغلبكم اختار B).</span></li>
+        <li class="vote"><span class="say">Now imagine the same phone belongs to an elderly relative who clicks every link. Would you change your vote?</span><span class="mean ar">طيب تخيلوا نفس الجوال لقريب كبير بالسن يضغط على كل رابط. بتغيرون تصويتكم؟</span></li>
+        <li><span class="cue">PAUSE</span><span class="say">That is the point. There is no single right answer, and an accuracy score would never have shown you this choice.</span><span class="mean ar">هذي هي الفكرة. ما فيه جواب واحد صح، ورقم الدقة ما كان بيوريكم هالاختيار أبدا.</span></li>
+        <li><span class="cue">HAND OVER</span><span class="say">So what is missing from this research, and what should change? Moamen.</span><span class="mean ar">طيب، وش الناقص في هالأبحاث ووش لازم يتغير؟ مؤمن.</span></li>
+      </ol>
+      <div class="short"><b><span class="ar">لو ما أحد رفع يده:</span><span class="en">If nobody raises a hand:</span></b><span class="say">No takers? Most people pick B, because a blocked bank code hurts more than one extra spam.</span><span class="mean ar">ما فيه أحد؟ أغلب الناس تختار B، لأن رمز بنك محجوب أضر من سبام زيادة. (وكمّل بجملة القريب الكبير)</span></div>
+      <div class="short"><b><span class="ar">نسخة مختصرة لو الوقت ضيق (بدون تصويت):</span><span class="en">Short version if time is tight (no vote):</span></b><span class="say">A filter can miss spam or block real messages. In Thoyyibah, Naive Bayes catches more spam, 136 against 127, but blocks 19 real messages against one. In Eşidir it flips. So the model that catches more spam also blocks more real messages, and accuracy hides this choice.</span></div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3><span class="ar">نطق الأسماء</span><span class="en">Saying the names</span></h3>
+        <div class="pron">
+          <div><b>Thoyyibah</b><span>toy-YEE-bah</span></div>
+          <div><b>Eşidir</b><span>eh-shee-DEER</span></div>
+          <div><b>Naive Bayes</b><span>nah-EEV BAYZ</span></div>
+          <div><b>Şenol</b><span>sheh-NOL (slide 8)</span></div>
+          <div><b>Soysaldı Şahin</b><span>soy-sal-DUH sha-HEEN (slide 8)</span></div>
+        </div>
+      </div>
+      <div>
+        <h3><span class="ar">كيف تقدّم أحسن</span><span class="en">How to deliver it well</span></h3>
+        <div class="card">
+          <ul>
+            <li><span class="ar">أشّر على اليسار ثم اليمين، جملة لكل دراسة.</span><span class="en">Point left, then right: one sentence per study.</span></li>
+            <li><span class="ar">وقّف ثانيتين بعد "it flips" وبعد جملة النمط.</span><span class="en">Pause two seconds after "it flips" and after the pattern sentence.</span></li>
+            <li><span class="ar">ارفع يدك أنت وأنت تقول "Hands up for A"، الناس تقلّدك.</span><span class="en">Raise your own hand as you say "Hands up for A"; people copy you.</span></li>
+            <li><span class="ar">قل نتيجة التصويت بصوت. مؤمن يرجع لها في السطر الختامي.</span><span class="en">Say the vote result out loud. Moamen refers back to it in the closing line.</span></li>
+            <li><span class="ar">خلّ التصويت 30 ثانية بس.</span><span class="en">Keep the vote to 30 seconds.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="script bm" id="scme" data-ar="سكريبت: جزئيتي في العرض" data-en="Script: my part of the talk">
+      <div class="sh"><h3><span class="ar">لو سألوك: وش جزئيتك؟</span><span class="en">If asked: what was your part?</span></h3><span class="time"><span class="ar">حوالي 25 ثانية</span><span class="en">about 25 seconds</span></span><button type="button" class="btn copy" data-c="tme"><span class="ar">نسخ</span><span class="en">Copy</span></button></div>
+      <ol class="lines" id="tme">
+        <li><span class="say">In our talk I present the third finding: the mistakes.</span><span class="mean ar">في العرض أقدّم النتيجة الثالثة: الأخطاء.</span></li>
+        <li><span class="say">Most papers report accuracy, but a spam filter can fail in two different ways. So I focus on the two studies that report both kinds of mistake, Thoyyibah and Eşidir.</span><span class="mean ar">أغلب الأوراق تعرض الدقة، بس الفلتر يغلط بطريقتين، فركزت على الدراستين اللي تعرض النوعين.</span></li>
+        <li><span class="say">They show that the two models make opposite mistakes, and the vote lets the audience feel that choice. It leads to our closing message: choose the classifier by the mistake you can afford.</span><span class="mean ar">توضح إن النموذجين يغلطون بعكس بعض، والتصويت يخلي الجمهور يحس بالاختيار، وهذا يوصلنا للرسالة الختامية.</span></li>
+      </ol>
+      <div class="short mut"><span class="ar">لو سألوك عن مهامك في كتابة المراجعة نفسها، اذكر بس اللي سويته فعلا (مثل البحث أو الفرز أو استخراج البيانات أو المراجعة) بجملة وحدة.</span><span class="en">If asked about your tasks in writing the review itself, mention only what you actually did (such as searching, screening, data extraction or checking) in one sentence.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="band" id="team">
+  <div class="wrap">
+    <h2><span class="ar">التبديل: مين يقدّم وش</span><span class="en">The swap: who presents what</span></h2>
+    <p class="lead"><span class="ar">العرض 10 دقائق و 12 سلايد. بعد ما بدّلت مع سلام:</span><span class="en">The talk is 10 minutes and 12 slides. After you swapped with Salam:</span></p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th><span class="ar">المتحدث</span><span class="en">Speaker</span></th><th><span class="ar">السلايدات</span><span class="en">Slides</span></th><th class="num"><span class="ar">الوقت</span><span class="en">Time</span></th><th><span class="ar">المهمة</span><span class="en">Job</span></th></tr></thead>
+        <tbody>
+          <tr><td>Fadhlallah Almohammed</td><td><bdi>1 to 3</bdi></td><td class="num">1:45</td><td><span class="ar">رسالة السبام في البداية وفخ الـ 87%</span><span class="en">The spam text cold open and the 87% trap</span></td></tr>
+          <tr><td>Hassan Alkhamis</td><td><bdi>4 to 6</bdi></td><td class="num">2:00</td><td><span class="ar">الأسئلة وطريقة البحث وجودة الدراسات</span><span class="en">Questions, search method, study quality</span></td></tr>
+          <tr><td>Salam Al-Awa</td><td><bdi>7 to 8</bdi></td><td class="num">2:30</td><td><span class="ar">ما فيه فائز، والمعالجة أهم</span><span class="en">No winner; the pipeline matters</span></td></tr>
+          <tr class="me"><td>Ahmed Al-Nasser</td><td>9</td><td class="num">2:00</td><td><span class="ar">الأخطاء المتعاكسة مع التصويت</span><span class="en">Opposite mistakes, with the vote</span></td></tr>
+          <tr><td>Moamen Rabah</td><td><bdi>10 to 12</bdi></td><td class="num">1:45</td><td><span class="ar">الفجوات والخلاصة والسطر الختامي</span><span class="en">Gaps, conclusion, closing line</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card bm" id="lines" data-ar="الجمل اللي لازم تتغير بعد التبديل" data-en="Lines that must change after the swap" style="margin-top:18px">
+      <h3><span class="ar">جمل لازم الفريق يغيّرها (ذكّرهم)</span><span class="en">Lines the team must change (remind them)</span></h3>
+      <ul>
+        <li><b>Hassan, slide 6:</b> <span class="say">"as Ahmed will show"</span> <span class="ar">تصير</span><span class="en">becomes</span> <span class="say">"as Salam will show"</span>, <span class="ar">والتسليم</span><span class="en">and the handover</span> <span class="say">"So, which classifier actually wins? Salam."</span></li>
+        <li><b>Salam, end of slide 8:</b> <span class="say">"But even F1 hides something: the kind of mistake each model makes. Ahmed."</span></li>
+        <li><b>Ahmed, slide 9:</b> <span class="say">"Thank you, Salam."</span> <span class="ar">ثم تسلّم:</span><span class="en">then hand over:</span> <span class="say">"...what should change? Moamen."</span></li>
+        <li><b>Moamen, slide 10:</b> <span class="say">"Thank you, Salam."</span> <span class="ar">تصير</span><span class="en">becomes</span> <span class="say">"Thank you, Ahmed."</span> <span class="ar">والسطر الختامي يرجع لتصويتك.</span><span class="en">His closing line refers back to your vote.</span></li>
+      </ul>
+    </div>
+    <div class="card bm" id="qaowners" data-ar="مين يجاوب أي سؤال" data-en="Who answers which question" style="margin-top:12px">
+      <h3><span class="ar">مين يجاوب في وقت الأسئلة</span><span class="en">Who answers in Q&amp;A</span></h3>
+      <p><span class="ar">القاعدة: اللي قدّم السلايد يجاوب عنه، وحسن يجاوب عن الطريقة. بعد التبديل:</span><span class="en">Rule: whoever presented the slide answers it; Hassan takes method questions. After the swap:</span></p>
+      <ul>
+        <li><span class="say">"Which would you deploy?"</span> <b><span class="ar">أنت</span><span class="en">you</span></b></li>
+        <li><span class="say">"Can you compare numbers across studies?"</span> <span class="ar">و</span><span class="en">and</span> <span class="say">"Precision, recall, F1?"</span> <b><span class="ar">سلام</span><span class="en">Salam</span></b></li>
+        <li><span class="say">"Why only NB and LR?"</span>, <span class="say">"What are your limits?"</span> <b><span class="ar">حسن</span><span class="en">Hassan</span></b>; <span class="say">"Why not deep learning?"</span> <b><span class="ar">مؤمن</span><span class="en">Moamen</span></b>; <span class="say">"Where does 87% come from?"</span> <b><span class="ar">فضل الله</span><span class="en">Fadhlallah</span></b></li>
+      </ul>
+      <p class="small mut" style="margin:6px 0 0"><span class="ar">ولو سؤال عن الأخطاء أو Recall أو المصفوفة، غالبا بيجيك أنت.</span><span class="en">Anything about mistakes, recall or the confusion matrix will most likely come to you.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- QA -->
+<section class="band zone" id="qa">
+  <div class="wrap">
+    <h2><span class="ar">الأسئلة المتوقعة وأجوبتها</span><span class="en">Expected questions and answers</span></h2>
+    <p class="lead" style="color:var(--ink)"><span class="ar">السؤال بالإنجليزي مثل ما بينسأل، والجواب جاهز تقوله، وتحته المعنى بالعربي. خلّ جوابك أقل من 30 ثانية، ولو ما تعرف قل: <span class="say">"our review did not cover that"</span>.</span><span class="en">Each question as it would be asked, with a short answer ready to say. Keep answers under 30 seconds; if unsure, say "our review did not cover that".</span></p>
+    <div class="qabar">
+      <button type="button" class="btn" id="qaHide"><span class="ar">وضع التدريب: اخفِ الأجوبة</span><span class="en">Practice mode: hide answers</span></button>
+      <button type="button" class="btn" id="qaShow"><span class="ar">اعرض كل الأجوبة</span><span class="en">Show all answers</span></button>
+    </div>
+    <div class="qg"><h3><span class="tag"><span class="ar">سلايدك</span><span class="en">Your slide</span></span><span class="ar">على سلايد 9 والأخطاء</span><span class="en">On slide 9 and mistakes</span></h3><div id="qa-mine"></div></div>
+    <div class="qg"><h3><span class="tag soft"><span class="ar">عام</span><span class="en">General</span></span><span class="ar">على المراجعة كاملة (جزئيات زملائك)</span><span class="en">On the whole review (your teammates' parts)</span></h3><div id="qa-all"></div></div>
+  </div>
+</section>
+
+<!-- DECK -->
+<section class="band" id="deck">
+  <div class="wrap">
+    <h2><span class="ar">كل السلايدات في نظرة</span><span class="en">Every slide at a glance</span></h2>
+    <p class="lead"><span class="ar">مين يقدّم، الفكرة، الأرقام، و"لو سألوك".</span><span class="en">Who presents, the point, the numbers, and "if asked".</span></p>
+    <div class="deck" id="deckList"></div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="band zone" id="numbers">
+  <div class="wrap">
+    <h2><span class="ar">كل رقم في السلايدات ومعناه</span><span class="en">Every number on the slides and what it means</span></h2>
+    <p class="lead" style="color:var(--ink)"><span class="ar">اكتب الرقم أو كلمة.</span><span class="en">Type a number or a word.</span></p>
+    <div class="search"><label for="nq" class="mut small"><span class="ar">بحث</span><span class="en">Search</span></label><input id="nq" type="search" inputmode="search" placeholder="1.97"></div>
+    <div class="tbl"><table id="ntab"><thead><tr><th><span class="ar">الرقم</span><span class="en">Number</span></th><th><span class="ar">معناه</span><span class="en">What it means</span></th><th><span class="ar">سلايد</span><span class="en">Slide</span></th><th aria-label="Bookmark"></th></tr></thead><tbody id="nbody"></tbody></table></div>
+  </div>
+</section>
+
+<!-- TERMS -->
+<section class="band" id="terms">
+  <div class="wrap">
+    <h2><span class="ar">المصطلحات بكلام بسيط</span><span class="en">Terms in plain words</span></h2>
+    <div class="terms" id="termList"></div>
+  </div>
+</section>
+
+<!-- CHECK -->
+<section class="band zone" id="check">
+  <div class="wrap">
+    <h2><span class="ar">قبل العرض بساعة</span><span class="en">One hour before you present</span></h2>
+    <div class="grid2">
+      <div>
+        <h3><span class="ar">تقدر تقول هذي بدون ما تطالع؟</span><span class="en">Can you say these without looking?</span> <span class="prog" id="prog"></span></h3>
+        <ul class="ck" id="ck">
+          <li><label><input type="checkbox" id="ck1"><span><span class="ar">نوعين الأخطاء بأمثلة: سبام فلت، ورمز بنك انحجب</span><span class="en">The two mistakes with examples: missed spam, blocked bank code</span></span></label></li>
+          <li><label><input type="checkbox" id="ck2"><span><span class="ar">Thoyyibah: 136 و 127، و 19 (1.97%) و 1 (0.10%)</span><span class="en">Thoyyibah: 136 and 127; 19 (1.97%) and 1 (0.10%)</span></span></label></li>
+          <li><label><input type="checkbox" id="ck3"><span><span class="ar">Eşidir: 119 و 138، و 0 و 10 (1.04%)</span><span class="en">Eşidir: 119 and 138; 0 and 10 (1.04%)</span></span></label></li>
+          <li><label><input type="checkbox" id="ck4"><span><span class="ar">جملة النمط: اللي يمسك أكثر يحجب أكثر</span><span class="en">The pattern sentence: catches more, blocks more</span></span></label></li>
+          <li><label><input type="checkbox" id="ck5"><span><span class="ar">التصويت: A و B، القريب الكبير، وجملة "No takers"</span><span class="en">The vote: A and B, the elderly relative, the "No takers" line</span></span></label></li>
+          <li><label><input type="checkbox" id="ck6"><span><span class="ar">البداية "Thank you, Salam" والتسليم لمؤمن</span><span class="en">Opening "Thank you, Salam" and the handover to Moamen</span></span></label></li>
+          <li><label><input type="checkbox" id="ck7"><span><span class="ar">جواب "Which would you deploy?"</span><span class="en">The answer to "Which would you deploy?"</span></span></label></li>
+          <li><label><input type="checkbox" id="ck8"><span><span class="ar">رسائل العرض الثلاث وفخ الـ 87%</span><span class="en">The talk's three messages and the 87% trap</span></span></label></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span class="ar">الرسائل الثلاث (سلايد 11) والسطر الختامي</span><span class="en">The three messages (slide 11) and the closing line</span></h3>
+        <div class="card">
+          <ul>
+            <li><b><span class="ar">ما فيه فائز:</span><span class="en">No winner:</span></b> <span class="ar">لا NB ولا LR أفضل دايما.</span><span class="en">neither NB nor LR is consistently better.</span></li>
+            <li><b><span class="ar">المعالجة أولا:</span><span class="en">Pipeline first:</span></b> <span class="ar">طريقة معالجة النص أهم من النموذج.</span><span class="en">how the text is processed matters more than the classifier.</span></li>
+            <li><b><span class="ar">انتبه للأخطاء:</span><span class="en">Watch the mistakes:</span></b> <span class="ar">الدقة تخفي إن النموذجين يغلطون بشكل مختلف.</span><span class="en">accuracy hides that the two models make different errors.</span></li>
+          </ul>
+          <p class="say" style="margin:12px 0 0;font-weight:600">"Don't ask which classifier is best; ask which mistake you can afford."</p>
+        </div>
+        <h3 style="margin-top:18px"><span class="ar">لو ما تعرف الجواب</span><span class="en">If you do not know an answer</span></h3>
+        <div class="card"><p class="say" style="margin:0">"Good question. Our review did not cover that, but it is a good direction for future work."</p></div>
+      </div>
+    </div>
+    <footer style="margin-top:30px"><span class="ar">مبني من التقرير النهائي (AI_Principles_Full_Report_FINAL.pdf)، والسلايدات، وسكريبتات المتحدثين. Precision و F1 و Accuracy في سلايد 9 محسوبة من أعداد الدراسات.</span><span class="en">Built from the final report (AI_Principles_Full_Report_FINAL.pdf), the slides and the speaker scripts. Precision, F1 and accuracy for slide 9 are computed from the studies' counts.</span></footer>
+  </div>
+</section>
+</main>
+
+<div class="fab">
+  <a class="btn" href="#start" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 8h-5v6h-4v-6H5z"/></svg></a>
+  <button type="button" class="btn" id="savedBtn" aria-expanded="false" aria-controls="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span class="ar">المحفوظات</span><span class="en">Saved</span> <span id="savedN">0</span></button>
+</div>
+<aside id="saved" hidden>
+  <h3><span><span class="ar">المحفوظات</span><span class="en">Saved</span></span><button type="button" class="btn" id="savedClose"><span class="ar">إغلاق</span><span class="en">Close</span></button></h3>
+  <ul id="savedList"></ul>
+</aside>
+
+<script>
+{
+const P='smshub:';
+const get=(k,d)=>{try{const v=localStorage.getItem(P+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* unit squares */
+for(const u of document.querySelectorAll('.u[data-n]')){const n=+u.dataset.n;u.innerHTML=n?'<i></i>'.repeat(n):'<em>none</em>';}
+
+/* confusion matrix */
+const MX={tnb:[136,14,19,946],tlr:[127,23,1,964],enb:[119,31,0,965],elr:[138,12,10,955]};
+const pct=(a,b,d)=>b?(a/b*100).toFixed(d)+'%':'n/a';
+const fmt=n=>n.toLocaleString('en-US');
+const showMx=k=>{
+  const [tp,fn,fp,tn]=MX[k];
+  $('c-tp').textContent=tp;$('c-fn').textContent=fn;$('c-fp').textContent=fp;$('c-tn').textContent=tn;
+  $('m-rec').textContent=pct(tp,tp+fn,2);$('f-rec').textContent=`${tp} ÷ 150`;
+  $('m-fpr').textContent=fp?pct(fp,fp+tn,2):'0%';$('f-fpr').textContent=`${fp} ÷ 965`;
+  $('m-pre').textContent=pct(tp,tp+fp,1);$('f-pre').textContent=`${tp} ÷ ${tp+fp}`;
+  $('m-f1').textContent=(2*tp/(2*tp+fn+fp)*100).toFixed(1)+'%';
+  $('m-acc').textContent=pct(tp+tn,1115,2);$('f-acc').textContent=`${fmt(tp+tn)} ÷ 1,115`;
+  for(const b of document.querySelectorAll('.pick button'))b.setAttribute('aria-pressed',String(b.dataset.k===k));
+  put('mx',k);
+};
+for(const b of document.querySelectorAll('.pick button'))b.addEventListener('click',()=>showMx(b.dataset.k));
+showMx(MX[get('mx','tnb')]?get('mx','tnb'):'tnb');
+
+/* data */
+const QA={
+mine:[
+{q:"Which model would you deploy?",qa:"أي نموذج بتستخدم فعليا؟",a:"It depends on the cost of each mistake. For bank codes, I would favour fewer blocked messages, like option B. For protecting people who click scam links, I would favour catching more spam, like option A. And the threshold can also be tuned to move that balance.",aa:"يعتمد على تكلفة كل غلطة. لرسائل البنك أفضّل حجب أقل مثل B. لحماية ناس يضغطون روابط الاحتيال أفضّل مسك سبام أكثر مثل A. ونقدر نعدّل الحد عشان نحرك الموازنة."},
+{q:"What is a false positive in this context?",qa:"وش يعني false positive هنا؟",a:"A real, normal message that the filter wrongly blocks as spam, like a bank verification code. A false negative is the opposite: spam that gets through.",aa:"رسالة عادية حقيقية الفلتر حجبها بالغلط كأنها سبام، مثل رمز تحقق البنك. و false negative العكس: سبام يفلت."},
+{q:"What does 1.97% mean on the slide?",qa:"وش معنى 1.97% في السلايد؟",a:"It is the false positive rate: 19 blocked out of 965 normal messages. LR's 0.10% is 1 out of 965, and Eşidir's 1.04% is 10 out of 965.",aa:"معدل الحجب الخاطئ: 19 محجوبة من 965 رسالة عادية. و 0.10% هي 1 من 965، و 1.04% هي 10 من 965."},
+{q:"Why are both test sets exactly 150 spam and 965 normal?",qa:"ليش الاختبارين بالضبط 150 سبام و 965 عادية؟",a:"Both studies used the same 2011 SMS Spam Collection, 5,574 messages, and kept 20% for testing. That is 1,115 messages, with the same spam share as the full data, about 13%. Same size, but not necessarily the same messages.",aa:"الدراستين استخدمت نفس بيانات 2011 (5,574) وخلّت 20% للاختبار: 1,115 رسالة بنفس نسبة السبام تقريبا 13%. نفس الحجم، بس مو بالضرورة نفس الرسائل."},
+{q:"Why do the results flip between the two studies?",qa:"ليش النتيجة تنقلب بين الدراستين؟",a:"Each study picked different test messages and processed the text differently. Our report notes the difference may come from the different messages in each test set. That is also why our slide 8 says the pipeline matters more than the classifier.",aa:"كل دراسة اختارت رسائل اختبار مختلفة وعالجت النص بطريقة مختلفة. التقرير يقول إن السبب ممكن يكون اختلاف رسائل الاختبار. وعشان كذا سلايد 8 يقول المعالجة أهم من النموذج."},
+{q:"Which model had the higher accuracy?",qa:"أي نموذج دقته أعلى؟",a:"Logistic Regression in both studies, but by less than one point: about 97.0 against 97.9 in Thoyyibah, and 97.2 against 98.0 in Eşidir. Yet the mistakes are very different. That is exactly why accuracy hides the choice.",aa:"LR في الدراستين، بس بفرق أقل من نقطة: تقريبا 97.0 ضد 97.9، و 97.2 ضد 98.0. ومع ذلك الأخطاء مختلفة جدا، وهذا بالضبط ليش الدقة تخفي الاختيار."},
+{q:"Is it always true that the model that catches more spam blocks more real messages?",qa:"هل دايما اللي يمسك أكثر يحجب أكثر؟",a:"No, it is what these two studies show. In Al Aufi and colleagues, Naive Bayes was better on both: it caught 140 and blocked 15, while LR caught 130 and blocked 20. But that paper's accuracy figures did not match its own matrices, so we did not put it on the slide.",aa:"لا، هذا اللي توضحه الدراستين. في دراسة Al Aufi، NB كان أحسن في الاثنين: مسك 140 وحجب 15، و LR مسك 130 وحجب 20. بس أرقام الدقة فيها ما طابقت مصفوفاتها، فما حطيناها."},
+{q:"Why did you choose only these two studies for slide 9?",qa:"ليش اخترتوا هالدراستين بس لسلايد 9؟",a:"They are the ones that report full confusion matrices for both models, so we can count both kinds of mistake on the same-sized test set. Most studies report only accuracy or F1.",aa:"لأنها اللي تعرض مصفوفة الالتباس كاملة للنموذجين، فنقدر نعد نوعين الأخطاء على اختبار بنفس الحجم. أغلب الدراسات تعرض الدقة أو F1 بس."},
+{q:"What is a confusion matrix?",qa:"وش هي مصفوفة الالتباس؟",a:"A two-by-two table of what the filter did against the truth: spam caught, spam missed, real messages blocked, and real messages delivered. Every number on slide 9 comes from it.",aa:"جدول 2 في 2 يقارن قرار الفلتر بالحقيقة: سبام انمسك، سبام فلت، حقيقي انحجب، حقيقي وصل. كل أرقام سلايد 9 منه."},
+{q:"What is recall, and what are the recall values here?",qa:"وش هو recall وكم قيمه هنا؟",a:"Recall is the share of real spam the filter catches. Thoyyibah: Naive Bayes 90.67%, LR 84.67%. Eşidir: Naive Bayes 79.33%, LR 92%.",aa:"نسبة السبام الحقيقي اللي الفلتر يمسكه. Thoyyibah: NB 90.67% و LR 84.67%. Eşidir: NB 79.33% و LR 92%."},
+{q:"Can't you get both, high recall and few blocked messages?",qa:"ما نقدر ناخذ الاثنين؟",a:"Partly. Both models output a probability, and we block above a cut-off. Moving the cut-off trades one mistake for the other. Better features improve both, but some trade-off always remains.",aa:"جزئيا. النموذجين يعطون احتمال ونحجب فوق حد. تحريك الحد يبدّل غلطة بغلطة. خصائص أفضل تحسّن الاثنين، بس تبقى موازنة."},
+{q:"Which mistake is worse?",qa:"أي غلطة أسوأ؟",a:"It depends on the user. A blocked bank code can lock someone out of their account; a missed scam can cost money. That is why the vote changed when we switched to the elderly relative.",aa:"يعتمد على المستخدم. رمز بنك محجوب ممكن يقفل حساب، وسبام فالت ممكن يكلف فلوس. عشان كذا التصويت تغيّر لما تكلمنا عن القريب الكبير."},
+{q:"Where exactly do these numbers come from?",qa:"من وين بالضبط جت هالأرقام؟",a:"From the confusion matrices in Thoyyibah 2025, figures 5 and 7, and Eşidir 2025, figure 5. Our report lists them in Section 5 under the third research question.",aa:"من مصفوفات الالتباس في Thoyyibah الشكلين 5 و 7، و Eşidir الشكل 5. والتقرير يذكرها في القسم 5 تحت السؤال الثالث."},
+{q:"The Eşidir paper is in Turkish. Why is it in an English review?",qa:"ورقة Eşidir بالتركي، ليش هي في مراجعة إنجليزية؟",a:"Our criterion is about the messages, not the paper's language. Eşidir tests on the same English SMS Spam Collection of 5,574 messages, and its results are in figures and tables we could check.",aa:"الشرط على لغة الرسائل مو لغة الورقة. Eşidir يختبر على نفس بيانات SMS الإنجليزية (5,574 رسالة)، ونتائجه في أشكال وجداول قدرنا نتحقق منها."},
+{q:"What is the difference between precision and false positive rate?",qa:"وش الفرق بين precision و false positive rate؟",a:"False positive rate looks at all normal messages: how many were wrongly blocked. Precision looks at all blocked messages: how many were really spam. For Thoyyibah's Naive Bayes, FPR is 1.97% and precision is about 88%.",aa:"FPR من كل الرسائل العادية، كم انحجب غلط. Precision من كل اللي انحجب، كم كان سبام فعلا. في NB عند Thoyyibah، FPR = 1.97% و precision تقريبا 88%."}
+],
+all:[
+{q:"What is a systematic review, and why not train your own model?",qa:"وش هي المراجعة المنهجية، وليش ما دربتوا نموذج؟",w:"Hassan",a:"A systematic review searches the published studies with fixed, written rules, checks their quality, and compares their findings. Our question was what the evidence says about Naive Bayes and Logistic Regression, so reviewing 21 studies answers it better than one more experiment.",aa:"المراجعة المنهجية تبحث في الدراسات المنشورة بقواعد ثابتة ومكتوبة، وتفحص جودتها، وتقارن نتائجها. سؤالنا عن وش تقول الأدلة، فمراجعة 21 دراسة تجاوبه أحسن من تجربة وحدة زيادة."},
+{q:"Why only Naive Bayes and Logistic Regression?",qa:"ليش NB و LR بس؟",w:"Hassan",a:"They are the two most common traditional baselines: fast, light and easy to interpret. Comparing two let us go deep on the same evidence.",aa:"لأنها أشهر نموذجين تقليديين: سريعين وخفيفين وسهل تفسيرهم. ومقارنة اثنين خلتنا نتعمق في نفس الأدلة."},
+{q:"Why not deep learning, if it scores 99%?",qa:"ليش ما استخدمتوا التعلم العميق إذا يوصل 99%؟",w:"Moamen",a:"Our scope was traditional methods. Deep models score higher on the old dataset, but they cost more to run and face the same dataset problem. The 2024 study with more than 68,000 messages found every method could be evaded.",aa:"نطاقنا الطرق التقليدية. النماذج العميقة أعلى على البيانات القديمة، بس أغلى ونفس مشكلة البيانات. ودراسة 2024 بأكثر من 68 ألف رسالة لقت إن كل الطرق ممكن تنخدع."},
+{q:"Where does 87% come from?",qa:"من وين جا رقم 87%؟",w:"Fadhlallah",a:"4,827 normal out of 5,574 messages is 86.6%, so labelling everything normal scores about 87% while catching no spam.",aa:"4,827 عادية من 5,574 = 86.6%، فلو قلنا عن كل شي عادي نطلع 87% وما مسكنا ولا سبام."},
+{q:"What is PRISMA?",qa:"وش هو PRISMA؟",w:"Hassan",a:"PRISMA 2020 is the standard guideline for reporting systematic reviews. It shows how records were found, screened, checked for eligibility and included, usually as a flow diagram.",aa:"PRISMA 2020 هو الدليل المعتمد لكتابة المراجعات المنهجية. يوضح كيف لقينا السجلات وفرزناها وتحققنا من أهليتها وأدخلناها، عادة برسم تدفق."},
+{q:"How did you end up with 21 studies?",qa:"كيف وصلتوا لـ 21 دراسة؟",w:"Hassan",a:"11 from the initial searches of four databases, 5 from an early IEEE update for newer work, and 5 from a focused IEEE search for direct NB against LR comparisons. In that focused search, 10 records came back, 2 were excluded and 3 of the 8 eligible were already in.",aa:"11 من البحث الأول، 5 من تحديث IEEE، و 5 من بحث مركّز على مقارنة NB و LR. البحث المركّز رجّع 10، استبعدنا 2، ومن 8 مؤهلة 3 كانت موجودة أصلا."},
+{q:"Which databases and years did you search?",qa:"وش قواعد البيانات والسنوات؟",w:"Hassan",a:"IEEE Xplore, ScienceDirect, ACM Digital Library and Google Scholar, from 2011 to 2026, with terms like SMS spam combined with machine learning, Naive Bayes and Logistic Regression.",aa:"IEEE Xplore و ScienceDirect و ACM و Google Scholar من 2011 إلى 2026، بكلمات مثل SMS spam مع machine learning و Naive Bayes و Logistic Regression."},
+{q:"What were your inclusion and exclusion criteria?",qa:"وش شروط الإدخال والاستبعاد؟",w:"Hassan",a:"We included journal and conference papers testing traditional classifiers on English SMS spam. We excluded reviews, studies on other data such as email or social media, and deep-learning-only studies.",aa:"أدخلنا أوراق مجلات ومؤتمرات تختبر نماذج تقليدية على سبام SMS إنجليزي. استبعدنا المراجعات، وبيانات الإيميل والسوشال ميديا، والدراسات اللي تعلم عميق بس."},
+{q:"How did you check study quality? What does 9 of 21 mean?",qa:"كيف فحصتوا الجودة؟ وش معنى 9 من 21؟",w:"Hassan",a:"Four questions: is the dataset named, is the text processing detailed enough to repeat, is the testing method explained, and are metrics beyond accuracy reported. Only 9 of 21 described their processing well enough to repeat, which matters because processing changes results.",aa:"4 أسئلة: البيانات مسمّاة؟ المعالجة مشروحة بشكل نقدر نعيده؟ طريقة الاختبار مشروحة؟ فيه مقاييس غير الدقة؟ 9 من 21 بس شرحت المعالجة كفاية، وهذا مهم لأن المعالجة تغيّر النتائج."},
+{q:"Can you compare numbers across studies?",qa:"تقدرون تقارنون الأرقام بين الدراسات؟",w:"Salam",a:"No, and we don't. Datasets, splits and measures differ, so each card gives that study's verdict only. That is why fair comparisons is one of our three fixes.",aa:"لا، وما سويناها. البيانات والتقسيم والمقاييس تختلف، فكل بطاقة تعطي حكم دراستها بس. وعشان كذا المقارنة العادلة من الحلول الثلاثة."},
+{q:"Explain precision, recall and F1.",qa:"اشرح precision و recall و F1.",w:"Salam",a:"Recall: share of real spam caught. Precision: share of flagged messages that really are spam. F1: one score that balances the two.",aa:"Recall نسبة السبام اللي انمسك. Precision نسبة اللي انحجب وهو سبام فعلا. F1 رقم يوازن بينهم."},
+{q:"What are TF-IDF and character trigrams?",qa:"وش هو TF-IDF والـ character trigrams؟",w:"Salam",a:"TF-IDF scores whole words by how distinctive they are. Character trigrams split text into overlapping three-letter pieces, which helps with misspelled spam like cla1m. In Soysaldı Şahin, trigrams gave 94.32% spam F1 against 91.58%, plus 2.74 points with the same model and data.",aa:"TF-IDF يقيّم الكلمات حسب تميزها. الـ trigrams تقسم النص لقطع من 3 حروف متداخلة، وهذا يساعد مع السبام المكتوب غلط مثل cla1m. عند Soysaldı Şahin عطت 94.32% ضد 91.58%، يعني +2.74."},
+{q:"Şenol got 98.9% with LR. Doesn't that prove LR is better?",qa:"Şenol طلع 98.9% مع LR، ما يثبت إن LR أفضل؟",w:"Salam",a:"No. That study did not test Naive Bayes at all, so it says nothing about NB against LR. It shows what a strong pipeline, bag-of-words with quantile scaling, can reach.",aa:"لا. الدراسة ما اختبرت NB أصلا، فما تقول شي عن المقارنة. توضح وش توصل له معالجة قوية."},
+{q:"Why is relying on the 2011 dataset a problem?",qa:"ليش الاعتماد على بيانات 2011 مشكلة؟",w:"Moamen",a:"Spam keeps changing. In 2013 researchers found near-duplicate messages in it, which inflate results. In 2024 a new set of more than 68,000 messages showed shallow models struggling. Yet most of our 21 studies still test on 2011 data.",aa:"السبام يتغير. في 2013 لقوا رسائل شبه مكررة ترفع النتائج. وفي 2024 بيانات جديدة بأكثر من 68 ألف رسالة ورّت إن النماذج البسيطة تتعب. ومع ذلك أغلب دراساتنا لسه على بيانات 2011."},
+{q:"What are the limitations of your review?",qa:"وش حدود مراجعتكم؟",w:"Hassan",a:"21 studies, a search weighted toward IEEE, only five direct head-to-head comparisons, and uneven reporting: only 9 of 21 detail their text processing. Also, full-text screening of a broad IEEE rerun was still in progress, with 111 decisions pending.",aa:"21 دراسة، بحث يميل لـ IEEE، 5 مقارنات مباشرة بس، وتقارير غير متساوية (9 من 21). وفرز بحث IEEE الواسع كان لسه شغال و 111 قرار معلّق."},
+{q:"What should future research do?",qa:"وش لازم تسوي الأبحاث الجاية؟",w:"Moamen",a:"Three fixes: fair comparisons, running both models on the same data and pipeline; honest metrics, reporting missed spam and false alarms, not just accuracy; and fresh data, testing on newer, larger message sets.",aa:"3 حلول: مقارنة عادلة بنفس البيانات والمعالجة، مقاييس صادقة تعرض السبام الفالت والحجب الخاطئ، وبيانات جديدة أكبر."},
+{q:"Why only English messages?",qa:"ليش الرسائل الإنجليزية بس؟",w:"Hassan",a:"To keep the comparison fair. Different languages need different text processing, which would add another source of difference on top of the classifier.",aa:"عشان المقارنة تكون عادلة. اللغات المختلفة تحتاج معالجة مختلفة، وهذا يضيف سبب اختلاف ثاني فوق النموذج."},
+{q:"How recent are the studies?",qa:"قد إيش الدراسات حديثة؟",w:"Hassan",a:"All 21 are from 2022 to 2026: one from 2022, two from 2023, four from 2024, nine from 2025 and five from 2026.",aa:"كلها من 2022 إلى 2026: وحدة 2022، ثنتين 2023، أربع 2024، تسع 2025، وخمس 2026."},
+{q:"The Aulia study: are the F1 numbers right?",qa:"دراسة Aulia: أرقام F1 صحيحة؟",w:"Salam",a:"The original paper gives F1 of 84% for Naive Bayes and 89.04% for Logistic Regression. Section 5.3 of our report has this right; the appendix table has the two values swapped. The slide uses recall, which is not affected.",aa:"الورقة الأصلية: F1 لـ NB 84% و LR 89.04%. القسم 5.3 في التقرير صح، والجدول في الملحق بدّل القيمتين. السلايد يستخدم recall فما يتأثر."},
+{q:"What is the one takeaway of your talk?",qa:"وش الخلاصة بجملة وحدة؟",w:"Moamen",a:"Don't ask which classifier is best; ask which mistake you can afford.",aa:"لا تسأل أي نموذج أفضل، اسأل أي غلطة تقدر تتحملها."}
+]};
+
+const DECK=[
+{n:1,w:"Fadhlallah",t:"Title",en:"A systematic review of traditional machine learning methods for SMS spam detection. Opens by reading the spam text aloud: a fake £1,000 prize with a bit.ly link.",ar:"العنوان. يبدأ بقراءة رسالة السبام بصوت عالي.",nums:"",ask:""},
+{n:2,w:"Fadhlallah",t:"Agenda",en:"Five steps: the problem, how we reviewed, what we found, what is missing, conclusion.",ar:"خمس خطوات: المشكلة، الطريقة، النتائج، الناقص، الخلاصة.",nums:"",ask:""},
+{n:3,w:"Fadhlallah",t:"The 87% trap",en:"A filter that catches no spam can still score 87% accuracy, because it calls everything normal.",ar:"فلتر ما يمسك ولا سبام يطلع دقته 87%.",nums:"4,827 normal + 747 spam = 5,574 messages; 4,827 ÷ 5,574 = 86.6%; spam is 13 in every 100.",ask:"Asks the room whether they would trust an 87% accurate filter."},
+{n:4,w:"Hassan",t:"Three research questions",en:"Performance: does NB or LR perform better, and consistently? Pipeline: how do text processing and features change results? Mistakes: how do studies report missed spam against blocked real messages?",ar:"ثلاثة أسئلة: الأداء، المعالجة، الأخطاء.",nums:"21 studies.",ask:""},
+{n:5,w:"Hassan",t:"PRISMA-guided search",en:"Four databases searched, 2011 to 2026, giving 21 primary studies.",ar:"بحث بإطار PRISMA في 4 قواعد بيانات.",nums:"11 initial + 5 early IEEE update + 5 focused IEEE = 21. IEEE Xplore, ScienceDirect, ACM Digital Library, Google Scholar.",ask:"Broad IEEE rerun: 182 records, 54 excluded, 128 to full text, 17 eligible, 111 pending."},
+{n:6,w:"Hassan",t:"Study quality",en:"Only 9 of 21 studies describe their text processing well enough to repeat.",ar:"9 من 21 بس تشرح المعالجة بشكل يتكرر.",nums:"Dataset named 18/21; text processing detailed 9/21; testing explained 14/21; metrics beyond accuracy 20/21.",ask:"Codes: Y yes, P partial, N no, U unverified."},
+{n:7,w:"Salam",t:"No consistent winner",en:"Across five head-to-head studies: NB ahead twice, LR once, one split, one tie.",ar:"ما فيه فائز ثابت.",nums:"Sandeep 2025 accuracy NB 97.22% vs LR 94.35%. Aulia 2025 recall NB 72.00% vs LR 80.75%. Kry and Ravindran 2025 recall NB 85.58% vs LR 81.92%. V. Jain 2024 recall NB 0.9833 vs 0.9722, spam F1 0.9516 vs 0.9831 (split). Ahmed et al. 2025 F1 0.74 both (tie).",ask:"The studies do not even use the same measure."},
+{n:8,w:"Salam",t:"The pipeline matters more",en:"How the text is processed changes results more than which classifier is chosen.",ar:"المعالجة أهم من النموذج.",nums:"Soysaldı Şahin 2026, LR, spam F1: character trigrams 94.32% vs TF-IDF 91.58%, +2.74 points. Şenol 2026: LR with bag-of-words and quantile scaling, 98.9% accuracy, 95.6% F1.",ask:"Şenol did not test NB."},
+{n:9,w:"Ahmed",mine:1,t:"Opposite mistakes",en:"NB and LR make opposite mistakes on the same-sized test set.",ar:"سلايدك: الأخطاء المتعاكسة مع التصويت.",nums:"Thoyyibah: caught NB 136, LR 127; blocked NB 19 (1.97%), LR 1 (0.10%). Eşidir: caught NB 119, LR 138; blocked NB 0 (0%), LR 10 (1.04%). Test sets: 150 spam, 965 normal.",ask:"Which would you deploy? It depends on which mistake costs more."},
+{n:10,w:"Moamen",t:"The data gap",en:"Most evidence rests on one 2011 dataset while spam keeps changing. Fixes: fair comparisons, honest metrics, fresh data.",ar:"أغلب الأدلة على بيانات 2011.",nums:"2011 dataset of 5,574; 2013 near-duplicates found; 2017 call for shared datasets; 2019 review of 83 studies, ML in 49%; 2020 to 21 deep learning 98.9 to 99.4%; 2024 68,000+ messages, shallow models struggle; 2025 to 26 most of our studies still use 2011 data.",ask:""},
+{n:11,w:"Moamen",t:"Conclusion",en:"Choose the classifier by the mistake you can least afford. No winner; pipeline first; watch the mistakes.",ar:"الخلاصة: ما فيه فائز، المعالجة أولا، انتبه للأخطاء.",nums:"",ask:""},
+{n:12,w:"Moamen",t:"Closing",en:"Don't ask which classifier is best; ask which mistake you can afford. Ties back to your vote.",ar:"السطر الختامي يرجع لتصويتك.",nums:"",ask:""}
+];
+
+const NUMS=[
+["5,574","3, 10","Messages in the 2011 SMS Spam Collection.","عدد رسائل بيانات 2011."],
+["4,827 / 747","3","Normal / spam messages in that collection.","العادية / السبام."],
+["87% (86.6%)","3","Accuracy of a filter that calls everything normal: 4,827 ÷ 5,574.","دقة فلتر يقول كل شي عادي."],
+["13 in 100","3","Share of spam in the collection (747 ÷ 5,574 = 13.4%).","نسبة السبام."],
+["3","4","Research questions: performance, pipeline, mistakes.","أسئلة البحث الثلاثة."],
+["21","4, 5, 6","Primary studies in the review.","عدد الدراسات الأساسية."],
+["4","5","Databases: IEEE Xplore, ScienceDirect, ACM DL, Google Scholar.","قواعد البيانات."],
+["2011 to 2026","5","Years covered by the search.","سنوات البحث."],
+["11 + 5 + 5","5","Initial searches + early IEEE update + focused IEEE search.","مصادر الدراسات الـ 21."],
+["182 / 54 / 128 / 17 / 111","report","Broad IEEE rerun: records / excluded / to full text / eligible / pending.","أرقام بحث IEEE الواسع."],
+["10 / 2 / 8 / 3","report","Focused search: records / excluded (no English) / eligible / already included.","أرقام البحث المركّز."],
+["18/21","6","Studies that name their dataset.","دراسات تسمّي بياناتها."],
+["9/21","6","Studies that detail text processing well enough to repeat.","دراسات تشرح المعالجة كفاية."],
+["14/21","6","Studies that explain their testing method.","دراسات تشرح الاختبار."],
+["20/21","6","Studies that report metrics beyond accuracy.","دراسات فيها مقاييس غير الدقة."],
+["97.22% / 94.35%","7","Sandeep 2025 accuracy: NB / LR (NB ahead).","Sandeep: الدقة."],
+["72.00% / 80.75%","7","Aulia 2025 spam recall: NB / LR (LR ahead).","Aulia: الاسترجاع."],
+["85.58% / 81.92%","7","Kry and Ravindran 2025 spam recall: NB / LR (NB ahead).","Kry و Ravindran."],
+["0.9833 / 0.9722","7","V. Jain 2024 recall: NB / LR.","Jain: الاسترجاع."],
+["0.9516 / 0.9831","7","V. Jain 2024 spam F1: NB / LR (so a split).","Jain: F1، نتيجة منقسمة."],
+["0.74","7","Ahmed et al. 2025 spam F1 for both models (tie).","تعادل."],
+["94.32% / 91.58%","8","Soysaldı Şahin 2026 LR spam F1: character trigrams / TF-IDF.","trigrams ضد TF-IDF."],
+["+2.74","8","Points gained from changing only the features.","الفرق من تغيير الخصائص."],
+["98.9% / 95.6%","8","Şenol 2026 LR accuracy / F1 with bag-of-words and quantile scaling.","Şenol: الدقة و F1."],
+["150 / 965","9","Spam / normal messages in each slide-9 test set (1,115 total, 20% of 5,574).","حجم اختبار سلايد 9."],
+["136 / 127","9","Thoyyibah: spam caught by NB / LR (recall 90.67% / 84.67%).","Thoyyibah: السبام المنمسك."],
+["19 (1.97%)","9","Thoyyibah NB: real messages blocked, 19 ÷ 965.","Thoyyibah NB: المحجوب."],
+["1 (0.10%)","9","Thoyyibah LR: real messages blocked, 1 ÷ 965.","Thoyyibah LR: المحجوب."],
+["119 / 138","9","Eşidir: spam caught by NB / LR (recall 79.33% / 92%).","Eşidir: السبام المنمسك."],
+["0 (0%)","9","Eşidir NB: real messages blocked.","Eşidir NB: المحجوب."],
+["10 (1.04%)","9","Eşidir LR: real messages blocked, 10 ÷ 965.","Eşidir LR: المحجوب."],
+["14 / 23 / 31 / 12","9 (derived)","Spam missed: Thoyyibah NB / LR, Eşidir NB / LR.","السبام الفالت."],
+["140 / 15, 130 / 20","report","Al Aufi 2025: NB caught / blocked, LR caught / blocked (NB better on both).","Al Aufi: NB أحسن في الاثنين."],
+["83 / 49%","10","2019 review: studies reviewed / share using machine learning.","مراجعة 2019."],
+["98.9 to 99.4%","10","Deep learning accuracy on the old dataset, 2020 to 2021.","التعلم العميق."],
+["68,000+","10","Messages in the 2024 dataset (61% normal, 39% spam); shallow models struggle.","بيانات 2024."],
+["84% / 89.04%","report","Aulia F1, NB / LR, in the original paper (appendix table has them swapped).","F1 الصحيح لدراسة Aulia."]
+];
+
+const TERMS=[
+["SMS spam / ham","Spam: unwanted, often scam messages. Ham: normal, wanted messages.","السبام رسائل مزعجة أو احتيال، والـ ham الرسائل العادية."],
+["Systematic review","Finding and comparing published studies with fixed, written rules.","مراجعة الدراسات المنشورة بقواعد ثابتة ومكتوبة."],
+["PRISMA 2020","The standard guide for reporting a systematic review, with a flow diagram.","الدليل المعتمد لكتابة المراجعة المنهجية."],
+["Primary study","An original study with its own experiment, not a review.","دراسة أصلية فيها تجربتها، مو مراجعة."],
+["Quality appraisal","Checking each study with the same questions; codes Y, P, N, U.","فحص كل دراسة بنفس الأسئلة."],
+["Naive Bayes","Combines word evidence for spam vs normal, assuming words are independent.","يجمع أدلة الكلمات ويفترض استقلالها."],
+["Logistic Regression","Weights the features and turns the sum into a probability of spam.","يوزن الخصائص ويحولها لاحتمال سبام."],
+["Traditional ML","Classic, lighter models such as NB, LR, SVM, Random Forest; not deep learning.","نماذج كلاسيكية أخف، مو تعلم عميق."],
+["Pipeline","Everything done to the text before the model: cleaning, features, scaling.","كل اللي يصير للنص قبل النموذج."],
+["Bag-of-words","Represents a message by which words appear and how often.","تمثيل الرسالة بالكلمات اللي فيها وتكرارها."],
+["TF-IDF","Weighs words higher when they are frequent in a message but rare overall.","يعطي وزن أعلى للكلمة المتكررة بالرسالة والنادرة عموما."],
+["Character trigrams","Overlapping three-letter chunks; they still work on tricks like cla1m.","قطع من 3 حروف متداخلة؛ تقاوم الكتابة المتلاعبة."],
+["Quantile scaling","Rescales feature values by their ranks to a common range.","يعيد توزيع القيم حسب ترتيبها."],
+["Confusion matrix","Table of caught spam, missed spam, blocked real and delivered real.","جدول المنمسك والفالت والمحجوب والواصل."],
+["True positive","Spam correctly caught.","سبام انمسك صح."],
+["False negative","Spam that got through (missed).","سبام فلت."],
+["False positive","Real message wrongly blocked.","رسالة حقيقية انحجبت غلط."],
+["Recall","Share of real spam caught: TP ÷ (TP + FN).","نسبة السبام المنمسك."],
+["False positive rate","Share of real messages blocked: FP ÷ (FP + TN).","نسبة الحقيقي المحجوب."],
+["Precision","Of blocked messages, the share that is really spam.","من المحجوب، كم سبام فعلا."],
+["F1","One score balancing precision and recall.","رقم يوازن الدقة والاسترجاع."],
+["Accuracy","Share of all decisions that are right; misleading when spam is rare.","نسبة القرارات الصح؛ تضلل لما السبام قليل."],
+["Class imbalance","One class is much smaller (spam is about 13%).","فئة أصغر بكثير (السبام 13%)."],
+["Threshold","The probability cut-off above which a message is blocked.","الحد اللي فوقه تنحجب الرسالة."],
+["Train/test split","Learn on part of the data, test on the rest (here 80/20).","تتعلم على جزء وتختبر على الباقي."],
+["Cross-validation","Repeating the split several times (for example 10 folds) and averaging.","تكرار التقسيم عدة مرات وأخذ المتوسط."],
+["Near-duplicates","Almost identical messages that can sit in both train and test and inflate scores.","رسائل شبه متطابقة ترفع النتائج."],
+["Evasion","Spammers changing messages so filters miss them.","تغيير الرسائل عشان تفلت من الفلتر."]
+];
+
+/* render */
+const qaHtml=(g,x,i)=>`<details class="qa bm" id="q-${g}-${i+1}" data-en="${esc(x.q)}" data-ar="${esc(x.qa)}" open><summary><span class="qn">${i+1}</span><span class="qt"><span class="say">${x.q}</span><span class="ar sub">${x.qa}</span>${x.w?`<span class="w"><span class="ar">يجاوب عادة: </span><span class="en">Usually answered by </span>${x.w}</span>`:''}</span></summary><div class="ans"><p class="say">${x.a}</p><p class="ar">${x.aa}</p></div></details>`;
+for(const g of Object.keys(QA))$('qa-'+g).innerHTML=QA[g].map((x,i)=>qaHtml(g,x,i)).join('');
+
+$('deckList').innerHTML=DECK.map(d=>`<div class="sl bm${d.mine?' mine':''}" id="d${d.n}" data-en="Slide ${d.n}: ${esc(d.t)}" data-ar="سلايد ${d.n}: ${esc(d.t)}"><div class="no">${d.n}</div><div><h4>${d.t} <span class="who">(${d.w})</span>${d.mine?' <span class="tag"><span class="ar">أنت</span><span class="en">You</span></span>':''}</h4><p class="say" style="text-align:start">${d.en}</p><p class="ar">${d.ar}</p>${d.nums?`<p class="nums say" style="text-align:start">${d.nums}</p>`:''}${d.ask?`<p class="ask"><b><span class="ar">لو سألوك:</span><span class="en">If asked:</span></b> <span class="say">${d.ask}</span></p>`:''}</div></div>`).join('');
+
+$('nbody').innerHTML=NUMS.map((r,i)=>`<tr class="bm" id="n${i+1}" data-en="${esc(r[0])}" data-ar="${esc(r[0])}"><td>${r[0]}</td><td><span class="en">${r[2]}</span><span class="ar">${r[3]}</span><span class="ar small mut" style="display:block">${r[2]}</span></td><td class="s">${r[1]}</td><td class="b"></td></tr>`).join('');
+
+$('termList').innerHTML=TERMS.map((t,i)=>`<div class="term bm" id="g${i+1}" data-en="${esc(t[0])}" data-ar="${esc(t[0])}"><h4><bdi>${t[0]}</bdi></h4><p class="en">${t[1]}</p><p class="ar">${t[2]}</p></div>`).join('');
+
+/* bookmarks */
+const saved=new Set(get('bm',[]));
+const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+for(const el of document.querySelectorAll('.bm')){
+  const b=document.createElement('button');
+  b.type='button';b.className='bmb';b.innerHTML=icon;b.title='Bookmark';
+  b.setAttribute('aria-label','Bookmark');b.setAttribute('aria-pressed',String(saved.has(el.id)));
+  const host=el.tagName==='DETAILS'?el.querySelector('summary'):el.tagName==='TR'?el.querySelector('td.b'):el;
+  host.appendChild(b);
+}
+const panel=$('saved'),list=$('savedList'),btn=$('savedBtn');
+const renderSaved=()=>{
+  const l=document.body.dataset.lang;
+  const els=[...saved].map(id=>document.getElementById(id)).filter(Boolean);
+  $('savedN').textContent=els.length;
+  list.innerHTML=els.length?els.map(el=>`<li><a href="#${el.id}">${esc(el.dataset[l]||el.dataset.en||el.id)}</a><button type="button" class="rm" data-id="${el.id}" aria-label="Remove">×</button></li>`).join(''):`<li class="mut">${l==='ar'?'ما حفظت شي للحين. اضغط أيقونة الشريط جنب أي معلومة.':'Nothing saved yet. Tap the ribbon icon next to any fact.'}</li>`;
+};
+const setBm=(id,on)=>{if(on)saved.add(id);else saved.delete(id);put('bm',[...saved]);const el=document.getElementById(id);const b=el&&el.querySelector('.bmb');if(b)b.setAttribute('aria-pressed',String(on));renderSaved();};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.bmb');
+  if(b){e.preventDefault();e.stopPropagation();const el=b.closest('.bm');setBm(el.id,!saved.has(el.id));return;}
+  const rm=e.target.closest('.rm');
+  if(rm){setBm(rm.dataset.id,false);return;}
+  const a=e.target.closest('a[href^="#"]');
+  if(a){const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.tagName==='DETAILS')t.open=true;if(panel.contains(a)){panel.hidden=true;btn.setAttribute('aria-expanded','false');}}
+});
+btn.addEventListener('click',()=>{panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',String(!panel.hidden));});
+$('savedClose').addEventListener('click',()=>{panel.hidden=true;btn.setAttribute('aria-expanded','false');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus();}});
+
+/* language */
+const setLang=l=>{
+  document.body.dataset.lang=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+  put('lang',l);renderSaved();
+};
+for(const b of document.querySelectorAll('[data-l]'))b.addEventListener('click',()=>setLang(b.dataset.l));
+setLang(get('lang','ar'));
+
+/* copy */
+document.addEventListener('click',async e=>{
+  const c=e.target.closest('.copy');if(!c)return;
+  const text=[...document.querySelectorAll('#'+c.dataset.c+' .say')].map(s=>s.textContent.trim()).join('\n\n');
+  const old=c.innerHTML;
+  try{await navigator.clipboard.writeText(text);c.textContent=document.body.dataset.lang==='ar'?'تم النسخ':'Copied';}
+  catch(err){c.textContent=document.body.dataset.lang==='ar'?'ما قدرت أنسخ':'Copy blocked';}
+  setTimeout(()=>{c.innerHTML=old},1600);
+});
+
+/* Q&A practice */
+$('qaHide').addEventListener('click',()=>{for(const d of document.querySelectorAll('.qa'))d.open=false;});
+$('qaShow').addEventListener('click',()=>{for(const d of document.querySelectorAll('.qa'))d.open=true;});
+
+/* number search */
+const nq=$('nq'),rows=[...document.querySelectorAll('#nbody tr')];
+nq.addEventListener('input',()=>{const v=nq.value.trim().toLowerCase().replace(/,/g,'');for(const r of rows)r.hidden=!!v&&!r.textContent.toLowerCase().replace(/,/g,'').includes(v);});
+
+/* checklist */
+const ck=get('ck',{});const boxes=[...document.querySelectorAll('#ck input')];
+const upd=()=>{const n=boxes.filter(b=>b.checked).length;$('prog').textContent=`${n}/${boxes.length}`;};
+for(const b of boxes){b.checked=!!ck[b.id];b.addEventListener('change',()=>{ck[b.id]=b.checked;put('ck',ck);upd();});}
+upd();
+
+const openHash=()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS')t.open=true;};
+window.addEventListener('hashchange',openHash);openHash();
+}
+</script>
+</body>
+</html>

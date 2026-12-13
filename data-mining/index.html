@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Household energy study hub</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1f,#e9ecf8);--mut:light-dark(#4a5272,#a6aecb);
+--zone:light-dark(#eef2ff,#10152a);--line:light-dark(#d3dbf5,#252d4b);--card:light-dark(#ffffff,#0d1226);
+--co:light-dark(#1240e0,#7d98ff);--cof:light-dark(#1240e0,#4466ff);--va:light-dark(#a9bbff,#2b3e98);--vat:light-dark(#0b0f1f,#ffffff);
+--te:light-dark(#0b0f1f,#e9ecf8);--tet:light-dark(#ffffff,#0a0d18);--acc:light-dark(#d93a0b,#ff7d55);--accz:light-dark(#fff1eb,#2a1610);
+--hf:"Space Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif;--bf:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);overflow-x:clip}
+body[data-lang=ar]{line-height:1.8}
+body[data-lang=ar] .en,body[data-lang=en] .ar{display:none!important}
+h1,h2,h3,h4{font-family:var(--hf);line-height:1.15;margin:0 0 .5em;font-weight:600}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:20px}
+h4{font-size:17px}
+p{margin:0 0 .8em}
+a{color:var(--co)}
+b,strong{font-weight:600}
+.say{direction:ltr;unicode-bidi:isolate}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.zone{background:var(--zone)}
+.lead{font-size:18px;color:var(--mut);max-width:62ch}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+pre,.scroll{overflow-x:auto}
+/* header */
+.top{background:var(--bg);border-bottom:1px solid var(--line);z-index:20}
+@media(min-width:900px){.top{position:sticky;top:0}}
+.strip{background:#1240e0;color:#fff;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.strip b{font-family:var(--hf);font-size:17px}
+.strip .grow{flex:1}
+.lang{display:flex;border:1px solid rgba(255,255,255,.5);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 14px;min-height:32px;display:flex;align-items:center;font:600 14px var(--bf);color:#fff}
+.lang button[aria-pressed=true]{background:#fff;color:#1240e0}
+.lang button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+nav.scroll{display:flex;gap:4px;padding:6px max(5vw,16px);white-space:nowrap;scrollbar-width:thin}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:8px 12px;border-radius:8px}
+nav.scroll a:hover{background:var(--zone)}
+nav.scroll a.me{color:var(--acc)}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:14px;color:var(--mut);margin-bottom:12px}
+.chips{display:flex;flex-direction:column;gap:8px;margin:20px 0}
+.chip{display:flex;gap:10px;align-items:baseline;padding:10px 14px;border-radius:10px;background:var(--zone);font-size:15px}
+.chip.you{background:var(--accz);color:var(--ink)}
+.chip.you b{color:var(--acc)}
+.path{list-style:none;padding:0;margin:0;counter-reset:p;border-top:1px solid var(--line)}
+.path li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.path li::before{content:counter(p);width:26px;height:26px;border-radius:50%;background:var(--cof);color:#fff;display:grid;place-items:center;font:600 13px var(--bf);flex:none}
+.path a{color:var(--ink);text-decoration:none;font-weight:500;flex:1}
+.path a:hover{color:var(--co)}
+.path .min{font-size:13px;color:var(--mut);flex:none}
+/* picture */
+.pic{margin:0;background:var(--zone);border-radius:16px;padding:clamp(16px,2.5vw,28px)}
+.pic h3{font-size:18px;margin-bottom:14px}
+.year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;direction:ltr}
+.year span{height:46px;display:grid;place-items:center;font:600 13px var(--bf);border-radius:4px;position:relative}
+.tr{background:var(--cof);color:#fff}.va{background:var(--va);color:var(--vat)}.te{background:var(--te);color:var(--tet)}
+.year .ex::after{content:"";position:absolute;bottom:-9px;left:50%;translate:-50% 0;border:6px solid transparent;border-top-color:var(--acc)}
+.leg{display:grid;gap:6px;margin:16px 0 18px;font-size:14px}
+.leg div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+@media(max-width:520px){.row3{grid-template-columns:minmax(0,1fr)}}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.cell .v{font:600 24px var(--hf);display:block;direction:ltr}
+.cell code{font-size:12px;color:var(--mut)}
+.cell.tg{border-color:var(--acc);border-width:2px}
+.cell.tg .v{color:var(--acc)}
+.bars{display:grid;gap:7px;direction:ltr}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14px}
+.bar .t{height:16px;background:var(--line);border-radius:3px;position:relative}
+.bar .t i{display:block;height:100%;background:var(--cof);border-radius:3px}
+.bar.act .t i{background:var(--acc)}
+.bar .t::after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--a);width:2px;background:var(--acc)}
+.bar span:last-child{text-align:right;font-weight:600}
+.cap{font-size:14px;color:var(--mut);margin-top:12px}
+/* sections */
+.sec-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.tag{font:600 13px var(--bf);padding:4px 10px;border-radius:999px;background:var(--accz);color:var(--acc)}
+.key{background:var(--accz);padding:16px 20px;border-radius:12px;font-size:18px;font-weight:500;margin:18px 0 26px;max-width:75ch}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:960px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.grid4{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;position:relative}
+.card h3,.card h4{padding-inline-end:40px}
+.card ul{margin:0;padding-inline-start:1.2em}
+.card li{margin-bottom:6px}
+.box{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;position:relative}
+.box .bh{padding:12px 14px;font:600 17px var(--hf)}
+.box .bh small{display:block;font:500 13px var(--bf);opacity:.85}
+.box .bb{padding:12px 14px;font-size:15px;flex:1}
+.box .q{font-style:italic;color:var(--mut);font-size:14px;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:8px;direction:ltr;text-align:left}
+.slide{direction:ltr}.slide .bb>.ar{display:block;direction:rtl;text-align:right}
+.box .n{font:600 22px var(--hf);display:block;margin-top:6px;direction:ltr;text-align:start}
+.sc{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.steps li.mine{border:2px solid var(--acc)}
+.steps h4::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--cof);color:#fff;font:600 13px var(--bf);margin-inline-end:8px;vertical-align:2px}
+.steps li.mine h4::before{background:var(--acc)}
+.steps p{font-size:15px;margin:0}
+.rq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+@media(max-width:700px){.rq{grid-template-columns:minmax(0,1fr)}}
+.rq .card .ansr{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.big{font:600 clamp(28px,3.4vw,40px)/1 var(--hf);color:var(--co);direction:ltr;display:inline-block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mut)}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.me td{background:var(--accz)}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+/* scripts */
+.script{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:22px 0;position:relative}
+.script .sh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);padding-inline-end:56px}
+.script .sh h3{margin:0;flex:1}
+.time{font-size:13px;color:var(--mut)}
+.btn{all:unset;cursor:pointer;font:600 14px var(--bf);padding:8px 14px;min-height:28px;border-radius:8px;border:1px solid var(--line);color:var(--ink);background:var(--bg);display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--co)}
+.btn:focus-visible,.bmb:focus-visible,nav a:focus-visible,summary:focus-visible,.path a:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.lines{list-style:none;margin:0;padding:6px 18px 12px}
+.lines li{padding:10px 0;border-bottom:1px dashed var(--line)}
+.lines li:last-child{border:0}
+.lines .say{display:block;font-size:17px;line-height:1.6;text-align:left}
+.cue{display:inline-block;font:600 12px var(--bf);color:var(--co);background:var(--zone);padding:2px 8px;border-radius:6px;margin-bottom:4px;direction:ltr}
+.mean{display:block;font-size:15px;color:var(--mut);margin-top:4px;direction:rtl;text-align:right}
+.short{padding:12px 18px 16px;border-top:1px solid var(--line);font-size:15px}
+.short .say{display:block;text-align:left}
+/* bookmarks */
+.bm{position:relative}
+.bmb{all:unset;cursor:pointer;position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;color:var(--mut)}
+.bmb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.bmb:hover{background:var(--zone);color:var(--co)}
+.bmb[aria-pressed=true]{color:var(--acc)}
+.bmb[aria-pressed=true] svg{fill:currentColor}
+summary .bmb,td .bmb{position:static;flex:none}
+.fab{position:fixed;bottom:max(16px,env(safe-area-inset-bottom,0px));inset-inline-end:16px;z-index:30;display:flex;gap:8px}
+.fab .btn{background:var(--ink);color:var(--bg);border:0;box-shadow:0 6px 20px rgba(0,0,0,.18);min-height:30px}
+.fab .btn svg{width:16px;height:16px;fill:currentColor}
+#saved{position:fixed;bottom:76px;inset-inline-end:16px;width:min(380px,calc(100vw - 32px));max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.2);z-index:31;padding:14px 16px}
+#saved h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#saved ul{list-style:none;margin:0;padding:0}
+#saved li{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+#saved li a{flex:1;color:var(--ink);text-decoration:none}
+#saved li a:hover{color:var(--co)}
+#saved .rm{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:6px;color:var(--mut);font-size:20px}
+#saved .rm:hover{background:var(--zone)}
+/* charts */
+.hist{display:grid;gap:6px;direction:ltr}
+.hrow{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px}
+.hrow .t{height:18px;background:var(--line);border-radius:3px}
+.hrow .t i{display:block;height:100%;background:var(--cof);border-radius:3px}
+.hrow span:last-child{text-align:right;font-weight:600}
+.corr{display:grid;gap:12px;direction:ltr;margin:8px 0}
+.crow{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-size:15px}
+.crow .t{height:22px;background:var(--line);border-radius:4px;position:relative}
+.crow .t i{display:block;height:100%;background:var(--cof);border-radius:4px}
+.crow.two .t i{background:var(--va)}
+.crow .lbl{display:flex;justify-content:space-between;gap:8px}
+#prof{width:100%;height:240px;display:block;color:var(--ink)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:600 24px var(--hf);direction:ltr;text-align:start}
+.stat span{font-size:13px;color:var(--mut)}
+.stat .hl{border-color:var(--acc)}
+.stat .hl b{color:var(--acc)}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tl{grid-template-columns:minmax(0,1fr)}}
+.tl li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tl h4{margin-bottom:2px}
+.tl .d{font-size:13px;color:var(--mut);margin-bottom:8px}
+.tl p{font-size:15px;margin:0}
+/* deck */
+.deck{display:grid;gap:10px}
+.sl{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+.sl.mine{border:2px solid var(--acc)}
+.sl .no{font:600 26px var(--hf);color:var(--co);text-align:center;line-height:1}
+.sl.mine .no{color:var(--acc)}
+.sl h4{margin-bottom:8px;padding-inline-end:40px;min-height:30px}
+.sl p{font-size:15px;margin:0 0 4px}
+.sl .nums{font-size:14px;color:var(--mut)}
+.sl .ask{font-size:14px;margin-top:6px}
+/* numbers & terms */
+.search{display:flex;gap:10px;align-items:center;margin:14px 0}
+.search input{font:16px var(--bf);padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:min(420px,100%);min-height:44px}
+.search input:focus-visible{outline:3px solid var(--co);outline-offset:1px}
+#ntab td:first-child{font:600 16px var(--hf);white-space:nowrap;direction:ltr;text-align:start}
+#ntab td.s{white-space:nowrap;color:var(--mut);font-size:14px}
+#ntab td.b{width:44px;padding:4px}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.term{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+.term h4{padding-inline-end:40px;margin-bottom:4px}
+.term p{font-size:15px;margin:0}
+/* qa */
+.qa{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.qa summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px 12px 14px 16px}
+.qa summary::-webkit-details-marker{display:none}
+.qn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--zone);color:var(--co);display:grid;place-items:center;font:600 13px var(--bf)}
+.qt{flex:1;display:flex;flex-direction:column;gap:2px}
+.qt .say{font-weight:600;font-size:16px;text-align:left}
+.qt .sub{font-size:15px;color:var(--mut)}
+.ans{padding:0 18px 16px 56px}
+[dir=rtl] .ans{padding:0 56px 16px 18px}
+.ans .say{display:block;text-align:left;font-size:16px}
+.ans .ar{color:var(--mut);font-size:15px;border-inline-start:3px solid var(--line);padding-inline-start:10px}
+.qabar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.qg{margin-top:28px}
+.qg h3{display:flex;align-items:center;gap:10px}
+/* checklist */
+.ck{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ck label{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;min-height:44px}
+.ck input{width:22px;height:22px;accent-color:#1240e0;flex:none}
+.prog{font:600 15px var(--bf);color:var(--co)}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:600px){.script .sh h3{flex:1 1 100%}.ans,[dir=rtl] .ans{padding:0 16px 16px}.lines{padding:6px 14px 12px}.qa summary{padding:12px 10px}}
+</style>
+</head>
+<body data-lang="ar">
+
+<header class="top">
+  <div class="strip">
+    <b>CIS 517</b>
+    <span class="grow"><span class="ar">صفحة المذاكرة: مشروع الطاقة المنزلية</span><span class="en">Study hub: household energy</span></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="l-ar" data-l="ar" aria-pressed="true">عربي</button>
+      <button type="button" id="l-en" data-l="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#project"><span class="ar">المشروع في دقيقة</span><span class="en">Project in a minute</span></a>
+    <a href="#s7" class="me"><span class="ar">سلايد 7</span><span class="en">Slide 7</span></a>
+    <a href="#s8" class="me"><span class="ar">سلايد 8</span><span class="en">Slide 8</span></a>
+    <a href="#role" class="me"><span class="ar">دورك M3</span><span class="en">Your role M3</span></a>
+    <a href="#qa"><span class="ar">الأسئلة المتوقعة</span><span class="en">Expected questions</span></a>
+    <a href="#deck"><span class="ar">كل السلايدات</span><span class="en">All slides</span></a>
+    <a href="#numbers"><span class="ar">كل الأرقام</span><span class="en">Every number</span></a>
+    <a href="#terms"><span class="ar">المصطلحات</span><span class="en">Terms</span></a>
+    <a href="#check"><span class="ar">قبل العرض</span><span class="en">Before you present</span></a>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="band hero" id="start">
+  <div class="wrap">
+    <div>
+      <div class="kick"><span class="ar">CIS 517 تنقيب البيانات ومستودعات البيانات، د. طارق الخالدي</span><span class="en">CIS 517 Data Mining and Data Warehousing, Dr. Tareq Alkhaldi</span></div>
+      <h1><span class="ar">توقّع استهلاك الكهرباء في البيوت، وكشف ساعات الاستهلاك العالي</span><span class="en">Forecasting home electricity use and finding high-use hours</span></h1>
+      <p class="lead"><span class="ar">كل اللي تحتاجه عشان تقدّم سلايد 7 و 8 بثقة، وتشرح دورك، وتفهم المشروع كامل، وتجاوب المحكّم.</span><span class="en">Everything you need to present slides 7 and 8 with confidence, explain your role, understand the whole project and answer the judge.</span></p>
+      <div class="chips">
+        <div class="chip you"><b><span class="ar">تقدّم</span><span class="en">You present</span></b><span><span class="ar">سلايد 7 (خطة الاختبار) وسلايد 8 (أنماط الاستهلاك)</span><span class="en">Slide 7 (Testing plan) and slide 8 (Usage patterns)</span></span></div>
+        <div class="chip"><b><span class="ar">دورك</span><span class="en">Your role</span></b><span><span class="ar">M3، بناء مدخلات التوقع وفحص تقسيم التواريخ</span><span class="en">M3, building the prediction inputs and checking the date split</span></span></div>
+        <div class="chip"><b><span class="ar">وعليك كمان</span><span class="en">Also yours</span></b><span><span class="ar">المراجعة النهائية للإحصاءات الوصفية والقيم الشاذة</span><span class="en">Final review of the descriptive statistics and outliers</span></span></div>
+      </div>
+      <h3 class="small mut" style="font-family:var(--bf);font-weight:600"><span class="ar">اقرأ بهذا الترتيب، حوالي 19 دقيقة</span><span class="en">Read in this order, about 19 minutes</span></h3>
+      <ol class="path">
+        <li><a href="#project"><span class="ar">المشروع كامل في دقيقة</span><span class="en">The whole project in one minute</span></a><span class="min">1 <span class="ar">د</span><span class="en">min</span></span></li>
+        <li><a href="#s7"><span class="ar">سلايد 7 والسكريبت حقه</span><span class="en">Slide 7 and its script</span></a><span class="min">3 <span class="ar">د</span><span class="en">min</span></span></li>
+        <li><a href="#s8"><span class="ar">سلايد 8 والسكريبت حقه</span><span class="en">Slide 8 and its script</span></a><span class="min">3 <span class="ar">د</span><span class="en">min</span></span></li>
+        <li><a href="#role"><span class="ar">دورك وسكريبت دورك</span><span class="en">Your role and its script</span></a><span class="min">2 <span class="ar">د</span><span class="en">min</span></span></li>
+        <li><a href="#qa"><span class="ar">الأسئلة على جزئيتك ثم العامة</span><span class="en">Questions on your part, then general</span></a><span class="min">8 <span class="ar">د</span><span class="en">min</span></span></li>
+        <li><a href="#check"><span class="ar">قائمة ما قبل العرض</span><span class="en">Pre-talk checklist</span></a><span class="min">2 <span class="ar">د</span><span class="en">min</span></span></li>
+      </ol>
+    </div>
+
+    <figure class="pic bm" id="pic-row" data-ar="مثال صف التوقع الواحد (20 نوفمبر)" data-en="One prediction row example (20 Nov)">
+      <h3><span class="ar">كيف ينبني صف توقع واحد، ووين مكانه في سنة 2013</span><span class="en">How one prediction row is built, and where it sits in 2013</span></h3>
+      <div class="year" aria-label="2013 split by month">
+        <span class="tr">J</span><span class="tr">F</span><span class="tr">M</span><span class="tr">A</span><span class="tr">M</span><span class="tr">J</span><span class="tr">J</span><span class="tr">A</span><span class="va">S</span><span class="va">O</span><span class="te ex">N</span><span class="te">D</span>
+      </div>
+      <div class="leg">
+        <div><i class="sw tr"></i><b><span class="ar">تدريب</span><span class="en">Train</span></b> <span class="ar">يناير إلى أغسطس:</span><span class="en">Jan to Aug:</span> <b>1,392,091</b> <span class="ar">صف (66.8%)</span><span class="en">rows (66.8%)</span></div>
+        <div><i class="sw va"></i><b><span class="ar">تحقق</span><span class="en">Validation</span></b> <span class="ar">سبتمبر وأكتوبر:</span><span class="en">Sep and Oct:</span> <b>349,127</b> <span class="ar">صف (16.7%)</span><span class="en">rows (16.7%)</span></div>
+        <div><i class="sw te"></i><b><span class="ar">اختبار نهائي</span><span class="en">Final test</span></b> <span class="ar">نوفمبر وديسمبر:</span><span class="en">Nov and Dec:</span> <b>343,514</b> <span class="ar">صف (16.5%)</span><span class="en">rows (16.5%)</span></div>
+      </div>
+      <p class="small" style="margin-bottom:8px"><span class="ar">بيت <b>MAC000038</b>، يوم 20 نوفمبر 2013، الساعة 18:00 UTC (ساعة من الاختبار، السهم البرتقالي)</span><span class="en">Home <b>MAC000038</b>, 20 Nov 2013, 18:00 UTC (a test hour, orange marker)</span></p>
+      <div class="row3">
+        <div class="cell"><span class="ar">نفس البيت قبل ساعة (17:00)</span><span class="en">Same home, 1 hour earlier (17:00)</span><span class="v">1.223</span><code>lag_1h_kwh</code></div>
+        <div class="cell"><span class="ar">نفس الساعة أمس (18:00، 19 نوفمبر)</span><span class="en">Same hour yesterday (18:00, 19 Nov)</span><span class="v">2.748</span><code>lag_24h_kwh</code></div>
+        <div class="cell tg"><span class="ar">اللي صار فعلا الساعة 18:00 (الهدف)</span><span class="en">What really happened at 18:00 (target)</span><span class="v">2.445</span><code>target_kwh</code></div>
+      </div>
+      <div class="bars" style="--m:3">
+        <div class="bar" style="--a:81.5%"><span><span class="ar">الساعة السابقة</span><span class="en">Previous hour</span></span><span class="t"><i style="width:40.8%"></i></span><span>1.223</span></div>
+        <div class="bar" style="--a:81.5%"><span><span class="ar">نفس الساعة أمس</span><span class="en">Previous day</span></span><span class="t"><i style="width:91.6%"></i></span><span>2.748</span></div>
+        <div class="bar" style="--a:81.5%"><span><span class="ar">الانحدار الخطي</span><span class="en">Linear regression</span></span><span class="t"><i style="width:54.1%"></i></span><span>1.624</span></div>
+        <div class="bar act" style="--a:81.5%"><span><span class="ar">الحقيقي</span><span class="en">Actual</span></span><span class="t"><i style="width:81.5%"></i></span><span>2.445</span></div>
+      </div>
+      <p class="cap"><span class="ar">الخط البرتقالي هو القيمة الحقيقية. الانحدار: <span class="say">0.052 + 0.563 × 1.223 + 0.321 × 2.748 = 1.624 kWh</span>. في هذي الساعة بالذات قراءة أمس كانت الأقرب، لكن على كل ساعات الاختبار (343,514) الانحدار كان أقل متوسط خطأ.</span><span class="en">The orange line is the real value. Regression = 0.052 + 0.563 × 1.223 + 0.321 × 2.748 = 1.624 kWh. On this one hour the previous-day rule was closest, but across all 343,514 test hours regression had the smallest average miss.</span></p>
+    </figure>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section class="band zone" id="project">
+  <div class="wrap">
+    <h2><span class="ar">المشروع كامل في دقيقة</span><span class="en">The whole project in one minute</span></h2>
+    <p class="lead" style="color:var(--ink)"><span class="ar">أخذنا قراءات عدادات كهرباء ذكية من 300 بيت في لندن لسنة 2013، العداد يسجل قراءة كل 30 دقيقة. استخدمنا 240 بيت للدراسة وخلّينا 60 على جنب. جمعنا كل قراءتين في مجموع ساعة. بعدها لكل ساعة نبي نتوقعها، أعطينا النموذج قراءتين من الماضي بس: نفس البيت قبل ساعة، ونفس البيت في نفس الساعة أمس. قسمنا السنة بالتاريخ: تدريب، تحقق، اختبار نهائي. وجاوبنا على سؤالين.</span><span class="en">We took smart-meter readings from 300 London homes in 2013, one reading every 30 minutes. We used 240 homes for the study and set 60 aside. We added each pair of half-hour readings into one hourly total. Then, for every hour we want to predict, the model gets only two past readings: the same home one hour earlier, and the same home at the same hour yesterday. We split the year by date into training, validation and a final test, and answered two questions.</span></p>
+
+    <div class="rq">
+      <div class="card bm" id="rq1" data-ar="سؤال البحث 1 وجوابه" data-en="RQ1 and its answer">
+        <h3>RQ1 <span class="ar">توقع الاستهلاك</span><span class="en">Forecasting use</span></h3>
+        <p><span class="ar">هل الانحدار الخطي يتوقع استهلاك الساعة الجاية أحسن من مجرد نسخ قراءة الساعة السابقة أو قراءة نفس الساعة أمس؟</span><span class="en">Does linear regression predict next-hour use better than simply copying the previous hour or the same hour yesterday?</span></p>
+        <div class="ansr"><span class="big">MAE 0.2015</span><p style="margin-top:6px"><span class="ar"><b>نعم.</b> في الاختبار النهائي الانحدار أقل خطأ. MAE أقل بـ 5.1% و RMSE أقل بـ 14% من قاعدة الساعة السابقة (أقوى منافس).</span><span class="en"><b>Yes.</b> On the final test regression had the lowest errors: 5.1% lower MAE and 14% lower RMSE than the previous-hour rule, its strongest rival.</span></p></div>
+      </div>
+      <div class="card bm" id="rq2" data-ar="سؤال البحث 2 وجوابه" data-en="RQ2 and its answer">
+        <h3>RQ2 <span class="ar">ساعات الاستهلاك العالي</span><span class="en">High-use hours</span></h3>
+        <p><span class="ar">أي نموذج أفضل في كشف الساعات اللي استهلاكها أعلى من 0.526 kWh: الانحدار اللوجستي، شجرة القرار، أو الغابة العشوائية؟</span><span class="en">Which model best finds hours above 0.526 kWh: logistic regression, decision tree or random forest?</span></p>
+        <div class="ansr"><span class="big">F1 0.769</span><p style="margin-top:6px"><span class="ar">الانحدار اللوجستي أعلى F1 واكتشف 83% من ساعات الاستهلاك العالي. الغابة العشوائية أعلى ROC AUC (0.9242) بفرق صغير.</span><span class="en">Logistic regression had the best F1 and found 83% of high-use hours. Random forest had the best ROC AUC (0.9242), by a small margin.</span></p></div>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li class="bm" id="st1" data-ar="خطوة 1: البيانات" data-en="Step 1: data"><h4><span class="ar">البيانات</span><span class="en">Data</span></h4><p><span class="ar">300 بيت، سنة 2013، عدد 5,219,816 قراءة نص ساعة. 240 للدراسة و 60 محجوزة.</span><span class="en">300 homes, 2013, 5,219,816 half-hour readings. 240 for the study, 60 held aside.</span></p></li>
+      <li class="bm" id="st2" data-ar="خطوة 2: مجموع كل ساعة" data-en="Step 2: hourly totals"><h4><span class="ar">مجموع كل ساعة</span><span class="en">Hourly totals</span></h4><p><span class="ar">نجمع قراءتين صالحتين: 2,628,000 صف، 99.29% مكتمل. الناقص يبقى فاضي، والصفر المقاس يبقى صفر.</span><span class="en">Add two valid half-hours: 2,628,000 rows, 99.29% complete. Missing stays blank, a measured zero stays zero.</span></p></li>
+      <li class="mine bm" id="st3" data-ar="خطوة 3: المدخلات (شغلك)" data-en="Step 3: inputs (your work)"><h4><span class="ar">المدخلات (شغلك)</span><span class="en">Inputs (your work)</span></h4><p><span class="ar">الساعة السابقة ونفس الساعة أمس لنفس البيت: 2,084,732 صف صالح (99.2%).</span><span class="en">Previous hour and same hour yesterday, same home: 2,084,732 usable rows (99.2%).</span></p></li>
+      <li class="mine bm" id="st4" data-ar="خطوة 4: خطة الاختبار (سلايدك)" data-en="Step 4: testing plan (your slide)"><h4><span class="ar">خطة الاختبار (سلايدك)</span><span class="en">Testing plan (your slide)</span></h4><p><span class="ar">تدريب يناير إلى أغسطس، تحقق سبتمبر وأكتوبر، اختبار نوفمبر وديسمبر.</span><span class="en">Train Jan to Aug, validation Sep and Oct, test Nov and Dec.</span></p></li>
+      <li class="bm" id="st5" data-ar="خطوة 5: النماذج" data-en="Step 5: models"><h4><span class="ar">النماذج</span><span class="en">Models</span></h4><p><span class="ar">RQ1: قاعدتين بسيطتين ضد الانحدار الخطي. RQ2: لوجستي، شجرة، غابة، ونموذج كسول يقول دايما "عادي".</span><span class="en">RQ1: two simple rules against linear regression. RQ2: logistic, tree, forest, and a lazy model that always says "regular".</span></p></li>
+      <li class="bm" id="st6" data-ar="خطوة 6: النتائج" data-en="Step 6: results"><h4><span class="ar">النتائج</span><span class="en">Results</span></h4><p><span class="ar">الانحدار الخطي فاز في RQ1. في RQ2 اللوجستي أعلى F1 والغابة أعلى AUC.</span><span class="en">Linear regression wins RQ1. In RQ2, logistic has the best F1 and the forest the best AUC.</span></p></li>
+    </ol>
+
+    <h3 style="margin-top:34px"><span class="ar">الفريق ومين سوّى إيش</span><span class="en">The team and who did what</span></h3>
+    <div class="tbl">
+      <table>
+        <thead><tr><th><span class="ar">الرمز</span><span class="en">Code</span></th><th><span class="ar">العضو</span><span class="en">Member</span></th><th><span class="ar">الدور</span><span class="en">Role</span></th></tr></thead>
+        <tbody>
+          <tr><td>M1</td><td>Fadhlallah Almohammed</td><td><span class="ar">قائد المشروع، نسّق وفحص البيانات وثبّت طريقة التحقق.</span><span class="en">Project leader; coordinated, checked data, fixed the validation method.</span></td></tr>
+          <tr><td>M2</td><td>Salam AlAwa</td><td><span class="ar">جهّز بيانات الساعة، وفصل القراءات الناقصة عن الأصفار المقاسة.</span><span class="en">Prepared the hourly data; kept missing readings separate from measured zeros.</span></td></tr>
+          <tr class="me"><td>M3</td><td><b>Ahmed Alnasser</b></td><td><span class="ar">أنت: بنى مدخلات التوقع، فحص القراءات السابقة وتقسيم التواريخ، والمراجعة النهائية للإحصاءات الوصفية والقيم الشاذة.</span><span class="en">You: built the prediction inputs, checked previous readings and the date split, final review of descriptive statistics and outliers.</span></td></tr>
+          <tr><td>M4</td><td>Moamen Rabah</td><td><span class="ar">الانحدار الخطي والقواعد البسيطة، ومراجعة ضبط المصنفات ومقارنة الاختبار.</span><span class="en">Linear regression and baselines; reviewed classifier tuning and test comparisons.</span></td></tr>
+          <tr><td>M5</td><td>Mohammad Alsadiq</td><td><span class="ar">الرسوم البيانية ومثال أسبوع التحقق.</span><span class="en">Charts and the validation example week.</span></td></tr>
+          <tr><td>M6</td><td>Hassan Alkhamis</td><td><span class="ar">كتابة التقرير مع M4 وتحليل أخطاء التحقق.</span><span class="en">Drafted the report with M4, analysing validation errors.</span></td></tr>
+          <tr><td>M7</td><td>Abdullah Almushar</td><td><span class="ar">الدمج والسلايدات وتوثيق ترتيب تشغيل الملفات.</span><span class="en">Integration and slides; documented the notebook run order.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7 -->
+<section class="band" id="s7">
+  <div class="wrap">
+    <div class="sec-h"><h2><span class="ar">سلايد 7: خطة الاختبار</span><span class="en">Slide 7: Testing plan</span></h2><span class="tag"><span class="ar">سلايدك</span><span class="en">Your slide</span></span></div>
+    <div class="key"><span class="ar">احفظ هالجملة: نتعلم من الماضي، ونختار على الشهرين اللي بعده، ونختبر مرة وحدة على آخر شهرين ما أحد شافهم.</span><span class="en">Remember one sentence: we learn from the past, choose on the next two months, and test once on the last two months that nobody looked at.</span></div>
+
+    <p class="mut small"><span class="ar">هذا اللي مكتوب على السلايد (بالإنجليزي) وتحته معناه والأرقام اللي وراه:</span><span class="en">What the slide says, then what it means and the numbers behind it:</span></p>
+    <div class="grid4 slide">
+      <div class="box bm" id="b7-train" data-ar="فترة التدريب: يناير إلى أغسطس" data-en="Train period: Jan to Aug">
+        <div class="bh tr">Train<small>Jan to Aug 2013</small></div>
+        <div class="bb"><div class="q">"Fit the models and set the high-use cutoff."</div>
+          <span class="ar">النماذج تتعلم هنا بس. الانحدار الخطي يتعلم أرقامه الثلاثة (0.052 و 0.563 و 0.321). وحد الاستهلاك العالي 0.526 kWh ينحسب هنا: هو المئين 75، يعني تقريبا ساعة من كل 4 ساعات تدريب "عالية".</span><span class="en">The models learn only here. Linear regression learns its three numbers (0.052, 0.563, 0.321). The high-use line, 0.526 kWh, is set here as the 75th percentile, so about 1 in 4 training hours counts as high.</span>
+          <span class="n">1,392,091</span><span class="small mut"><span class="ar">صف، 66.8% من الصفوف، 243 يوم</span><span class="en">rows, 66.8% of rows, 243 days</span></span></div>
+      </div>
+      <div class="box bm" id="b7-val" data-ar="فترة التحقق: سبتمبر وأكتوبر" data-en="Validation period: Sep and Oct">
+        <div class="bh va">Validation<small>Sep to Oct</small></div>
+        <div class="bb"><div class="q">"Compare forecasts and tune classifiers."</div>
+          <span class="ar">هنا قارنّا التوقعات الثلاثة، واخترنا إعدادات كل مصنف (مثل C = 0.01 وعمق الشجرة 10) حسب أعلى F1. كل الاختيارات صارت هنا، مو على الاختبار.</span><span class="en">Here we compared the three forecasts and picked each classifier's settings (such as C = 0.01, tree depth 10) by the best F1. Every choice happened here, never on the test.</span>
+          <span class="n">349,127</span><span class="small mut"><span class="ar">صف، 16.7%، 61 يوم</span><span class="en">rows, 16.7%, 61 days</span></span></div>
+      </div>
+      <div class="box bm" id="b7-test" data-ar="فترة الاختبار: نوفمبر وديسمبر" data-en="Test period: Nov and Dec">
+        <div class="bh te">Final Test<small>Nov to Dec</small></div>
+        <div class="bb"><div class="q">"Check final performance."</div>
+          <span class="ar">نستخدمه مرة وحدة في الآخر بعد ما ثبتنا كل شي. كل الطرق انقاست على نفس 343,514 ساعة من 239 بيت (بيت MAC000668 وقفت قراءاته في 3 سبتمبر).</span><span class="en">Used once, at the end, with everything fixed. All methods were scored on the same 343,514 hours from 239 homes (home MAC000668 stopped sending readings on 3 September).</span>
+          <span class="n">343,514</span><span class="small mut"><span class="ar">صف، 16.5%، 61 يوم</span><span class="en">rows, 16.5%, 61 days</span></span></div>
+      </div>
+      <div class="box bm" id="b7-score" data-ar="طريقة التقييم: MAE و RMSE و F1 و AUC" data-en="How we score: MAE, RMSE, F1, AUC">
+        <div class="bh sc">How We Score<small>&nbsp;</small></div>
+        <div class="bb"><div class="q">"Forecasts: MAE and RMSE. Classifiers: F1 and ROC AUC."</div>
+          <span class="ar">MAE و RMSE يقيسون حجم الغلطة بالـ kWh، والأقل أحسن. F1 و ROC AUC يقيسون قد إيش المصنف يكتشف ساعات الاستهلاك العالي.</span><span class="en">MAE and RMSE measure the size of the miss in kWh, lower is better. F1 and ROC AUC measure how well a classifier finds high-use hours.</span></div>
+      </div>
+    </div>
+    <p class="small mut" style="margin-top:10px"><span class="ar"><span class="say">"240 homes, data split by date"</span> تعني: 240 بيت دراسة، والتقسيم حسب تاريخ الساعة اللي نتوقعها. المجموع 2,084,732 صف.</span><span class="en">"240 homes, data split by date" means: the 240 study homes, split by the date of the hour being predicted. Total 2,084,732 rows.</span></p>
+
+    <div class="grid2" style="margin-top:26px">
+      <div class="card bm" id="c7-date" data-ar="ليش نقسم بالتاريخ مو عشوائي" data-en="Why split by date, not at random">
+        <h3><span class="ar">ليش نقسم بالتاريخ مو عشوائي؟</span><span class="en">Why split by date, not at random?</span></h3>
+        <p><span class="ar">التوقع دايما يتوقع المستقبل من الماضي. لو خلطنا الساعات عشوائي، بيصير في الاختبار ساعات ملاصقة لساعات تدريب من نفس اليوم، وهي متشابهة جدا، فالنموذج يطلع أحسن من حقيقته. هذا اسمه <b>تسرّب البيانات (data leakage)</b>. التقسيم بالتاريخ يحاكي الواقع: نتدرب على الماضي ونختبر على المستقبل.</span><span class="en">A forecast always predicts the future from the past. If we shuffled hours at random, the test would hold hours sitting right next to training hours from the same day, which are almost the same, so the model would look better than it is. This is called <b>data leakage</b>. Splitting by date copies real use: train on the past, test on the future.</span></p>
+      </div>
+      <div class="card bm" id="c7-three" data-ar="ليش ثلاث فترات مو ثنتين" data-en="Why three parts, not two">
+        <h3><span class="ar">ليش ثلاث فترات مو ثنتين؟</span><span class="en">Why three parts, not two?</span></h3>
+        <p><span class="ar">عندنا اختيارات (مثل إعدادات المصنفات). لو اخترناها وإحنا نطالع الاختبار، يصير الاختبار جزء من التدريب بدون ما ننتبه، والنتيجة تطلع متفائلة زيادة. التحقق مكان الاختيار، والاختبار يبقى نظيف لنتيجة نهائية صادقة وحدة.</span><span class="en">We had choices to make, like classifier settings. If we chose while looking at the test, the test would quietly become part of training and the score would be too optimistic. Validation is where we choose; the test stays clean for one honest final score.</span></p>
+      </div>
+      <div class="card bm" id="c7-240" data-ar="ليش 240 بيت وكيف انحجزت الـ 60" data-en="Why 240 homes, how the 60 were reserved">
+        <h3><span class="ar">ليش 240 بيت؟</span><span class="en">Why 240 homes?</span></h3>
+        <p><span class="ar">انختار 300 بيت. 60 منها انحجزت قبل أي نمذجة وما استخدمناها أبدا. الطريقة ثابتة: كل رقم بيت ينضاف له "42:" ويدخل SHA-256، نرتب النتائج ونحجز أقل 60. ما أحد اختارها بيده، وأي أحد يعيدها يطلع نفس البيوت. ممكن مستقبلا نختبر عليها النموذج على بيوت ما شافها.</span><span class="en">300 homes were selected. 60 were set aside before any modelling and never used. The rule is fixed: add "42:" to each home ID, hash it with SHA-256, sort, and reserve the 60 lowest. No person picked them, and anyone can repeat it. They can later test the model on homes it has never seen.</span></p>
+      </div>
+      <div class="card bm" id="c7-target" data-ar="ليش الهدف ما يكون مدخل" data-en="Why the target can never be an input">
+        <h3><span class="ar">ليش الهدف ما يصير مدخل؟</span><span class="en">Why can the target never be an input?</span></h3>
+        <p><span class="ar">وقت التوقع، القيمة الحقيقية لسه ما صارت. لو عطيناها للنموذج بينسخها، والخطأ يطلع تقريبا صفر، والنتيجة ما تعني شي. عشان كذا المدخلات بس القراءتين اللي قبل.</span><span class="en">When we predict, the real value does not exist yet. If the model got it, it would just copy it, the error would be close to zero, and the score would mean nothing. So the only inputs are the two earlier readings.</span></p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px"><span class="ar">التقييم بكلام بسيط</span><span class="en">Scoring in plain words</span></h3>
+    <div class="grid4">
+      <div class="card bm" id="m-mae" data-ar="MAE ببساطة" data-en="MAE in plain words"><h4>MAE</h4><p><span class="ar">متوسط حجم الغلطة. لو غلطنا 0.1 و 0.3 kWh يصير MAE = 0.2.</span><span class="en">Average size of a miss. Misses of 0.1 and 0.3 kWh give MAE = 0.2.</span></p></div>
+      <div class="card bm" id="m-rmse" data-ar="RMSE ببساطة" data-en="RMSE in plain words"><h4>RMSE</h4><p><span class="ar">يربّع كل غلطة أول، فالغلطات الكبيرة تأثيرها أكبر. نفس المثال يعطي 0.224.</span><span class="en">Squares each miss first, so big misses count more. The same misses give 0.224.</span></p></div>
+      <div class="card bm" id="m-f1" data-ar="F1 ببساطة" data-en="F1 in plain words"><h4>F1</h4><p><span class="ar">رقم واحد يوازن بين الدقة (لما يقول عالي، هل صح؟) والاسترجاع (من كل الساعات العالية، كم لقى؟). صفر سيء و 1 ممتاز.</span><span class="en">One score balancing precision (when it says high, is it right?) and recall (of all high hours, how many did it find?). 0 is useless, 1 is perfect.</span></p></div>
+      <div class="card bm" id="m-auc" data-ar="ROC AUC ببساطة" data-en="ROC AUC in plain words"><h4>ROC AUC</h4><p><span class="ar">قد إيش النموذج يرتّب الساعات العالية فوق العادية عند كل حد ممكن. 0.5 مثل رمي عملة، و 1.0 مثالي.</span><span class="en">How well the model ranks high hours above regular ones at every possible cut-off. 0.5 is a coin flip, 1.0 is perfect.</span></p></div>
+    </div>
+    <div class="card bm" id="c7-acc" data-ar="ليش ما نستخدم الدقة Accuracy" data-en="Why not accuracy" style="margin-top:12px">
+      <h4><span class="ar">ليش ما نعتمد على الدقة (accuracy)؟</span><span class="en">Why not just accuracy?</span></h4>
+      <p><span class="ar">29.8% بس من ساعات الاختبار عالية. نموذج كسول يقول دايما "عادي" يطلع صح 70.2% من الوقت، لكنه ما اكتشف ولا ساعة عالية: F1 = 0 و AUC = 0.5.</span><span class="en">Only 29.8% of test hours are high use. A lazy model that always says "regular" is right 70.2% of the time but finds nothing: F1 = 0, AUC = 0.5.</span></p>
+    </div>
+
+    <div class="grid2" style="margin-top:12px">
+      <div class="card bm" id="c7-boundary" data-ar="الفترة تتحدد بساعة الهدف" data-en="The target hour decides the period">
+        <h4><span class="ar">تفصيلة يحبها المحكّم: الفترة تتحدد بساعة الهدف</span><span class="en">A detail judges like: the target hour decides the period</span></h4>
+        <p><span class="ar">أول ساعة تحقق (1 سبتمبر 00:00) مدخلها من 31 أغسطس 23:00. هذا مسموح لأن هالقراءة معروفة وقت التوقع. البداية داخلة والنهاية خارجة.</span><span class="en">The first validation hour (1 Sep 00:00) uses 31 Aug 23:00 as its input. That is allowed, because that reading is already known. Each period includes its start and excludes its end.</span></p>
+      </div>
+      <div class="card bm" id="c7-winter" data-ar="الاختبار شتاء فهو أصعب" data-en="Test months are winter, so harder">
+        <h4><span class="ar">تفصيلة ثانية: الاختبار شتاء فهو أصعب</span><span class="en">Another: the test is winter, so it is harder</span></h4>
+        <p><span class="ar">البيوت تستهلك أكثر في نوفمبر وديسمبر. خطأ الاختبار أعلى من التحقق (MAE 0.2015 مقابل 0.1659)، ونسبة الساعات العالية ترتفع من 24.9% في التدريب و 23.0% في التحقق إلى 29.8% في الاختبار.</span><span class="en">Homes use more in November and December. Test errors are higher than validation (MAE 0.2015 against 0.1659), and high-use hours rise from 24.9% in training and 23.0% in validation to 29.8% in test.</span></p>
+      </div>
+    </div>
+
+    <div class="script bm" id="sc7" data-ar="سكريبت سلايد 7" data-en="Script: slide 7">
+      <div class="sh"><h3><span class="ar">السكريبت: سلايد 7</span><span class="en">Script: slide 7</span></h3><span class="time"><span class="ar">حوالي 55 ثانية</span><span class="en">about 55 seconds</span></span><button type="button" class="btn copy" data-c="t7"><span class="ar">نسخ</span><span class="en">Copy</span></button></div>
+      <ol class="lines" id="t7">
+        <li><span class="cue">OPEN</span><span class="say">Thank you. Now that every row has its inputs, here is how we tested them fairly.</span><span class="mean ar">شكرا. الحين كل صف عنده مدخلاته، وهذي طريقتنا عشان نختبرها بعدل.</span></li>
+        <li><span class="say">We used the 240 study homes and split the year by date, not at random. A forecast always looks forward in time, so the test must come after the training.</span><span class="mean ar">استخدمنا 240 بيت وقسمنا السنة بالتاريخ مو عشوائي. التوقع دايما للأمام، فالاختبار لازم يجي بعد التدريب.</span></li>
+        <li><span class="cue">POINT: TRAIN</span><span class="say">January to August is training. The models learn here, and we also set the high-use cutoff here.</span><span class="mean ar">يناير إلى أغسطس تدريب. النماذج تتعلم هنا، وحد الاستهلاك العالي نحدده هنا.</span></li>
+        <li><span class="cue">POINT: VALIDATION</span><span class="say">September and October are validation. Here we compare the forecasts and tune the classifiers.</span><span class="mean ar">سبتمبر وأكتوبر تحقق. هنا نقارن التوقعات ونضبط المصنفات.</span></li>
+        <li><span class="cue">POINT: FINAL TEST</span><span class="say">November and December are the final test. We used them only once, at the very end, after every choice was fixed.</span><span class="mean ar">نوفمبر وديسمبر الاختبار النهائي. استخدمناه مرة وحدة في الآخر بعد ما ثبتنا كل الاختيارات.</span></li>
+        <li><span class="cue">POINT: HOW WE SCORE</span><span class="say">For forecasts we use MAE and RMSE: how big the miss is, in kilowatt hours. For classifiers we use F1 and ROC AUC, because high-use hours are the minority, so accuracy alone would mislead.</span><span class="mean ar">التوقعات نقيسها بـ MAE و RMSE: حجم الغلطة بالكيلوواط ساعة. المصنفات بـ F1 و ROC AUC، لأن الساعات العالية أقلية والدقة لحالها تضلل.</span></li>
+        <li><span class="cue">CLICK</span><span class="say">So what does the training data look like?</span><span class="mean ar">طيب، كيف شكل بيانات التدريب؟ (وتنتقل لسلايد 8)</span></li>
+      </ol>
+      <div class="short"><b><span class="ar">نسخة مختصرة لو الوقت ضيق:</span><span class="en">Short version if time is tight:</span></b><span class="say">We split by date: train on January to August, choose on September and October, and test once on November and December. Forecasts are scored with MAE and RMSE, classifiers with F1 and ROC AUC.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8 -->
+<section class="band zone" id="s8">
+  <div class="wrap">
+    <div class="sec-h"><h2><span class="ar">سلايد 8: أنماط الاستهلاك</span><span class="en">Slide 8: Usage patterns</span></h2><span class="tag"><span class="ar">سلايدك</span><span class="en">Your slide</span></span></div>
+    <div class="key"><span class="ar">احفظ هالجملة: أغلب الساعات استهلاكها قليل، والساعة السابقة أقوى دليل، والبيت يمشي على روتين يومي.</span><span class="en">Remember one sentence: most hours use little energy, the previous hour is the best clue, and a home follows a daily routine.</span></div>
+
+    <div class="grid2">
+      <div class="card bm" id="c8-hist" data-ar="المدرج: أغلب الساعات قليلة" data-en="Histogram: most hours are small">
+        <h3><span class="ar">يسار السلايد: <span class="say">"Most Hours Use Little Energy"</span></span><span class="en">Left: "Most Hours Use Little Energy"</span></h3>
+        <p class="small mut"><span class="ar">توزيع 1,398,898 ساعة تدريب مقاسة من 240 بيت (يناير إلى أغسطس). 782 ساعة ناقصة استُبعدت، والأصفار محسوبة.</span><span class="en">Distribution of 1,398,898 measured training hours from 240 homes (Jan to Aug). 782 missing hours left out; zeros included.</span></p>
+        <div class="hist" id="hist"></div>
+        <p class="small" style="margin-top:10px"><span class="ar"><b>73.5%</b> من الساعات أقل من 0.5 kWh، و <b>89.4%</b> أقل من 1 kWh. أعلى ساعة 11.062 kWh. الذيل الطويل لليمين هذا معناه "ملتوي لليمين".</span><span class="en"><b>73.5%</b> of hours are under 0.5 kWh and <b>89.4%</b> under 1 kWh. The highest hour is 11.062 kWh. The long tail to the right is what "right-skewed" means.</span></p>
+      </div>
+      <div class="card bm" id="c8-mean" data-ar="المتوسط 0.453 والوسيط 0.260" data-en="Mean 0.453 and median 0.260">
+        <h3><span class="ar"><span class="say">"Mean 0.453 kWh, Median 0.260 kWh"</span></span><span class="en">"Mean 0.453 kWh, Median 0.260 kWh"</span></h3>
+        <div class="stat"><div class="hl"><b>0.453</b><span><span class="ar">المتوسط: معدل الساعة</span><span class="en">Mean: the average hour</span></span></div><div><b>0.260</b><span><span class="ar">الوسيط: نص الساعات تحته</span><span class="en">Median: half of hours are below</span></span></div></div>
+        <p><span class="ar">المتوسط أكبر من الوسيط لأن فيه قفزات قليلة كبيرة ترفع المعدل. هذا دليل إن البيانات ملتوية لليمين. للتقريب: 0.453 kWh في ساعة يعني البيت يسحب تقريبا 450 واط طول الساعة.</span><span class="en">The mean is bigger than the median because a few large spikes pull the average up. That is the sign of right-skewed data. For a feel: 0.453 kWh in one hour means the home draws roughly 450 watts for that hour.</span></p>
+        <p class="small mut"><span class="ar">محسوبة على 1,392,091 صف تدريب مكتمل (فيه الهدف والمدخلين).</span><span class="en">Computed on the 1,392,091 complete training rows (target and both inputs).</span></p>
+      </div>
+      <div class="card bm" id="c8-corr" data-ar="الارتباط 0.758 و 0.662" data-en="Correlation 0.758 and 0.662">
+        <h3><span class="ar"><span class="say">"Correlation with the target"</span></span><span class="en">"Correlation with the target"</span></h3>
+        <div class="corr">
+          <div class="crow"><div class="lbl"><span><span class="ar">نفس البيت قبل ساعة</span><span class="en">Previous hour</span></span><b>0.758</b></div><div class="t"><i style="width:75.8%"></i></div></div>
+          <div class="crow two"><div class="lbl"><span><span class="ar">نفس الساعة أمس</span><span class="en">Same hour yesterday</span></span><b>0.662</b></div><div class="t"><i style="width:66.2%"></i></div></div>
+        </div>
+        <ul>
+          <li><span class="ar">الارتباط (r) من -1 إلى 1. قريب من 1 يعني الرقمين يمشون مع بعض.</span><span class="en">Correlation (r) runs from -1 to 1. Near 1 means the two numbers move together.</span></li>
+          <li><span class="ar">مربع 0.758 تقريبا 0.57: الساعة السابقة لحالها تفسر حوالي 57% من التغير. أمس يفسر حوالي 44%.</span><span class="en">0.758 squared is about 0.57: the previous hour alone explains about 57% of the ups and downs. Yesterday explains about 44%.</span></li>
+          <li><span class="ar">المدخلين ارتباطهم ببعض 0.605 بس، يعني كل واحد فيه معلومة مختلفة. عشان كذا الانحدار اللي يجمعهم فاز على كل واحد لحاله.</span><span class="en">The two inputs correlate only 0.605 with each other, so each carries different information. That is why regression, which combines them, beat each one alone.</span></li>
+          <li><span class="ar">يطابق النتائج: قاعدة الساعة السابقة غلبت قاعدة أمس (MAE في الاختبار 0.2124 مقابل 0.2621)، والانحدار عطى الساعة السابقة وزن أكبر (0.563 مقابل 0.321).</span><span class="en">It matches the results: the previous-hour rule beat the previous-day rule (test MAE 0.2124 against 0.2621), and regression gave the previous hour the bigger weight (0.563 against 0.321).</span></li>
+          <li><span class="ar">الارتباط مو سببية، بس يقول إنهم يتحركون مع بعض.</span><span class="en">Correlation is not cause; it only says they move together.</span></li>
+        </ul>
+      </div>
+      <div class="card bm" id="c8-daily" data-ar="النمط اليومي لبيت MAC000038" data-en="Daily pattern of home MAC000038">
+        <h3><span class="ar">يمين السلايد: <span class="say">"One Home's Daily Pattern"</span></span><span class="en">Right: "One Home's Daily Pattern"</span></h3>
+        <p class="small mut"><span class="ar">بيت MAC000038، متوسط كل ساعة من ساعات اليوم من يناير إلى أغسطس. كل نقطة متوسط 242 إلى 243 يوم من أصل 243.</span><span class="en">Home MAC000038, average for each hour of the day, January to August. Each point averages 242 to 243 days out of 243.</span></p>
+        <svg id="prof" role="img" aria-label="Average use by hour of day for home MAC000038"></svg>
+        <ul>
+          <li><span class="ar">أقل شي بالليل: حوالي 0.15 kWh الساعة 01:00 و 02:00.</span><span class="en">Lowest overnight: about 0.15 kWh at 01:00 and 02:00.</span></li>
+          <li><span class="ar">قمة الصبح الساعة 11:00: حوالي 0.68 kWh.</span><span class="en">Morning peak at 11:00: about 0.68 kWh.</span></li>
+          <li><span class="ar">قمة المساء من 17:00 إلى 21:00: حوالي 0.71 إلى 0.75، وأعلى شي 20:00. تقريبا 5 أضعاف أقل ساعة بالليل.</span><span class="en">Evening peak from 17:00 to 21:00: about 0.71 to 0.75, highest at 20:00. Roughly five times the night low.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-top:16px">
+      <div class="card bm" id="c8-utc" data-ar="ليش التوقيت UTC" data-en="Why times are UTC">
+        <h4><span class="ar">ليش التوقيت UTC؟</span><span class="en">Why UTC?</span></h4>
+        <p><span class="ar">القراءات الأصلية مختومة بـ UTC. لندن على UTC في الشتاء و UTC+1 في الصيف (من 31 مارس 2013)، فيصير يوم فيه 23 ساعة في مارس ويوم فيه 25 في أكتوبر. UTC يخلي كل يوم 24 ساعة، فـ"قبل ساعة" و"قبل 24 ساعة" دايما صح. في الصيف الساعة المحلية متقدمة ساعة.</span><span class="en">The raw readings are stamped in UTC. London is on UTC in winter and UTC+1 in summer (from 31 March 2013), which makes a 23-hour day in March and a 25-hour day in October. UTC keeps every day at 24 hours, so "1 hour earlier" and "24 hours earlier" are always right. In summer local time is one hour later.</span></p>
+      </div>
+      <div class="card bm" id="c8-one" data-ar="ليش بيت واحد في النمط اليومي" data-en="Why only one home in the daily pattern">
+        <h4><span class="ar">ليش بيت واحد بس؟</span><span class="en">Why only one home?</span></h4>
+        <p><span class="ar">بيت واحد يوضح الروتين بوضوح، ومتوسط 240 بيت يطمس القمم. المدرج والإحصاءات تغطي كل الـ 240. و MAC000038 هو بيت المثال في سلايد 9 و 12 بعد.</span><span class="en">One home shows a clear routine; averaging 240 homes would blur the peaks. The histogram and statistics already cover all 240. MAC000038 is also the example home on slides 9 and 12.</span></p>
+      </div>
+      <div class="card bm" id="c8-counts" data-ar="ليش رقمين مختلفين 1,398,898 و 1,392,091" data-en="Why two counts: 1,398,898 vs 1,392,091">
+        <h4><span class="ar">ليش 1,398,898 و 1,392,091؟</span><span class="en">Why 1,398,898 and 1,392,091?</span></h4>
+        <p><span class="ar">المدرج يستخدم كل ساعة تدريب مقاسة. المتوسط والوسيط والارتباط تستخدم الصفوف اللي فيها المدخلين كمان، لأن الارتباط يحتاج القيم الثلاث في نفس الصف. النتائج نفسها لثلاث خانات.</span><span class="en">The histogram uses every measured training hour. The mean, median and correlation use rows that also have both inputs, because correlation needs all three values in one row. Results match to three decimals.</span></p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px"><span class="ar">الإحصاءات الكاملة (صفوف التدريب المكتملة، kWh)</span><span class="en">Full statistics (complete training rows, kWh)</span></h3>
+    <div class="tbl">
+      <table>
+        <thead><tr><th><span class="ar">العمود</span><span class="en">Field</span></th><th class="num">Mean</th><th class="num">SD</th><th class="num">Q1</th><th class="num">Median</th><th class="num">Q3</th><th class="num">95th</th><th class="num">Max</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ar">الهدف</span><span class="en">Target</span></td><td class="num">0.453</td><td class="num">0.587</td><td class="num">0.133</td><td class="num">0.260</td><td class="num"><b>0.526</b></td><td class="num">1.551</td><td class="num">11.062</td></tr>
+          <tr><td><span class="ar">قبل ساعة</span><span class="en">1 hour earlier</span></td><td class="num">0.453</td><td class="num">0.587</td><td class="num">0.133</td><td class="num">0.260</td><td class="num">0.526</td><td class="num">1.551</td><td class="num">11.062</td></tr>
+          <tr><td><span class="ar">قبل 24 ساعة</span><span class="en">24 hours earlier</span></td><td class="num">0.453</td><td class="num">0.587</td><td class="num">0.133</td><td class="num">0.260</td><td class="num">0.526</td><td class="num">1.553</td><td class="num">11.062</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small mut" style="margin-top:8px"><span class="ar">لاحظ: Q3 = 0.526 هو نفسه حد الاستهلاك العالي في سلايد 16. والأعمدة الثلاثة شبه متطابقة لأنها نفس السلسلة بس مزاحة بالوقت.</span><span class="en">Note: Q3 = 0.526 is exactly the high-use cutoff on slide 16. The three rows are almost identical because they are the same series shifted in time.</span></p>
+
+    <div class="script bm" id="sc8" data-ar="سكريبت سلايد 8" data-en="Script: slide 8">
+      <div class="sh"><h3><span class="ar">السكريبت: سلايد 8</span><span class="en">Script: slide 8</span></h3><span class="time"><span class="ar">حوالي 60 ثانية</span><span class="en">about 60 seconds</span></span><button type="button" class="btn copy" data-c="t8"><span class="ar">نسخ</span><span class="en">Copy</span></button></div>
+      <ol class="lines" id="t8">
+        <li><span class="cue">POINT: HISTOGRAM</span><span class="say">Most hours use little energy. The average hour is 0.453 kilowatt hours, but the median is only 0.260.</span><span class="mean ar">أغلب الساعات استهلاكها قليل. المتوسط 0.453 بس الوسيط 0.260 بس.</span></li>
+        <li><span class="say">The average is higher because a few big spikes pull it up. So the data is right-skewed.</span><span class="mean ar">المتوسط أعلى لأن قفزات قليلة كبيرة ترفعه. يعني البيانات ملتوية لليمين.</span></li>
+        <li><span class="cue">POINT: CORRELATION</span><span class="say">We also checked how close each input is to the value we predict. The previous hour has a correlation of 0.758. The same hour yesterday has 0.662. Both are strong, and the previous hour is the stronger clue.</span><span class="mean ar">وشفنا قد إيش كل مدخل قريب من القيمة اللي نتوقعها. الساعة السابقة 0.758، ونفس الساعة أمس 0.662. الاثنين قويين، والساعة السابقة أقوى.</span></li>
+        <li><span class="cue">POINT: DAILY PATTERN</span><span class="say">On the right is one home, MAC000038. Its use goes up at 11 in the morning, and again from 5 to 9 in the evening, and it is lowest overnight. Times are in UTC.</span><span class="mean ar">على اليمين بيت واحد. استهلاكه يرتفع الساعة 11 الصبح، ومن 5 إلى 9 المساء، وأقل شي بالليل. الأوقات UTC.</span></li>
+        <li><span class="cue">HAND OVER</span><span class="say">These patterns tell us the two past readings are good inputs. Next, we look closer at this home's hourly use and the outliers.</span><span class="mean ar">هالأنماط تقول إن القراءتين السابقتين مدخلات زينة. بعدها نشوف استهلاك هالبيت بالساعة والقيم الشاذة (وتسلّم للي بعدك).</span></li>
+      </ol>
+      <div class="short"><b><span class="ar">نسخة مختصرة لو الوقت ضيق:</span><span class="en">Short version if time is tight:</span></b><span class="say">Most hours are small: mean 0.453, median 0.260, so the data is right-skewed. The previous hour is the best clue at 0.758, yesterday 0.662. This home peaks at 11:00 and from 17:00 to 21:00 UTC.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLE -->
+<section class="band" id="role">
+  <div class="wrap">
+    <div class="sec-h"><h2><span class="ar">دورك: M3، مدخلات التوقع</span><span class="en">Your role: M3, prediction inputs</span></h2><span class="tag"><span class="ar">دورك</span><span class="en">Your role</span></span></div>
+    <div class="key"><span class="ar">بجملة: حوّلت بيانات الساعة إلى صفوف يقدر النموذج يتعلم منها، وتأكدت إن كل مدخل من الساعة الصح، وإن التقسيم والاختبار النهائي نظيفين.</span><span class="en">In one sentence: I turned the hourly data into rows a model can learn from, made sure every input came from the right hour, and checked that the split and the final test were clean.</span></div>
+    <p class="mut"><span class="ar">وصف دورك في التقرير النهائي:</span><span class="en">How the final report describes your role:</span> <span class="say">"Constructed prediction inputs and checked previous readings and date splits. Responsible for final review of descriptive statistics and outlier analysis."</span></p>
+
+    <ol class="tl" style="margin-top:20px">
+      <li class="bm" id="w1" data-ar="الأسبوع 1: الفحص على عينة" data-en="Week 1: sample checks"><h4><span class="ar">الأسبوع 1</span><span class="en">Week 1</span></h4><div class="d"><span class="say">1 to 7 Nov</span></div><p><span class="ar">شغّلت ملفات المدخلات على عينة 4 بيوت. اختبرت بيتين وهميين (A و B) نعرف جوابهم. فحصت 5 صفوف حقيقية بجمع نصف الساعات يدويا، فيها حالات صعبة: صفر مقاس، يوم تغيير الساعة، وأول ساعة ممكنة. وفحصت 4 صفوف لازم تنحذف. والمحفوظ + المحذوف = كل الشبكة.</span><span class="en">Ran the input notebooks on a 4-home sample. Tested two invented homes (A and B) with known answers. Rebuilt 5 real rows by adding the raw half-hours by hand, including tricky cases: a measured zero, the clock-change date and the first possible hour. Checked 4 rows that must be removed. Kept plus removed equalled the full grid.</span></p></li>
+      <li class="bm" id="w2" data-ar="الأسبوع 2: ملف المدخلات الكامل" data-en="Week 2: full input file"><h4><span class="ar">الأسبوع 2</span><span class="en">Week 2</span></h4><div class="d"><span class="say">8 to 14 Nov</span></div><p><span class="ar">بنيت ملف المدخلات الكامل للـ 240 بيت من ملف M2. طابقت القراءات بالوقت بالضبط، وسمّيت الفترات، وحذفت الصفوف الناقصة وعدّيتها. سلّمت ملفين لـ M4: prediction_inputs.csv و prediction_input_counts.csv (طلب الدمج #10).</span><span class="en">Built the full input file for the 240 homes from M2's hourly file. Matched readings by exact time, labelled the periods, removed and counted incomplete rows. Delivered two files to M4: prediction_inputs.csv and prediction_input_counts.csv (pull request #10).</span></p></li>
+      <li class="bm" id="w3" data-ar="الأسبوع 3: فحص مدخلات النموذج" data-en="Week 3: model input check"><h4><span class="ar">الأسبوع 3</span><span class="en">Week 3</span></h4><div class="d"><span class="say">15 to 21 Nov</span></div><p><span class="ar">فحصت 5 صفوف تدريب عشوائية: الـ 10 قيم السابقة والـ 5 أهداف كلها طابقت ملف الساعة. راجعت كود M4 معه: التدريب على صفوف التدريب بس، والمدخلات القراءتين بس، والهدف مو مدخل. والبيوت المحجوزة غير موجودة.</span><span class="en">Checked 5 random training rows: all 10 earlier values and 5 targets matched the hourly file. Reviewed M4's model code with M4: fitting uses training rows only, the inputs are only the two past readings, the target is not an input. Reserved homes absent.</span></p></li>
+      <li class="bm" id="w4" data-ar="الأسبوع 4: فحص صفوف الاختبار النهائي" data-en="Week 4: final test rows check"><h4><span class="ar">الأسبوع 4</span><span class="en">Week 4</span></h4><div class="d"><span class="say">22 to 28 Nov</span></div><p><span class="ar">فحصت توقعات الاختبار النهائي من M4: 343,514 صف، كلها نوفمبر وديسمبر، من 239 بيت دراسة، نفس صفوف الاختبار بالضبط بدون تكرار، القاعدتين تساوي المدخلات، والانحدار له قيمة في كل صف. الفحوصات الأربعة كلها True.</span><span class="en">Checked M4's final test predictions: 343,514 rows, all November and December, 239 study homes, exactly the same rows as the test inputs with no duplicates, both baselines equal the inputs, and regression has a value on every row. All four checks True.</span></p></li>
+    </ol>
+
+    <h3 style="margin-top:30px"><span class="ar">اللي سلّمته: كم صف بقي وكم انحذف</span><span class="en">What you delivered: rows kept and removed</span></h3>
+    <div class="tbl">
+      <table>
+        <thead><tr><th><span class="ar">الفترة</span><span class="en">Period</span></th><th class="num"><span class="ar">كل الساعات</span><span class="en">All hours</span></th><th class="num"><span class="ar">محفوظ</span><span class="en">Kept</span></th><th class="num"><span class="ar">هدف ناقص</span><span class="en">No target</span></th><th class="num"><span class="ar">ساعة سابقة ناقصة</span><span class="en">No prev. hour</span></th><th class="num"><span class="ar">أمس ناقص</span><span class="en">No yesterday</span></th></tr></thead>
+        <tbody>
+          <tr><td>TRAIN</td><td class="num">1,399,680</td><td class="num"><b>1,392,091</b></td><td class="num">782</td><td class="num">547</td><td class="num">6,260</td></tr>
+          <tr><td>VALIDATION</td><td class="num">351,360</td><td class="num"><b>349,127</b></td><td class="num">1,806</td><td class="num">75</td><td class="num">352</td></tr>
+          <tr><td>TEST</td><td class="num">351,360</td><td class="num"><b>343,514</b></td><td class="num">7,221</td><td class="num">91</td><td class="num">534</td></tr>
+          <tr><td><b>TOTAL</b></td><td class="num">2,102,400</td><td class="num"><b>2,084,732</b></td><td class="num">9,809</td><td class="num">713</td><td class="num">7,146</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small mut" style="margin-top:8px"><span class="ar">كل الساعات 2,102,400، يعني 240 بيت ضرب 8,760 ساعة. المحذوف 17,668 (أقل من 1%). كل صف ينحسب مرة وحدة بأول سبب بالترتيب: الهدف، ثم الساعة السابقة، ثم أمس.</span><span class="en">2,102,400 = 240 homes × 8,760 hours. Removed: 17,668 (under 1%). Each row counts once, by the first reason in order: target, then previous hour, then yesterday.</span></p>
+
+    <div class="grid2" style="margin-top:18px">
+      <div class="card bm" id="r-exact" data-ar="ليش المطابقة بالوقت بالضبط" data-en="Why exact-time matching">
+        <h3><span class="ar">قرار تقدر تدافع عنه: الوقت بالضبط، مو "الصف اللي فوق"</span><span class="en">A choice you can defend: exact time, not "the row above"</span></h3>
+        <p><span class="ar">لو فيه ساعة ناقصة، الصف اللي فوق يكون ساعة غلط. مثال حقيقي من فحصك: بيت MAC005456 الساعة 10:00 يوم 26 يناير. ساعة 08:00 ناقصة، فالصف اللي فوق في الملف المحفوظ هو 07:00 وقيمته 0.351. المطابقة بالوقت جابت القيمة الصح من 09:00 وهي 0.454.</span><span class="en">If an hour is missing, the row above is the wrong hour. A real case from your check: home MAC005456 at 10:00 on 26 January. The 08:00 hour was missing, so the row above in the saved file was 07:00, value 0.351. Exact-time matching gave the correct 09:00 value, 0.454.</span></p>
+      </div>
+      <div class="card bm" id="r-zero" data-ar="الناقص مو صفر" data-en="Missing is not zero">
+        <h3><span class="ar">قرار ثاني: الناقص مو صفر</span><span class="en">Another: missing is not zero</span></h3>
+        <p><span class="ar">الصفر المقاس قراءة حقيقية (العداد قال ما فيه استهلاك). الناقص يعني ما عندنا بيانات. لو عبّينا الناقص بصفر، نعلّم النموذج ساعات "ما فيها استهلاك" وهي مو حقيقية. عشان كذا حذفنا الناقص وخلّينا الأصفار.</span><span class="en">A measured zero is a real reading (the meter saw no use). Missing means no data. Filling gaps with zero would teach the model fake "no use" hours. So we removed missing rows and kept real zeros.</span></p>
+      </div>
+    </div>
+
+    <div class="script bm" id="scrole" data-ar="سكريبت شرح دوري" data-en="Script: my role">
+      <div class="sh"><h3><span class="ar">سكريبت: إيش سويت في المشروع</span><span class="en">Script: what I did in the project</span></h3><span class="time"><span class="ar">حوالي 70 ثانية، لما يسألونك عن دورك</span><span class="en">about 70 seconds, when asked about your role</span></span><button type="button" class="btn copy" data-c="trole"><span class="ar">نسخ</span><span class="en">Copy</span></button></div>
+      <ol class="lines" id="trole">
+        <li><span class="say">I was M3, responsible for the prediction inputs.</span><span class="mean ar">كنت M3، مسؤول عن مدخلات التوقع.</span></li>
+        <li><span class="say">My job was to turn the hourly data into rows a model can learn from. For every home and every hour we predict, I attached two earlier readings from the same home: one hour before, and the same hour yesterday.</span><span class="mean ar">شغلي إني أحول بيانات الساعة لصفوف يتعلم منها النموذج. لكل بيت وكل ساعة، ربطت قراءتين سابقتين من نفس البيت: قبل ساعة، ونفس الساعة أمس.</span></li>
+        <li><span class="say">I matched them by exact time, not by taking the row above. If an hour is missing, the row above is the wrong hour.</span><span class="mean ar">طابقتها بالوقت بالضبط مو بالصف اللي فوق، لأن لو فيه ساعة ناقصة الصف اللي فوق يكون غلط.</span></li>
+        <li><span class="say">If the target or an input was missing, I removed the row and recorded the reason. I never filled a gap with zero, because a real zero and a missing reading are different things.</span><span class="mean ar">لو الهدف أو مدخل ناقص، حذفت الصف وسجلت السبب. وما عبيت الناقص بصفر أبدا، لأن الصفر الحقيقي غير القراءة الناقصة.</span></li>
+        <li><span class="say">That gave us 2,084,732 usable rows, labelled train, validation and test by date.</span><span class="mean ar">وطلع عندنا 2,084,732 صف صالح، مقسمة تدريب وتحقق واختبار بالتاريخ.</span></li>
+        <li><span class="say">I checked every step: invented homes with known answers, real rows rebuilt by hand from the raw readings, and a final check that the test predictions used only November and December rows from our study homes. Every check passed.</span><span class="mean ar">فحصت كل خطوة: بيوت وهمية نعرف جوابها، صفوف حقيقية حسبتها يدويا من القراءات الأصلية، وفحص أخير إن توقعات الاختبار من نوفمبر وديسمبر وبيوت الدراسة بس. كل الفحوصات نجحت.</span></li>
+        <li><span class="say">I also did the final review of the descriptive statistics and the outliers, which you see on slide 8.</span><span class="mean ar">وسويت المراجعة النهائية للإحصاءات الوصفية والقيم الشاذة، اللي تشوفونها في سلايد 8.</span></li>
+      </ol>
+      <div class="short"><b><span class="ar">نسخة 20 ثانية:</span><span class="en">20-second version:</span></b><span class="say">I built the model inputs: for each hour, the same home's reading one hour before and 24 hours before, matched by exact time, with gaps removed and never filled with zero. Then I checked the date split and the final test rows.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- QA -->
+<section class="band zone" id="qa">
+  <div class="wrap">
+    <h2><span class="ar">الأسئلة المتوقعة وأجوبتها</span><span class="en">Expected questions and answers</span></h2>
+    <p class="lead" style="color:var(--ink)"><span class="ar">السؤال بالإنجليزي مثل ما بيسأله المحكّم، والجواب بالإنجليزي جاهز تقوله، وتحته المعنى بالعربي. خلّ جوابك أقل من 30 ثانية.</span><span class="en">Each question is written the way a judge would ask it, with a short answer ready to say. Keep each answer under 30 seconds.</span></p>
+    <div class="qabar">
+      <button type="button" class="btn" id="qaHide"><span class="ar">وضع التدريب: اخفِ الأجوبة</span><span class="en">Practice mode: hide answers</span></button>
+      <button type="button" class="btn" id="qaShow"><span class="ar">اعرض كل الأجوبة</span><span class="en">Show all answers</span></button>
+    </div>
+    <div class="qg"><h3><span class="tag"><span class="ar">جزئيتك</span><span class="en">Your part</span></span><span class="ar">على سلايد 7 و 8</span><span class="en">On slides 7 and 8</span></h3><div id="qa-mine"></div></div>
+    <div class="qg"><h3><span class="tag"><span class="ar">دورك</span><span class="en">Your role</span></span><span class="ar">على شغلك كـ M3</span><span class="en">On your M3 work</span></h3><div id="qa-role"></div></div>
+    <div class="qg"><h3><span class="ar">على المشروع كامل (جزئيات زملائك)</span><span class="en">On the whole project (your teammates' parts)</span></h3><div id="qa-all"></div></div>
+  </div>
+</section>
+
+<!-- DECK -->
+<section class="band" id="deck">
+  <div class="wrap">
+    <h2><span class="ar">كل السلايدات في نظرة</span><span class="en">Every slide at a glance</span></h2>
+    <p class="lead"><span class="ar">الفكرة الأساسية والأرقام لكل سلايد، و"لو سألوك" للنقطة اللي ممكن تنسأل عنها.</span><span class="en">The main point and numbers of each slide, plus "if asked" for the likely question.</span></p>
+    <div class="deck" id="deckList"></div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="band zone" id="numbers">
+  <div class="wrap">
+    <h2><span class="ar">كل رقم في السلايدات ومعناه</span><span class="en">Every number on the slides and what it means</span></h2>
+    <p class="lead" style="color:var(--ink)"><span class="ar">لو المحكّم أشّر على رقم، دوّره هنا. اكتب الرقم أو كلمة.</span><span class="en">If the judge points at a number, find it here. Type the number or a word.</span></p>
+    <div class="search"><label for="nq" class="mut small"><span class="ar">بحث</span><span class="en">Search</span></label><input id="nq" type="search" inputmode="search" placeholder="0.453"></div>
+    <div class="tbl"><table id="ntab"><thead><tr><th><span class="ar">الرقم</span><span class="en">Number</span></th><th><span class="ar">معناه</span><span class="en">What it means</span></th><th><span class="ar">سلايد</span><span class="en">Slide</span></th><th aria-label="Bookmark"></th></tr></thead><tbody id="nbody"></tbody></table></div>
+  </div>
+</section>
+
+<!-- TERMS -->
+<section class="band" id="terms">
+  <div class="wrap">
+    <h2><span class="ar">المصطلحات بكلام بسيط</span><span class="en">Terms in plain words</span></h2>
+    <div class="terms" id="termList"></div>
+  </div>
+</section>
+
+<!-- CHECK -->
+<section class="band zone" id="check">
+  <div class="wrap">
+    <h2><span class="ar">قبل العرض بساعة</span><span class="en">One hour before you present</span></h2>
+    <div class="grid2">
+      <div>
+        <h3><span class="ar">تقدر تقول هذي بدون ما تطالع؟</span><span class="en">Can you say these without looking?</span> <span class="prog" id="prog"></span></h3>
+        <ul class="ck" id="ck">
+          <li><label><input type="checkbox" id="ck1"><span><span class="ar">الفترات الثلاث ووظيفة كل وحدة</span><span class="en">The three periods and the job of each</span></span></label></li>
+          <li><label><input type="checkbox" id="ck2"><span><span class="ar">ليش التقسيم بالتاريخ (تسرب البيانات) بجملة</span><span class="en">Why we split by date (leakage) in one sentence</span></span></label></li>
+          <li><label><input type="checkbox" id="ck3"><span><span class="ar">MAE و RMSE و F1 و ROC AUC بكلام بسيط</span><span class="en">MAE, RMSE, F1 and ROC AUC in plain words</span></span></label></li>
+          <li><label><input type="checkbox" id="ck4"><span><span class="ar">0.453 و 0.260 وليش مختلفين</span><span class="en">0.453 and 0.260, and why they differ</span></span></label></li>
+          <li><label><input type="checkbox" id="ck5"><span><span class="ar">0.758 و 0.662 ومعناهم</span><span class="en">0.758 and 0.662, and what they mean</span></span></label></li>
+          <li><label><input type="checkbox" id="ck6"><span><span class="ar">القمم: 11:00 ومن 17:00 إلى 21:00، بتوقيت UTC</span><span class="en">The peaks: 11:00 and 17:00 to 21:00, in UTC</span></span></label></li>
+          <li><label><input type="checkbox" id="ck7"><span><span class="ar">دوري كـ M3 في أقل من 30 ثانية</span><span class="en">My M3 role in under 30 seconds</span></span></label></li>
+          <li><label><input type="checkbox" id="ck8"><span><span class="ar">النتائج: MAE 0.2015، F1 0.769، AUC 0.9242</span><span class="en">Headline results: MAE 0.2015, F1 0.769, AUC 0.9242</span></span></label></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span class="ar">نصايح الإلقاء</span><span class="en">Delivery tips</span></h3>
+        <div class="card">
+          <ul>
+            <li><span class="ar">أشّر ثم تكلم: في سلايد 7 امشِ على الصناديق من اليسار لليمين، جملة لكل صندوق.</span><span class="en">Point, then speak: on slide 7 walk the boxes left to right, one sentence each.</span></li>
+            <li><span class="ar">وقّف ثانية بعد كل رقم. الأرقام تحتاج وقت توصل.</span><span class="en">Pause one second after each number. Numbers need time to land.</span></li>
+            <li><span class="ar">قل "kilowatt hours" بدل "kWh".</span><span class="en">Say "kilowatt hours", not "k-W-h".</span></li>
+            <li><span class="ar">لو نسيت، اقرأ الصندوق اللي على السلايد. السلايد هو الاحتياط حقك.</span><span class="en">If you forget a line, read the box on the slide. The slide is your backup.</span></li>
+            <li><span class="ar">احفظ أول جملة وآخر جملة حرفيا، والباقي بكلامك.</span><span class="en">Learn your first and last line word for word; say the middle in your own words.</span></li>
+            <li><span class="ar">لو ما تعرف الجواب:</span><span class="en">If you do not know an answer:</span> <span class="say">"Good question. Our study did not test that, but it is a good next step."</span></li>
+          </ul>
+        </div>
+        <h3 style="margin-top:18px"><span class="ar">النطق</span><span class="en">Saying the terms</span></h3>
+        <div class="card small">
+          <p class="say">MAE: "M-A-E" or "mean absolute error". RMSE: "R-M-S-E". ROC AUC: "rock A-U-C" or "area under the curve". MAC000038: "MAC zero zero zero zero three eight". UTC: "U-T-C".</p>
+        </div>
+      </div>
+    </div>
+    <footer style="margin-top:30px"><span class="ar">مبني من التقرير النهائي (Data_Mining_Report_FINAL.pdf)، والسلايدات، وملفات الفريق، وملاحظات تدريبك في M3. أرقام الأسبوع 4 من فحصك على test_predictions.csv.</span><span class="en">Built from the final report (Data_Mining_Report_FINAL.pdf), the slides, the team notebooks and your M3 practice notes. Week 4 figures come from your check of test_predictions.csv.</span></footer>
+  </div>
+</section>
+</main>
+
+<div class="fab">
+  <a class="btn" href="#start" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 8h-5v6h-4v-6H5z"/></svg></a>
+  <button type="button" class="btn" id="savedBtn" aria-expanded="false" aria-controls="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span class="ar">المحفوظات</span><span class="en">Saved</span> <span id="savedN">0</span></button>
+</div>
+<aside id="saved" hidden>
+  <h3><span><span class="ar">المحفوظات</span><span class="en">Saved</span></span><button type="button" class="btn" id="savedClose"><span class="ar">إغلاق</span><span class="en">Close</span></button></h3>
+  <ul id="savedList"></ul>
+</aside>
+
+<script>
+{
+const P='dmhub:';
+const get=(k,d)=>{try{const v=localStorage.getItem(P+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g,'');
+const $=id=>document.getElementById(id);
+
+/* ---------- data ---------- */
+const HIST=[['0 to 0.25',48.3],['0.25 to 0.5',25.1],['0.5 to 0.75',10.8],['0.75 to 1',5.2],['1 to 1.5',5.2],['1.5 to 2',2.3],['2 to 3',2.1],['3 and up',0.9]];
+const PROF=[0.180,0.150,0.150,0.208,0.271,0.320,0.413,0.459,0.441,0.448,0.535,0.684,0.612,0.454,0.409,0.413,0.511,0.733,0.714,0.729,0.750,0.719,0.474,0.262];
+
+const QA={
+mine:[
+{q:"Why did you split the data by date and not randomly?",qa:"ليش قسمتوا البيانات بالتاريخ مو عشوائي؟",a:"Because a forecast always predicts the future from the past. A random split would put hours from the same day in both training and test, and neighbouring hours are almost the same, so the score would look better than reality. Splitting by date copies real use and avoids that leakage.",aa:"لأن التوقع دايما من الماضي للمستقبل. التقسيم العشوائي يحط ساعات من نفس اليوم في التدريب والاختبار، والساعات المتجاورة متشابهة، فالنتيجة تطلع أحسن من الحقيقة. التقسيم بالتاريخ يحاكي الواقع ويمنع التسرب."},
+{q:"Why eight months for training and two months each for validation and test?",qa:"ليش 8 أشهر تدريب وشهرين لكل من التحقق والاختبار؟",a:"Training needs the most data, so it gets about two thirds of the rows. Validation and test each get about one sixth, around 345,000 hours each, which is plenty to compare methods. And the test is the most recent data, as in real life.",aa:"التدريب يحتاج أكثر كمية فأخذ تقريبا الثلثين. التحقق والاختبار كل واحد تقريبا السدس، حوالي 345 ألف ساعة، وهذا كافي للمقارنة. والاختبار أحدث بيانات مثل الواقع."},
+{q:"Why do you need a validation set? Why not just train and test?",qa:"ليش تحتاجون فترة تحقق؟ ليش ما يكفي تدريب واختبار؟",a:"Because we had choices to make, like the classifier settings. If we made them by looking at the test, the test would become part of training and the final score would be too optimistic. Validation is where we choose; the test is used once.",aa:"لأن عندنا اختيارات مثل إعدادات النماذج. لو اخترناها على الاختبار، يصير الاختبار جزء من التدريب والنتيجة متفائلة زيادة. نختار على التحقق ونستخدم الاختبار مرة وحدة."},
+{q:"The test months are winter. Isn't that unfair to the model?",qa:"أشهر الاختبار شتاء، مو هذا ظلم للنموذج؟",a:"It makes the test harder, not unfair. Training still includes January to March. Test errors are higher than validation, MAE 0.2015 against 0.1659, and there are more high-use hours, 29.8% against 23.0%. Regression still won, so the result holds on harder, later data. Adding weather is in our future work.",aa:"يخلي الاختبار أصعب مو ظالم. التدريب فيه يناير إلى مارس. أخطاء الاختبار أعلى والساعات العالية أكثر، ومع ذلك الانحدار فاز، فالنتيجة صامدة. إضافة الطقس من الأعمال المستقبلية."},
+{q:"Why does the test have 239 homes and not 240?",qa:"ليش الاختبار فيه 239 بيت مو 240؟",a:"One home, MAC000668, stopped sending readings on 3 September, so it has no rows in November and December. All methods were scored on the same 343,514 hours, so the comparison stays fair.",aa:"بيت MAC000668 وقفت قراءاته في 3 سبتمبر، فما له صفوف في نوفمبر وديسمبر. وكل الطرق انقاست على نفس الساعات، فالمقارنة عادلة."},
+{q:"What happened to the 60 reserved homes, and how were they chosen?",qa:"وش صار للـ 60 بيت المحجوزة، وكيف انختارت؟",a:"We never used them. Each home ID got the prefix 42 and was hashed with SHA-256; the 60 lowest hashes were reserved before any modelling. It works like a random draw, but anyone can repeat it. They can later test the model on homes it has never seen.",aa:"ما استخدمناها أبدا. كل رقم بيت انضاف له 42 ودخل SHA-256، وأقل 60 انحجزت قبل أي نمذجة. مثل السحب العشوائي بس أي أحد يقدر يعيده. ممكن نختبر عليها مستقبلا."},
+{q:"Why use both MAE and RMSE?",qa:"ليش MAE و RMSE مع بعض؟",a:"MAE is the average size of a miss. RMSE squares the misses first, so big misses count more. Together they show the typical error and how a method handles spikes. Regression cut RMSE by 14% but MAE by 5.1%, so it helps most with the big misses.",aa:"MAE متوسط حجم الغلطة. RMSE يربع الغلطات فالكبيرة تأثيرها أكبر. مع بعض يوضحون الخطأ المعتاد والتعامل مع القفزات. الانحدار نزّل RMSE بـ 14% و MAE بـ 5.1%، يعني فايدته أكبر في الغلطات الكبيرة."},
+{q:"Why F1 and ROC AUC instead of accuracy?",qa:"ليش F1 و ROC AUC بدل الدقة؟",a:"High-use hours are the minority, 29.8% of the test. A model that always says regular gets 70.2% accuracy but finds no high-use hour at all. F1 focuses on the high-use class, and ROC AUC checks how well the model ranks hours at every cut-off.",aa:"الساعات العالية أقلية (29.8%). نموذج يقول دايما عادي دقته 70.2% وما لقى ولا ساعة. F1 يركز على الفئة العالية، و AUC يقيس الترتيب عند كل الحدود."},
+{q:"Why is the mean so different from the median?",qa:"ليش المتوسط مختلف كثير عن الوسيط؟",a:"Most hours are small, but a few hours are very large, up to 11 kilowatt hours. Those spikes pull the mean up to 0.453, while the median, the middle hour, stays at 0.260. That gap is the sign of right-skewed data.",aa:"أغلب الساعات صغيرة، بس فيه ساعات قليلة كبيرة جدا توصل 11. هذي ترفع المتوسط لـ 0.453، والوسيط يبقى 0.260. هذا الفرق علامة الالتواء لليمين."},
+{q:"What does a correlation of 0.758 mean?",qa:"وش معنى ارتباط 0.758؟",a:"Correlation goes from minus 1 to 1. 0.758 means the previous hour and the target move together strongly: when one is high, the other is usually high. Squared, it is about 0.57, so the previous hour alone explains about 57% of the ups and downs. It does not prove cause.",aa:"الارتباط من -1 إلى 1. 0.758 يعني يتحركون مع بعض بقوة. مربعه تقريبا 0.57، يعني الساعة السابقة لحالها تفسر حوالي 57% من التغير. وما يثبت سببية."},
+{q:"If the previous hour is stronger, why use yesterday at all?",qa:"إذا الساعة السابقة أقوى، ليش تستخدمون أمس أصلا؟",a:"Because it adds different information: the daily routine. The two inputs correlate only 0.605 with each other, so they are not copies. That is why linear regression, which uses both, beat each single input on the test.",aa:"لأنه يضيف معلومة ثانية: الروتين اليومي. ارتباط المدخلين ببعض 0.605 بس، يعني مو نسخة. عشان كذا الانحدار اللي يستخدم الاثنين فاز على كل واحد لحاله."},
+{q:"Why are the times in UTC?",qa:"ليش الأوقات بتوقيت UTC؟",a:"The raw readings are stamped in UTC. London time jumps an hour in March and back in October, which makes a 23-hour day and a 25-hour day. UTC keeps every day at 24 hours, so one hour earlier and 24 hours earlier are always correct. In summer, local time is one hour later.",aa:"القراءات الأصلية بـ UTC. توقيت لندن يقدم ساعة في مارس ويرجع في أكتوبر، فيصير يوم 23 ساعة ويوم 25. UTC يخلي كل يوم 24 ساعة فالمطابقة دايما صح. في الصيف الوقت المحلي متقدم ساعة."},
+{q:"Why show the daily pattern of only one home?",qa:"ليش النمط اليومي لبيت واحد بس؟",a:"One home shows a clear routine; averaging 240 homes would blur the peaks. The histogram and the statistics already cover all 240 homes. MAC000038 is also our example home on slides 9 and 12.",aa:"بيت واحد يوضح الروتين، ومتوسط 240 بيت يطمس القمم. المدرج والإحصاءات تغطي كل البيوت. و MAC000038 بيت المثال في سلايد 9 و 12."},
+{q:"Why does the histogram use 1,398,898 hours but the statistics 1,392,091 rows?",qa:"ليش المدرج 1,398,898 ساعة والإحصاءات 1,392,091 صف؟",a:"The histogram uses every measured training hour. The mean, median and correlation use training rows that also have both inputs, because correlation needs all three values in one row. The results are the same to three decimals.",aa:"المدرج يستخدم كل ساعة تدريب مقاسة. الإحصاءات تستخدم الصفوف اللي فيها المدخلين كمان، لأن الارتباط يحتاج القيم الثلاث. النتائج نفسها لثلاث خانات."},
+{q:"Where does the high-use cutoff of 0.526 kWh come from?",qa:"من وين جا حد الاستهلاك العالي 0.526؟",a:"It is the 75th percentile of the training targets, the same value as Q3 in our statistics. So about one in four training hours is high use. It was set on training only, then frozen for validation and test.",aa:"هو المئين 75 لقيم التدريب، نفس Q3 في الإحصاءات. يعني تقريبا ساعة من كل 4 عالية. انحسب على التدريب بس وثبتناه للتحقق والاختبار."},
+{q:"Why did you keep the outliers?",qa:"ليش ما حذفتوا القيم الشاذة؟",a:"The IQR rule flagged 125,450 training hours, 8.97%, above 1.1155 kilowatt hours. Spikes like an oven, a kettle or a heater are real use, and they are exactly the hours we want to catch as high use. We found no negative values, so we kept them.",aa:"قاعدة IQR علّمت 125,450 ساعة (8.97%) فوق 1.1155. القفزات مثل الفرن والغلاية والدفاية استهلاك حقيقي، وهي بالضبط الساعات اللي نبي نكتشفها. وما فيه قيم سالبة، فخليناها."},
+{q:"Are zero readings errors?",qa:"هل القراءات الصفرية أخطاء؟",a:"Not necessarily. A measured zero is a real reading, for example when nobody is home. Training had 8,430 measured zero hours and we kept them. We only remove hours that are missing, and we never turn a missing hour into zero.",aa:"مو شرط. الصفر المقاس قراءة حقيقية، مثلا ما أحد في البيت. التدريب فيه 8,430 ساعة صفر وخليناها. نحذف الناقص بس، وما نحوله لصفر."},
+{q:"Is 11 kWh in one hour realistic?",qa:"هل 11 kWh في ساعة منطقي؟",a:"It is very high but possible with heavy electric heating or several big appliances at once. It came from one home, MAC004407, at 06:00 on 4 March 2013. It is rare: only 0.9% of training hours are above 3 kilowatt hours.",aa:"عالي جدا بس ممكن مع تدفئة كهربائية قوية أو أجهزة كبيرة مع بعض. جا من بيت واحد MAC004407. ونادر: 0.9% بس فوق 3."}
+],
+role:[
+{q:"What exactly was your role in the project?",qa:"وش كان دورك بالضبط؟",a:"I was M3. I built the prediction inputs: for every home and hour, the same home's reading one hour before and 24 hours before. I removed incomplete rows, labelled train, validation and test by date, and checked the split and the final test rows. I also did the final review of the descriptive statistics and outliers.",aa:"كنت M3. بنيت مدخلات التوقع: لكل بيت وساعة، قراءة نفس البيت قبل ساعة وقبل 24 ساعة. حذفت الصفوف الناقصة، وسمّيت الفترات بالتاريخ، وفحصت التقسيم وصفوف الاختبار. وراجعت الإحصاءات والقيم الشاذة."},
+{q:"What is a lag feature?",qa:"وش يعني lag feature؟",a:"A past value of the same series used as an input. lag_1h_kwh is the same home's use one hour earlier, and lag_24h_kwh is 24 hours earlier.",aa:"قيمة سابقة من نفس السلسلة نستخدمها كمدخل. lag_1h_kwh استهلاك نفس البيت قبل ساعة، و lag_24h_kwh قبل 24 ساعة."},
+{q:"Why can't the target be an input?",qa:"ليش الهدف ما يكون مدخل؟",a:"When we predict, the real value does not exist yet. If the model saw it, it would just copy it, the error would be close to zero and mean nothing. That is target leakage.",aa:"وقت التوقع القيمة لسه ما صارت. لو شافها النموذج بينسخها والخطأ يصير صفر تقريبا وما يعني شي. هذا تسرب الهدف."},
+{q:"Why match by exact time instead of taking the previous row?",qa:"ليش المطابقة بالوقت بالضبط بدل الصف السابق؟",a:"If an hour is missing, the previous row is the wrong hour. For home MAC005456 at 10:00 on 26 January, the 08:00 hour was missing. The row above would have given 0.351 from 07:00; exact matching gave the correct 0.454 from 09:00.",aa:"لو فيه ساعة ناقصة الصف السابق يكون غلط. في بيت MAC005456 الساعة 10:00 يوم 26 يناير، ساعة 08:00 ناقصة. الصف اللي فوق كان بيعطي 0.351 من 07:00، والمطابقة بالوقت عطت الصح 0.454 من 09:00."},
+{q:"How many rows did you remove, and why?",qa:"كم صف حذفت وليش؟",a:"17,668 of 2,102,400, under 1%. 9,809 had a missing target, 713 a missing previous hour and 7,146 a missing same hour yesterday. Each row counts once, by the first reason in that order.",aa:"17,668 من 2,102,400، أقل من 1%. 9,809 هدفها ناقص، 713 الساعة السابقة ناقصة، 7,146 أمس ناقص. كل صف ينحسب مرة بأول سبب."},
+{q:"Why not fill missing values instead of removing rows?",qa:"ليش ما عبيتوا القيم الناقصة بدل الحذف؟",a:"Filling would invent readings. Filling with zero would be worse, because it would teach the model fake no-use hours. We lost less than 1% of rows, so removing them was the safer choice.",aa:"التعبئة تخترع قراءات، والتعبئة بصفر أسوأ لأنها تعلم النموذج ساعات ما فيها استهلاك وهي مو حقيقية. خسرنا أقل من 1% فالحذف أأمن."},
+{q:"Why were most missing targets in the test period?",qa:"ليش أغلب الأهداف الناقصة في الاختبار؟",a:"Mostly six homes with weaker meter coverage, one of which, MAC000668, stopped in September, plus the last hour of 2013, which is missing for every home in the data extract. The test still kept 343,514 rows, 97.8% of its hours.",aa:"أغلبها من 6 بيوت تغطية عداداتها أضعف، منها MAC000668 اللي وقف في سبتمبر، وآخر ساعة في 2013 ناقصة لكل البيوت في الملف. ومع ذلك الاختبار بقى فيه 343,514 صف (97.8%)."},
+{q:"How did you check that your inputs were correct?",qa:"كيف تأكدت إن مدخلاتك صحيحة؟",a:"Four ways. Invented homes A and B where we knew the right answers. Five real rows rebuilt by hand from the raw half-hour readings, plus four rows that should be removed. Kept plus removed rows always equalled the full grid. And in week 4, a check that the 343,514 test predictions used only November and December rows from our study homes.",aa:"بأربع طرق: بيوت وهمية A و B نعرف جوابها. 5 صفوف حقيقية حسبتها يدويا من القراءات الأصلية، و4 صفوف لازم تنحذف. المحفوظ + المحذوف = الشبكة كاملة. وفي الأسبوع 4 فحصت إن توقعات الاختبار من نوفمبر وديسمبر وبيوت الدراسة بس."},
+{q:"Why does the first day have no usable rows?",qa:"ليش أول يوم ما فيه صفوف صالحة؟",a:"On 1 January there is no same hour yesterday, because 2012 is not in our data. The first usable row is 2 January at 00:00.",aa:"يوم 1 يناير ما فيه أمس لأن 2012 مو في بياناتنا. أول صف صالح 2 يناير الساعة 00:00."},
+{q:"Why only two inputs? Why not hour of day, weekday or weather?",qa:"ليش مدخلين بس؟ ليش ما فيه ساعة اليوم أو يوم الأسبوع أو الطقس؟",a:"The team agreed on the two past readings to keep a clean, fair comparison with the two baselines, which use the same readings. Weather and calendar inputs are our main limitation and our future work.",aa:"الفريق اتفق على القراءتين عشان المقارنة مع القاعدتين تكون عادلة ونظيفة لأنها تستخدم نفس القراءات. الطقس والتقويم أهم قيد عندنا ومن الأعمال المستقبلية."},
+{q:"Can an input come from a different period than its target?",qa:"هل ممكن المدخل يكون من فترة غير فترة الهدف؟",a:"Yes. The target hour decides the period. The first validation hour, 1 September at 00:00, uses 31 August at 23:00 as its input. That is fine, because at prediction time that reading is already known.",aa:"نعم. ساعة الهدف هي اللي تحدد الفترة. أول ساعة تحقق مدخلها من 31 أغسطس، وهذا مسموح لأن القراءة معروفة وقت التوقع."},
+{q:"What tools did you use, and how did the team share work?",qa:"وش الأدوات اللي استخدمتوها وكيف تقاسمتوا الشغل؟",a:"Python with pandas in Jupyter notebooks, and scikit-learn for the models. Each member pushed weekly work to GitHub as a pull request, and the leader reviewed and merged it. M2's hourly file fed my inputs, and my inputs fed M4's models.",aa:"Python و pandas في Jupyter، و scikit-learn للنماذج. كل عضو يرفع شغله الأسبوعي على GitHub كطلب دمج، والقائد يراجع ويدمج. ملف M2 دخل في مدخلاتي، ومدخلاتي دخلت في نماذج M4."}
+],
+all:[
+{q:"What dataset did you use?",qa:"وش البيانات اللي استخدمتوها؟",a:"Smart Meters in London from UK Power Networks, part of the Low Carbon London project. It has half-hourly use for 5,567 London homes from November 2011 to February 2014. We used a fixed extract of 300 homes for 2013, from the Kaggle copy.",aa:"بيانات Smart Meters in London من UK Power Networks. فيها 5,567 بيت من نوفمبر 2011 إلى فبراير 2014. استخدمنا 300 بيت لسنة 2013 من نسخة Kaggle."},
+{q:"How did you turn half-hour readings into hourly totals?",qa:"كيف حولتوا قراءات نص الساعة لمجموع ساعة؟",a:"Each raw timestamp marks the end of a half hour, so we moved it back 30 minutes to get the start. Then we added the two half-hours of each hour, for example 0.383 plus 0.146 equals 0.529. Both readings had to be valid, otherwise the hour stayed missing.",aa:"كل ختم وقت يمثل نهاية النص ساعة، فرجعناه 30 دقيقة عشان يمثل البداية. بعدين جمعنا القراءتين، مثل <span class=\"say\">0.383 + 0.146 = 0.529</span>. ولازم الاثنين صالحين وإلا الساعة تبقى ناقصة."},
+{q:"What does 99.29% complete mean?",qa:"وش يعني 99.29% مكتمل؟",a:"Of 2,628,000 home-hours, 300 homes times 8,760 hours, 2,609,345 had both half-hour readings. 18,655 hours, 0.71%, were incomplete.",aa:"من 2,628,000 ساعة (300 بيت × 8,760)، 2,609,345 فيها القراءتين. 18,655 ساعة (0.71%) ناقصة."},
+{q:"What is a baseline, and why compare against one?",qa:"وش هي القاعدة البسيطة (baseline) وليش نقارن فيها؟",a:"A very simple forecast to beat. Previous hour copies the last hour; previous day copies the same hour yesterday. If a model cannot beat them, it is not useful. A baseline winning would also be a valid finding.",aa:"توقع بسيط جدا لازم نغلبه. الساعة السابقة تنسخ آخر ساعة، وأمس تنسخ نفس الساعة أمس. لو النموذج ما غلبها فهو مو مفيد. ولو فازت القاعدة كانت نتيجة مقبولة بعد."},
+{q:"How does your linear regression work?",qa:"كيف يشتغل الانحدار الخطي عندكم؟",a:"It multiplies each input by a weight and adds a constant: prediction equals 0.052, plus 0.563 times the previous hour, plus 0.321 times the same hour yesterday. It learned these numbers from 1,392,091 training rows.",aa:"يضرب كل مدخل بوزن ويضيف ثابت: التوقع = 0.052 + 0.563 × الساعة السابقة + 0.321 × أمس. تعلم هالأرقام من 1,392,091 صف تدريب."},
+{q:"The improvement is only 5.1%. Is it worth it?",qa:"التحسن 5.1% بس، يستاهل؟",a:"The previous-hour rule is already strong, so beating it at all is meaningful. RMSE fell 14%, so regression avoids big misses better, and it costs almost nothing to run.",aa:"قاعدة الساعة السابقة قوية أصلا، فالفوز عليها له معنى. و RMSE نزل 14% يعني يتجنب الغلطات الكبيرة أحسن، وتكلفته تقريبا صفر."},
+{q:"Why did the model miss the spike on 1 September, 3.320 against 0.937?",qa:"ليش النموذج غلط في القفزة يوم 1 سبتمبر؟",a:"Its inputs were 1.413 an hour earlier and 0.278 the day before. Nothing in those two readings warned of a jump. A model that only sees two past readings cannot predict a sudden spike, which is one of our limitations.",aa:"مدخلاته كانت 1.413 قبل ساعة و 0.278 أمس، ما فيها أي إشارة لقفزة. النموذج اللي يشوف قراءتين بس ما يقدر يتوقع قفزة مفاجئة، وهذا من القيود."},
+{q:"Did the regression ever predict a negative value?",qa:"هل الانحدار توقع قيمة سالبة؟",a:"No. It could in theory, but no prediction was negative in validation or test.",aa:"لا. نظريا ممكن، لكن ولا توقع طلع سالب في التحقق أو الاختبار."},
+{q:"Why does logistic regression have the best F1 but random forest the best AUC?",qa:"ليش اللوجستي أعلى F1 والغابة أعلى AUC؟",a:"F1 is measured at one cut-off. With balanced class weights, logistic regression leans toward saying high use, so it catches 82.8% of high-use hours, with lower precision, 71.7%. AUC looks at the ranking over all cut-offs, where the forest is slightly better, 0.9242 against 0.9174. The AUC gaps are very small.",aa:"F1 ينقاس عند حد واحد. بالأوزان المتوازنة اللوجستي يميل يقول عالي، فيلقى 82.8% من الساعات العالية بدقة أقل (71.7%). AUC يشوف الترتيب على كل الحدود، والغابة أحسن بشوي. الفروق صغيرة جدا."},
+{q:"What do C = 0.01 and balanced weights mean?",qa:"وش يعني C = 0.01 والأوزان المتوازنة؟",a:"C controls regularisation: a small C keeps the weights small and simple, which helps avoid overfitting. Balanced weights make mistakes on the smaller high-use class count more, so the model does not ignore it.",aa:"C يتحكم بالتنظيم: C صغير يخلي الأوزان بسيطة ويقلل الحفظ الزايد. الأوزان المتوازنة تخلي غلطات الفئة الصغيرة (العالية) أثقل عشان النموذج ما يتجاهلها."},
+{q:"What do tree depth and minimum leaf size mean?",qa:"وش يعني عمق الشجرة وأقل حجم ورقة؟",a:"Depth is how many questions a tree can ask in a row. Minimum leaf size is the fewest training rows allowed in a final group. Limiting both stops the tree from memorising noise.",aa:"العمق كم سؤال ورا بعض تقدر الشجرة تسأل. أقل حجم ورقة أقل عدد صفوف مسموح في المجموعة الأخيرة. تحديدهم يمنع الشجرة من حفظ الضوضاء."},
+{q:"How was the random forest built?",qa:"كيف انبنت الغابة العشوائية؟",a:"32 trees, each trained on a random sample of 80,000 training rows, with depth up to 13, at least 25 rows per leaf, and random state 42. The forest combines the trees' votes.",aa:"32 شجرة، كل وحدة تتدرب على عينة عشوائية 80,000 صف، عمق لين 13، وأقل شي 25 صف بالورقة، و random state = 42. والغابة تجمع تصويت الأشجار."},
+{q:"Which classifier would you recommend?",qa:"أي مصنف تنصحون فيه؟",a:"It depends on the cost. To catch as many high-use hours as possible, logistic regression: it finds 83%. To raise fewer false alarms, the tree or the forest: about 82% of their alerts are correct.",aa:"يعتمد على التكلفة. لو تبي تلقى أكبر عدد ساعات عالية: اللوجستي (83%). لو تبي إنذارات خاطئة أقل: الشجرة أو الغابة (حوالي 82% من تنبيهاتها صح)."},
+{q:"What are the main limitations?",qa:"وش أهم القيود؟",a:"Only two inputs, with no weather or calendar. One year and one city. More missing targets in test, 2.06%, than in training, 0.06%. And the 0.526 cutoff fits this sample and could differ elsewhere.",aa:"مدخلين بس بدون طقس أو تقويم. سنة وحدة ومدينة وحدة. الأهداف الناقصة في الاختبار 2.06% مقابل 0.06% بالتدريب. وحد 0.526 خاص بهالعينة."},
+{q:"What would you do next?",qa:"وش الخطوة الجاية؟",a:"Add weather and day-of-week inputs, test on the 60 reserved homes and on other years, and try models that can catch sudden spikes.",aa:"نضيف الطقس ويوم الأسبوع، ونختبر على الـ 60 بيت المحجوزة وسنوات ثانية، ونجرب نماذج تلقط القفزات."},
+{q:"How were the 300 homes selected?",qa:"كيف انختارت الـ 300 بيت؟",a:"Randomly from 107 source blocks, all on the standard tariff. 37.7% are in the Affluent group, 34.0% Adversity, 27.3% Comfortable and 1% ACORN-U.",aa:"عشوائيا من 107 مجموعات مصدر، كلها على التعرفة العادية. 37.7% ميسورة، 34.0% محتاجة، 27.3% مرتاحة، و1% غير مصنفة."},
+{q:"Why is this useful in real life?",qa:"وش الفايدة في الواقع؟",a:"Power companies can plan for peak hours, and households can move heavy use away from peaks.",aa:"شركات الكهرباء تستعد لساعات الذروة، والبيوت تقدر تبعد استهلاكها الثقيل عن الذروة."}
+]};
+
+const DECK=[
+{n:1,t:"Title",en:"Energy use: forecasting and high-use hours. Data Mining and Data Warehousing, Dr. Tareq Alkhaldi.",ar:"العنوان: توقع الاستهلاك وساعات الاستهلاك العالي.",nums:"",ask:""},
+{n:2,t:"Team information",en:"Seven members and their student IDs.",ar:"أسماء الأعضاء السبعة وأرقامهم الجامعية.",nums:"",ask:""},
+{n:3,t:"Research questions",en:"RQ1: does linear regression beat the previous-hour and previous-day baselines? RQ2: which of logistic regression, decision tree and random forest best finds high-use hours?",ar:"RQ1: هل الانحدار الخطي يغلب قاعدة الساعة السابقة وقاعدة أمس؟ RQ2: أي نموذج أفضل في كشف الساعات العالية؟",nums:"",ask:""},
+{n:4,t:"Our data",en:"Smart Meters in London, one reading every 30 minutes, 2013.",ar:"بيانات عدادات لندن الذكية، قراءة كل 30 دقيقة، سنة 2013.",nums:"5,219,816 half-hour readings; 300 homes: 240 for the study, 60 held aside.",ask:"The full dataset has 5,567 homes from Nov 2011 to Feb 2014; we used a fixed 2013 extract of 300 homes. The raw file has 70,005 measured zero readings."},
+{n:5,t:"Data prep",en:"Turn half-hour readings into clean hourly totals: move each timestamp back 30 minutes, add two valid readings, missing stays blank, zero stays zero.",ar:"تحويل قراءات النص ساعة لمجموع ساعة: نرجع الوقت 30 دقيقة، نجمع قراءتين صالحتين، الناقص يبقى ناقص والصفر صفر.",nums:"0.383 + 0.146 = 0.529 kWh (MAC000038, 14 Mar 2013, 08:00 to 09:00); 2,628,000 hourly rows (300 × 8,760); 99.29% complete; 18,655 incomplete hours.",ask:"Of the 18,655 incomplete hours, 17,829 had no valid reading and 826 had only one."},
+{n:6,t:"Model inputs",en:"Predict the next hour's kWh and whether it is high use. Input 1: same home one hour earlier. Input 2: same home, same hour yesterday. Skip rows with a missing reading. This is your M3 work.",ar:"المدخلات: نفس البيت قبل ساعة، ونفس الساعة أمس، ونحذف الناقص. هذا شغلك كـ M3.",nums:"2,084,732 usable rows (99.2% of 2,102,400).",ask:"Excluded 17,668 rows: 9,809 missing target, 713 missing previous hour, 7,146 missing yesterday."},
+{n:7,t:"Testing plan",mine:1,en:"Train Jan to Aug (fit models, set cutoff), validation Sep to Oct (compare forecasts, tune classifiers), final test Nov to Dec (check final performance). Scoring: MAE and RMSE, F1 and ROC AUC.",ar:"سلايدك: تدريب، تحقق، اختبار نهائي، وطريقة التقييم.",nums:"240 homes; 1,392,091 / 349,127 / 343,514 rows.",ask:"Why by date? To avoid leakage and copy real forecasting."},
+{n:8,t:"Usage patterns",mine:1,en:"Most hours use little energy; the previous hour is the strongest clue; one home's daily routine.",ar:"سلايدك: توزيع الاستهلاك، الارتباط، والنمط اليومي.",nums:"Mean 0.453, median 0.260 kWh; correlation 0.758 and 0.662; peaks at 11:00 and 17:00 to 21:00 UTC.",ask:"Mean above median means right-skewed."},
+{n:9,t:"Hourly use and outliers",en:"Home MAC000038, 1 to 14 January 2013, hour by hour. The IQR rule flags unusually high hours. You did the final review of this analysis.",ar:"الاستهلاك بالساعة لبيت MAC000038 والقيم الشاذة. أنت راجعت هالتحليل.",nums:"Fence = Q3 + 1.5 × IQR = 0.526 + 1.5 × 0.393 = 1.1155 kWh; 125,450 hours (8.97%) flagged; kept because spikes can be real.",ask:"228 of 240 homes had at least one flagged hour; no negative values; max 11.062 kWh."},
+{n:10,t:"Forecast baselines",en:"A baseline is a simple forecast for comparison. To predict 6 to 7 PM today: previous hour uses 5 to 6 PM today; previous day uses 6 to 7 PM yesterday. Linear regression learns how to combine both.",ar:"القواعد البسيطة: الساعة السابقة، ونفس الساعة أمس. والانحدار يجمعهم.",nums:"Regression = 0.052 + 0.563 × previous hour + 0.321 × previous day.",ask:"Why baselines? If a model cannot beat a simple rule, it is not useful."},
+{n:11,t:"Forecast validation",en:"Linear regression had the lowest errors on the 349,127 validation hours.",ar:"على التحقق، الانحدار أقل خطأ.",nums:"MAE: previous hour 0.1745, previous day 0.2094, regression 0.1659. RMSE: 0.3598, 0.4315, 0.3132.",ask:"All three methods were scored on exactly the same hours."},
+{n:12,t:"Example week",en:"Home MAC000038, 1 to 7 September 2013: actual against predicted. The biggest miss was a spike.",ar:"أسبوع مثال: أكبر غلطة كانت قفزة.",nums:"1 Sep 10:00 UTC: actual 3.320 kWh, predicted 0.937 kWh (inputs were 1.413 and 0.278).",ask:"Nothing in the two past readings warned of the spike."},
+{n:13,t:"Final test results",en:"Same 343,514 test hours for all methods, 239 homes. MAE is the average size of a miss; RMSE gives large misses more weight.",ar:"نتائج الاختبار النهائي: الانحدار الأفضل.",nums:"Previous hour MAE 0.2124 RMSE 0.4446; previous day 0.2621 / 0.5235; regression 0.2015 / 0.3824. 5.1% lower MAE = (0.2124 - 0.2015) ÷ 0.2124; 14% lower RMSE = (0.4446 - 0.3824) ÷ 0.4446.",ask:"Test errors are higher than validation because winter is harder."},
+{n:14,t:"Forecast error by method",en:"Bar chart of the same test results. Lower is better; linear regression has the lowest MAE and RMSE.",ar:"رسم أعمدة لنفس النتائج.",nums:"343,514 test hours.",ask:""},
+{n:15,t:"How we tuned the classifiers",en:"Each model's settings were picked by validation F1 before testing.",ar:"اختيار إعدادات المصنفات حسب F1 في التحقق.",nums:"Logistic: C = 0.01, balanced weights (val F1 0.7239). Tree: depth 10, at least 100 per leaf (0.7109). Forest: depth 13, at least 25 per leaf (0.7120), 32 trees, 80,000-row samples, seed 42.",ask:"Logistic inputs were scaled using training data only."},
+{n:16,t:"High-use hours",en:"High use means above 0.526 kWh, set on training data. All models used the same test hours; 29.8% were high use.",ar:"نتائج المصنفات. الحد 0.526 والساعات العالية 29.8%.",nums:"Logistic F1 0.769, recall 82.8%, AUC 0.9174 (precision 71.7%). Tree F1 0.758, recall 70.2%, AUC 0.9240 (precision 82.3%). Forest F1 0.759, recall 70.5%, AUC 0.9242 (precision 82.2%). Baseline: accuracy 70.2%, recall 0%, F1 0.000, AUC 0.5000.",ask:"102,354 of 343,514 test hours were high use."},
+{n:17,t:"Key findings",en:"RQ1: linear regression beat both baselines. RQ2: logistic regression had the best F1 and found 83% of high-use hours; random forest had the highest ROC AUC. Limitations: two readings, one year, one city. Future work: weather data, test on other homes.",ar:"الخلاصة والقيود والأعمال المستقبلية.",nums:"MAE 0.2015; F1 0.769; AUC 0.9242.",ask:""},
+{n:18,t:"Thank you",en:"Any questions?",ar:"شكرا، الأسئلة.",nums:"",ask:""}
+];
+
+const NUMS=[
+["5,219,816","4","Half-hour readings in the raw 2013 file, 300 homes.","عدد قراءات النص ساعة في ملف 2013، لـ 300 بيت."],
+["300 / 240 / 60","4, 7","Homes selected / used for the study / held aside and never used.","البيوت المختارة / بيوت الدراسة / المحجوزة وما انستخدمت."],
+["30 minutes","4, 5","A smart meter reading every 30 minutes; timestamps moved back 30 minutes to mark the start.","العداد يقرأ كل 30 دقيقة، ورجعنا الوقت 30 دقيقة عشان يمثل البداية."],
+["0.383 + 0.146 = 0.529","5","Two half-hours added into one hour (MAC000038, 14 Mar 2013, 08:00 to 09:00).","جمع نصفين لساعة وحدة (بيت MAC000038)."],
+["2,628,000","5","Hourly rows: 300 homes × 8,760 hours.","صفوف الساعة: 300 بيت × 8,760 ساعة."],
+["99.29%","5","Hours with both half-hour readings (2,609,345).","الساعات اللي فيها القراءتين."],
+["18,655","5","Incomplete hours (0.71%): 17,829 with none, 826 with one reading.","الساعات الناقصة: 17,829 بدون قراءة و 826 بقراءة وحدة."],
+["2,084,732 (99.2%)","6, 7","Usable prediction rows out of 2,102,400 (240 × 8,760).","صفوف التوقع الصالحة من أصل 2,102,400."],
+["17,668","6","Rows removed: 9,809 no target, 713 no previous hour, 7,146 no yesterday.","الصفوف المحذوفة وأسبابها."],
+["1,392,091","7","Training rows, Jan to Aug (66.8%).","صفوف التدريب (66.8%)."],
+["349,127","7, 11","Validation rows, Sep to Oct (16.7%); all forecasts scored on them.","صفوف التحقق (16.7%)."],
+["343,514","7, 13, 16","Test rows, Nov to Dec (16.5%), 239 homes; same for every method.","صفوف الاختبار (16.5%)، 239 بيت."],
+["239","13","Homes in the test: MAC000668 stopped on 3 Sep.","بيوت الاختبار: بيت وقف في 3 سبتمبر."],
+["0.453 kWh","8","Mean of an hour in training (about 450 watts for the hour).","متوسط الساعة في التدريب (تقريبا 450 واط)."],
+["0.260 kWh","8","Median: half the training hours are below it.","الوسيط: نص الساعات تحته."],
+["0.758","8","Correlation of the previous hour with the target (strong). Also the tree's F1 on slide 16, a coincidence.","ارتباط الساعة السابقة بالهدف. وبالصدفة نفس F1 الشجرة في سلايد 16."],
+["0.662","8","Correlation of the same hour yesterday with the target.","ارتباط نفس الساعة أمس بالهدف."],
+["0.605","8 (report)","Correlation between the two inputs: they carry different information.","ارتباط المدخلين ببعض: معلومات مختلفة."],
+["1,398,898","8","Measured training hours in the histogram; 782 missing left out.","ساعات التدريب في المدرج، و 782 ناقصة."],
+["11:00, 17:00 to 21:00","8","Peaks of home MAC000038 (UTC). Low about 0.15 at 01:00 to 02:00; top 0.75 at 20:00.","قمم بيت MAC000038 بتوقيت UTC."],
+["242 to 243","8","Days averaged per point in the daily pattern, out of 243.","عدد الأيام في كل نقطة من 243."],
+["0.133 / 0.526","8, 9","Q1 and Q3 of training hours. Q3 is also the high-use cutoff.","الربع الأول والثالث. Q3 هو حد الاستهلاك العالي."],
+["1.1155 kWh","9","Outlier fence: 0.526 + 1.5 × (0.526 - 0.133).","حد القيم الشاذة."],
+["125,450 (8.97%)","9","Training hours above the fence; kept because spikes can be real.","ساعات فوق الحد، وخليناها."],
+["11.062 kWh","8, 9","Highest training hour (MAC004407, 4 Mar 2013, 06:00).","أعلى ساعة تدريب."],
+["8,430","report","Measured zero hours in training, kept as valid.","ساعات صفر مقاسة في التدريب."],
+["0.052 / 0.563 / 0.321","10 (report)","Regression: constant, previous-hour weight, previous-day weight.","الثابت ووزن الساعة السابقة ووزن أمس."],
+["0.1745 / 0.2094 / 0.1659","11","Validation MAE: previous hour / previous day / regression.","MAE في التحقق."],
+["0.3598 / 0.4315 / 0.3132","11","Validation RMSE: previous hour / previous day / regression.","RMSE في التحقق."],
+["3.320 vs 0.937","12","Biggest miss in the example week: 1 Sep 2013, 10:00 UTC.","أكبر غلطة في أسبوع المثال."],
+["0.2124 / 0.4446","13","Test MAE / RMSE, previous hour.","الاختبار: الساعة السابقة."],
+["0.2621 / 0.5235","13","Test MAE / RMSE, previous day.","الاختبار: أمس."],
+["0.2015 / 0.3824","13, 17","Test MAE / RMSE, linear regression (best).","الاختبار: الانحدار (الأفضل)."],
+["5.1% / 14%","13","Regression's lower MAE / RMSE than the previous-hour rule.","نسبة تحسن الانحدار."],
+["C = 0.01","15","Logistic regression regularisation, with balanced weights (val F1 0.7239).","إعداد اللوجستي."],
+["depth 10, leaf 100","15","Decision tree settings (val F1 0.7109).","إعدادات الشجرة."],
+["depth 13, leaf 25","15","Random forest settings (val F1 0.7120); 32 trees, 80,000-row samples.","إعدادات الغابة."],
+["0.526 kWh","16","High-use cutoff = 75th percentile of training.","حد الاستهلاك العالي."],
+["29.8%","16","Share of test hours above the cutoff (102,354). Training 24.9%, validation 23.0%.","نسبة الساعات العالية في الاختبار."],
+["0.769 / 82.8% / 0.9174","16","Logistic regression: F1 / recall / AUC. Precision 71.7%.","اللوجستي."],
+["0.758 / 70.2% / 0.9240","16","Decision tree: F1 / recall / AUC. Precision 82.3%.","الشجرة."],
+["0.759 / 70.5% / 0.9242","16","Random forest: F1 / recall / AUC. Precision 82.2%.","الغابة."],
+["70.2% / 0 / 0.5","16","Always-regular baseline: accuracy / F1 / AUC. 70.2% also equals the tree's recall, a coincidence.","النموذج الكسول. و 70.2% بالصدفة نفس استرجاع الشجرة."],
+["83%","17","Share of high-use hours logistic regression found (82.8% rounded).","نسبة الساعات العالية اللي لقاها اللوجستي."]
+];
+
+const TERMS=[
+["kWh","Energy unit. 1 kWh = using 1,000 watts for one hour.","وحدة طاقة. 1 kWh = استخدام 1000 واط لمدة ساعة."],
+["Smart meter","A meter that records use automatically, here every 30 minutes.","عداد يسجل الاستهلاك تلقائيا، هنا كل 30 دقيقة."],
+["UTC","World standard time with no daylight saving; every day has 24 hours.","التوقيت العالمي بدون توقيت صيفي، كل يوم 24 ساعة."],
+["Missing vs measured zero","Missing: no data. Measured zero: the meter saw no use. We remove the first and keep the second.","الناقص: ما فيه بيانات. الصفر المقاس: العداد قال ما فيه استهلاك. نحذف الأول ونخلي الثاني."],
+["Target","The value we want to predict: the next hour's kWh (or whether it is high).","القيمة اللي نبي نتوقعها: استهلاك الساعة الجاية."],
+["Lag feature","A past value used as an input: lag_1h_kwh (1 hour earlier), lag_24h_kwh (24 hours earlier).","قيمة سابقة نستخدمها كمدخل."],
+["Data leakage","When information the model should not have at prediction time sneaks in, making scores look too good.","لما تدخل معلومة ما المفروض يعرفها النموذج وقت التوقع، فتطلع النتائج أحسن من الحقيقة."],
+["Train / validation / test","Learn / choose settings / final score, used once.","تعلم / اختيار الإعدادات / نتيجة نهائية مرة وحدة."],
+["Baseline","A very simple method to beat, such as copying the previous hour.","طريقة بسيطة جدا لازم نغلبها."],
+["Linear regression","Predicts a number as a weighted sum of inputs plus a constant.","يتوقع رقم بمجموع موزون للمدخلات + ثابت."],
+["Logistic regression","Predicts the chance of a yes/no outcome (high use or not) from weighted inputs.","يتوقع احتمال نعم/لا (عالي أو لا)."],
+["Decision tree","Asks a chain of yes/no questions about the inputs to reach a decision.","يسأل أسئلة نعم/لا ورا بعض لين يوصل لقرار."],
+["Random forest","Many trees on random samples that vote together; usually steadier than one tree.","أشجار كثيرة على عينات عشوائية تصوّت مع بعض."],
+["Hyperparameter tuning","Trying settings (C, depth, leaf size) and keeping the best on validation.","تجربة إعدادات واختيار الأفضل على التحقق."],
+["Regularisation (C)","Keeps model weights small to avoid memorising noise; smaller C means stronger.","يخلي الأوزان صغيرة عشان ما يحفظ الضوضاء."],
+["Balanced class weights","Makes mistakes on the smaller class count more.","يخلي غلطات الفئة الصغيرة أثقل."],
+["MAE","Mean absolute error: average size of a miss, in kWh.","متوسط حجم الغلطة."],
+["RMSE","Root mean squared error: like MAE but big misses count more.","مثل MAE بس الغلطات الكبيرة أثقل."],
+["Precision","When the model says high, how often it is right.","لما يقول عالي، كم مرة صح."],
+["Recall","Of all truly high hours, how many the model found.","من كل الساعات العالية فعلا، كم لقى."],
+["F1","One score balancing precision and recall.","رقم يوازن بين الدقة والاسترجاع."],
+["ROC AUC","How well the model ranks positives above negatives across all cut-offs; 0.5 = chance.","قد إيش يرتب العالي فوق العادي عند كل الحدود."],
+["Accuracy","Share of all predictions that are right; misleading when one class is rare.","نسبة التوقعات الصح؛ تضلل لما فئة نادرة."],
+["Mean / median","Average / middle value when sorted.","المعدل / القيمة اللي في النص."],
+["Right-skewed","Most values small with a long tail of large ones; mean above median.","أغلب القيم صغيرة مع ذيل طويل كبير."],
+["Correlation (r)","How strongly two numbers move together, from -1 to 1.","قد إيش رقمين يتحركون مع بعض."],
+["Quartiles, IQR","Q1 = 25% point, Q3 = 75% point, IQR = Q3 - Q1.","الربع الأول والثالث والمدى بينهم."],
+["Outlier (IQR rule)","A value above Q3 + 1.5 × IQR (here 1.1155 kWh).","قيمة فوق <span class=\"say\">Q3 + 1.5 × IQR</span>."],
+["Percentile","The value below which a given share of data falls; the 75th = Q3.","القيمة اللي تحتها نسبة معينة من البيانات."],
+["ACORN","UK grouping of households by area type: Affluent, Comfortable, Adversity.","تصنيف بريطاني للبيوت حسب نوع المنطقة."],
+["SHA-256 hash","A function that turns text into a fixed random-looking code; used to pick reserved homes fairly.","دالة تحول النص لرمز ثابت يبان عشوائي؛ استخدمناها لاختيار البيوت المحجوزة."]
+];
+
+/* ---------- render ---------- */
+$('hist').innerHTML=HIST.map(([l,v])=>`<div class="hrow"><span>${l}</span><span class="t"><i style="width:${v/48.3*100}%"></i></span><span>${v}%</span></div>`).join('');
+
+for(const g of Object.keys(QA)){
+  $('qa-'+g).innerHTML=QA[g].map((x,i)=>`<details class="qa bm" id="q-${g}-${i+1}" data-en="${esc(x.q)}" data-ar="${esc(x.qa)}" open><summary><span class="qn">${i+1}</span><span class="qt"><span class="say">${x.q}</span><span class="ar sub">${x.qa}</span></span></summary><div class="ans"><p class="say">${x.a}</p><p class="ar">${x.aa}</p></div></details>`).join('');
+}
+
+$('deckList').innerHTML=DECK.map(d=>`<div class="sl bm${d.mine?' mine':''}" id="d${d.n}" data-en="Slide ${d.n}: ${esc(d.t)}" data-ar="سلايد ${d.n}: ${esc(d.t)}"><div class="no">${d.n}</div><div><h4>${d.t}${d.mine?' <span class="tag"><span class="ar">أنت</span><span class="en">You</span></span>':''}</h4><p class="say" style="text-align:start">${d.en}</p><p class="ar">${d.ar}</p>${d.nums?`<p class="nums say" style="text-align:start">${d.nums}</p>`:''}${d.ask?`<p class="ask"><b><span class="ar">لو سألوك:</span><span class="en">If asked:</span></b> <span class="say">${d.ask}</span></p>`:''}</div></div>`).join('');
+
+$('nbody').innerHTML=NUMS.map((r,i)=>`<tr class="bm" id="n${i+1}" data-en="${esc(r[0])}" data-ar="${esc(r[0])}"><td>${r[0]}</td><td><span class="en">${r[2]}</span><span class="ar">${r[3]}</span><span class="ar small mut" style="display:block">${r[2]}</span></td><td class="s">${r[1]}</td><td class="b"></td></tr>`).join('');
+
+$('termList').innerHTML=TERMS.map((t,i)=>`<div class="term bm" id="g${i+1}" data-en="${esc(t[0])}" data-ar="${esc(t[0])}"><h4><bdi>${t[0]}</bdi></h4><p class="en">${t[1]}</p><p class="ar">${t[2]}</p></div>`).join('');
+
+/* daily profile chart */
+const svg=$('prof');
+const draw=()=>{
+  const W=svg.clientWidth||600,H=240,l=34,r=10,t=16,b=30;
+  const x=i=>l+i*(W-l-r)/23, y=v=>t+(0.8-v)/0.7*(H-t-b);
+  let s='';
+  for(const v of [0.2,0.4,0.6,0.8]){s+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="${l-6}" y="${y(v)+4}" font-size="12" text-anchor="end" fill="currentColor" fill-opacity=".6">${v.toFixed(1)}</text>`}
+  for(let i=0;i<24;i+=3){s+=`<text x="${x(i)}" y="${H-10}" font-size="12" text-anchor="middle" fill="currentColor" fill-opacity=".6">${String(i).padStart(2,'0')}</text>`}
+  s+=`<rect x="${x(16.5)}" y="${t}" width="${x(21.5)-x(16.5)}" height="${H-t-b}" fill="var(--acc)" fill-opacity=".08"/>`;
+  s+=`<polyline points="${PROF.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="var(--cof)" stroke-width="2.5"/>`;
+  s+=PROF.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="var(--cof)"/>`).join('');
+  const lab=[[2,0.150,'0.15'],[11,0.684,'0.68'],[20,0.750,'0.75']];
+  for(const [i,v,txt] of lab){s+=`<text x="${x(i)}" y="${v<0.3?y(v)+20:y(v)-9}" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">${txt}</text>`}
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=s;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* ---------- bookmarks ---------- */
+const saved=new Set(get('bm',[]));
+const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+for(const el of document.querySelectorAll('.bm')){
+  const b=document.createElement('button');
+  b.type='button';b.className='bmb';b.innerHTML=icon;b.title='Bookmark';
+  b.setAttribute('aria-label','Bookmark');b.setAttribute('aria-pressed',String(saved.has(el.id)));
+  const host=el.tagName==='DETAILS'?el.querySelector('summary'):el.tagName==='TR'?el.querySelector('td.b'):el;
+  host.appendChild(b);
+}
+const panel=$('saved'),list=$('savedList'),btn=$('savedBtn');
+const renderSaved=()=>{
+  const l=document.body.dataset.lang;
+  const els=[...saved].map(id=>document.getElementById(id)).filter(Boolean);
+  $('savedN').textContent=els.length;
+  list.innerHTML=els.length?els.map(el=>`<li><a href="#${el.id}">${esc(el.dataset[l]||el.dataset.en||el.id)}</a><button type="button" class="rm" data-id="${el.id}" aria-label="Remove">×</button></li>`).join(''):`<li class="mut">${l==='ar'?'ما حفظت شي للحين. اضغط أيقونة الشريط جنب أي معلومة.':'Nothing saved yet. Tap the ribbon icon next to any fact.'}</li>`;
+};
+const setBm=(id,on)=>{if(on)saved.add(id);else saved.delete(id);put('bm',[...saved]);const el=document.getElementById(id);const b=el&&el.querySelector('.bmb');if(b)b.setAttribute('aria-pressed',String(on));renderSaved();};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.bmb');
+  if(b){e.preventDefault();e.stopPropagation();const el=b.closest('.bm');setBm(el.id,!saved.has(el.id));return;}
+  const rm=e.target.closest('.rm');
+  if(rm){setBm(rm.dataset.id,false);return;}
+  const a=e.target.closest('a[href^="#"]');
+  if(a){const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.tagName==='DETAILS')t.open=true;if(panel.contains(a)){panel.hidden=true;btn.setAttribute('aria-expanded','false');}}
+});
+btn.addEventListener('click',()=>{panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',String(!panel.hidden));});
+$('savedClose').addEventListener('click',()=>{panel.hidden=true;btn.setAttribute('aria-expanded','false');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus();}});
+
+/* ---------- language ---------- */
+const setLang=l=>{
+  document.body.dataset.lang=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+  put('lang',l);renderSaved();
+};
+for(const b of document.querySelectorAll('[data-l]'))b.addEventListener('click',()=>setLang(b.dataset.l));
+setLang(get('lang','ar'));
+
+/* ---------- copy ---------- */
+document.addEventListener('click',async e=>{
+  const c=e.target.closest('.copy');if(!c)return;
+  const text=[...document.querySelectorAll('#'+c.dataset.c+' .say')].map(s=>s.textContent.trim()).join('\n\n');
+  const old=c.innerHTML;
+  try{await navigator.clipboard.writeText(text);c.textContent=document.body.dataset.lang==='ar'?'تم النسخ':'Copied';}
+  catch(err){c.textContent=document.body.dataset.lang==='ar'?'ما قدرت أنسخ':'Copy blocked';}
+  setTimeout(()=>{c.innerHTML=old},1600);
+});
+
+/* ---------- Q&A practice ---------- */
+$('qaHide').addEventListener('click',()=>{for(const d of document.querySelectorAll('.qa'))d.open=false;});
+$('qaShow').addEventListener('click',()=>{for(const d of document.querySelectorAll('.qa'))d.open=true;});
+
+/* ---------- number search ---------- */
+const nq=$('nq'),rows=[...document.querySelectorAll('#nbody tr')];
+nq.addEventListener('input',()=>{const v=nq.value.trim().toLowerCase().replace(/,/g,'');for(const r of rows)r.hidden=!!v&&!r.textContent.toLowerCase().replace(/,/g,'').includes(v);});
+
+/* ---------- checklist ---------- */
+const ck=get('ck',{});const boxes=[...document.querySelectorAll('#ck input')];
+const upd=()=>{const n=boxes.filter(b=>b.checked).length;$('prog').textContent=`${n}/${boxes.length}`;};
+for(const b of boxes){b.checked=!!ck[b.id];b.addEventListener('change',()=>{ck[b.id]=b.checked;put('ck',ck);upd();});}
+upd();
+
+/* open details on hash */
+const openHash=()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS')t.open=true;};
+window.addEventListener('hashchange',openHash);openHash();
+}
+</script>
+</body>
+</html>
